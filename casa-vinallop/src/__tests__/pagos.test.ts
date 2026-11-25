@@ -11,7 +11,7 @@ describe('pagos y facturas', () => {
     const ms = movimientos(g.presupuesto);
     const t = totalesMovimientos(ms);
     expect(t.pagado).toBe(19500);
-    expect(t.pendiente).toBe(0);
+    expect(t.pendiente).toBe(8000);
     expect(ms.some((m) => m.documento === 'Factura FEM26-0032' && m.pagado)).toBe(true);
     expect(ms.some((m) => m.codigo === 'PAC-01' && m.importe === 1500)).toBe(true);
   });
@@ -35,7 +35,7 @@ describe('cuenta con el constructor (debe y haber)', () => {
     const cc = cuentaConstructor(g.presupuesto);
     expect([cc.debe, cc.haber, cc.saldo]).toEqual([65500, 19500, 46000]);
     expect(cc.lineas[cc.lineas.length - 1].saldo).toBe(46000);
-    expect(cc.porPagarFacturado).toBe(0);
+    expect(cc.porPagarFacturado).toBe(8000);
   });
   it('un pago a cuenta se puede repartir entre partidas sin cambiar el saldo', () => {
     useGestion.getState().resetGestion();

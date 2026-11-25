@@ -649,6 +649,10 @@ export const ENTREGAS_CUENTA = (): EntregaCuenta[] => [
     id: 'ac-fem26-0032', fecha: '2026-11-11', importe: 10000, emisor: 'Euromed Bat (Narbonne, Francia)', documento: 'Factura FEM26-0032', pagado: true,
     nota: 'A cuenta de la obra, sin partida (indicado por la propiedad: «otra factura para pagar»). Sin IVA (autoliquidación por inversión del sujeto pasivo). Igual que la FEM26-0031, el concepto no corresponde a la obra (mantenimiento del suelo de una nave) y va a nombre de una empresa: revisar con el gestor. Factura del 01/11/2026, pagada el miércoles 11/11/2026 (indicado por la propiedad).',
   },
+  {
+    id: 'ac-fem26-0034', fecha: '2026-11-27', importe: 8000, emisor: 'Euromed Bat (Narbonne, Francia)', documento: 'Factura FEM26-0034', pagado: false,
+    nota: 'A cuenta de la obra, sin partida. Factura del 20/11/2026 por 8.000 €, sin IVA (autoliquidación por inversión del sujeto pasivo). Como las anteriores, el concepto no corresponde a la obra (mantenimiento del suelo de una nave) y va a nombre de una empresa: revisar con el gestor. Se pagará el viernes 27/11/2026 (indicado por la propiedad). Pendiente de pago.',
+  },
 ];
 
 /** Desviación de la cimentación indicada por la propiedad (20/11/2026): +2.000 € sobre los extras (EXT-01), sin IVA. */

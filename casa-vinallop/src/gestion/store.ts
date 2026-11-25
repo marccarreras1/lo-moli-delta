@@ -558,6 +558,19 @@ function migrate27(data: GestionData): GestionData {
   return { ...data, presupuesto: { ...pr, cargos, partidas } };
 }
 
+/** Factura FEM26-0034 (8.000 €, 20/11/2026) a cuenta, por pagar el 27/11/2026 (propiedad, 25/11/2026). */
+function migrate28(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-11-25-fem26-0034';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const pr = data.presupuesto;
+  const nueva = ENTREGAS_CUENTA().find((x) => x.id === 'ac-fem26-0034')!;
+  if (pr.aCuenta.some((x) => x.id === nueva.id)) return data;
+  return { ...data, presupuesto: { ...pr, aCuenta: [...pr.aCuenta, { ...nueva }] } };
+}
+
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };
   let raw: string | null = null;
@@ -570,7 +583,7 @@ function load(): { data: GestionData; aviso: string | null } {
   try {
     const parsed = JSON.parse(raw) as unknown;
     const base = parseGestion(parsed, false);
-    const data = migrate27(migrate26(migrate25(migrate24(migrate23(migrate22(migrate21(migrate20(migrate19(migrate18(migrate17(migrate16(migrate15(migrate14(migrate13(migrate12(migrate11(migrate10(migrate9(migrate8(migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(base)))))))))))))))))))))))))));
+    const data = migrate28(migrate27(migrate26(migrate25(migrate24(migrate23(migrate22(migrate21(migrate20(migrate19(migrate18(migrate17(migrate16(migrate15(migrate14(migrate13(migrate12(migrate11(migrate10(migrate9(migrate8(migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(base))))))))))))))))))))))))))));
     // las migraciones se marcan como hechas: hay que guardar ya su resultado o se perderían al recargar sin editar
     if (data !== base) try { window.localStorage.setItem(GESTION_KEY, JSON.stringify(envelope(data))); } catch { /* sin almacenamiento */ }
     let aviso: string | null = null;
