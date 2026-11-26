@@ -559,6 +559,24 @@ export const SEGUIMIENTO_2026_11_20 = (): Seguimiento[] => [
     'Relleno del alzado de 36 cm (PAC-11): el presupuesto deja en la finca solo la piedra y la tierra; confirmar que el escombro mezclado no queda bajo la solera.', ['62-relleno-interior', '54-zapata-frontal-a', '53-muros-bloque-3']),
 ];
 
+/** Fotos de la propiedad del 26/11/2026: muros a altura completa en un extremo y primer forjado de viguetas. */
+export const SEGUIMIENTO_FECHA_1126 = '2026-11-26';
+const seg26 = (n: number, partida: string, estado: Seguimiento['estado'], texto: string, motivo: string, fotos: string[]): Seguimiento => ({
+  id: `seg-${SEGUIMIENTO_FECHA_1126}-${String(n).padStart(2, '0')}`, fecha: SEGUIMIENTO_FECHA_1126, texto, partida, motivo, estado, fotos: fotos.map((f) => `obra-${f}`),
+});
+export const SEGUIMIENTO_2026_11_26 = (): Seguimiento[] => [
+  seg26(1, EXTRAS_CODIGO, 'en curso', 'Muros nuevos de bloque de 20 a altura completa (≈3 m) en el extremo de la casa y el muro largo terminado arriba, con las esperas de los pilares.',
+    'Muros nuevos de bloque en toda la casa (EXT-01).', ['67-muros-atardecer', '69-recinto-interior', '73-muro-coronacion', '76-muro-esperas', '77-muro-olivo']),
+  seg26(2, EXTRAS_CODIGO, 'en curso', 'Volumen de bloque con hueco de puerta y dintel, levantado a altura completa y con el forjado colocado encima (parece la caseta del cuarto técnico).',
+    'Caseta del cuarto técnico, dentro de los extras pactados (EXT-01). Confirmar con el constructor qué volumen es.', ['71-caseta-puerta', '82-caseta-olivo']),
+  seg26(3, 'PAC-06', 'a comprobar', 'Primer forjado: viguetas pretensadas con bovedilla cerámica plana, apuntaladas.',
+    'Confirmar con el constructor: si es la cubierta de la caseta (terraza del altell) o de la casa; capa de compresión con mallazo, aislamiento, impermeabilización y pendientes; y que en la casa, donde el techo queda visto, va el revoltón cerámico terracota (volta) del presupuesto (PAC-06), no bovedilla plana.', ['72-forjado-desde-abajo', '75-viguetas-nivel', '79-apuntalando', '81-viguetas-cielo']),
+  seg26(4, EXTRAS_CODIGO, 'a comprobar', 'La primera hilada del muro nuevo se levanta pegada por fuera al muro encalado viejo, que sigue en pie.',
+    'Derribo de las paredes actuales y muros nuevos (EXT-01): confirmar que el muro viejo se derriba después y que no queda un doble muro.', ['74-muro-junto-encalado', '67-muros-atardecer']),
+  seg26(5, 'PAC-11', 'a comprobar', 'Sigue habiendo escombro mezclado (azulejos, cerámica, ladrillo) dentro de la casa.',
+    'Relleno del alzado de 36 cm (PAC-11): el escombro mezclado no debe quedar bajo la solera; antes de la solera, impermeabilización de la franja interior del muro y lámina.', ['78-hueco-escombro', '69-recinto-interior', '79-apuntalando']),
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -608,7 +626,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',

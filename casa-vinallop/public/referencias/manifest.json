@@ -10,7 +10,8 @@
   "obra": "Situación de la obra (21/10/2026)",
   "obra-1111": "Situación de la obra (11/11/2026)",
   "obra-1116": "Situación de la obra (16/11/2026)",
-  "obra-1120": "Situación de la obra (19–20/11/2026)"
+  "obra-1120": "Situación de la obra (19–20/11/2026)",
+  "obra-1126": "Situación de la obra (26/11/2026)"
  },
  "refs": {
   "01": {
@@ -885,6 +886,134 @@
    "h": 1013,
    "grupo": "obra-1120",
    "titulo": "Dron en vertical (19/11/2026): perímetro de zapatas completo, muros de bloque en el extremo contrario al algarrobo y acopios alrededor"
+  },
+  {
+   "id": "obra-67-muros-atardecer",
+   "src": "referencias/obra-67-muros-atardecer.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Muros de bloque a altura completa en el extremo de la casa, con el muro encalado viejo todavía en pie a la izquierda"
+  },
+  {
+   "id": "obra-68-muros-atardecer-2",
+   "src": "referencias/obra-68-muros-atardecer-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Muros de bloque a altura completa (otra toma, bajo el olivo)"
+  },
+  {
+   "id": "obra-69-recinto-interior",
+   "src": "referencias/obra-69-recinto-interior.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Interior del extremo de la casa: muros de bloque a altura completa, viguetas apoyadas arriba y escombro en el suelo"
+  },
+  {
+   "id": "obra-70-recinto-interior-2",
+   "src": "referencias/obra-70-recinto-interior-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Interior del extremo de la casa al atardecer (otra toma)"
+  },
+  {
+   "id": "obra-71-caseta-puerta",
+   "src": "referencias/obra-71-caseta-puerta.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Volumen de bloque con el hueco de puerta y su dintel, levantado a altura completa"
+  },
+  {
+   "id": "obra-72-forjado-desde-abajo",
+   "src": "referencias/obra-72-forjado-desde-abajo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Viguetas pretensadas con bovedilla cerámica plana colocadas sobre los muros nuevos, vistas desde dentro"
+  },
+  {
+   "id": "obra-73-muro-coronacion",
+   "src": "referencias/obra-73-muro-coronacion.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Muro largo de bloque terminado arriba, con el andamio"
+  },
+  {
+   "id": "obra-74-muro-junto-encalado",
+   "src": "referencias/obra-74-muro-junto-encalado.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Primera hilada del muro nuevo levantándose pegada por fuera al muro encalado viejo"
+  },
+  {
+   "id": "obra-75-viguetas-nivel",
+   "src": "referencias/obra-75-viguetas-nivel.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Viguetas y bovedillas cerámicas colocadas, con el nivel encima"
+  },
+  {
+   "id": "obra-76-muro-esperas",
+   "src": "referencias/obra-76-muro-esperas.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Muro de bloque de ≈3 m con esperas de pilares"
+  },
+  {
+   "id": "obra-77-muro-olivo",
+   "src": "referencias/obra-77-muro-olivo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Muro largo de bloque junto al olivo, con el muro encalado viejo detrás"
+  },
+  {
+   "id": "obra-78-hueco-escombro",
+   "src": "referencias/obra-78-hueco-escombro.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Interior con escombro mezclado (azulejos y cerámica) visto desde un hueco del muro nuevo"
+  },
+  {
+   "id": "obra-79-apuntalando",
+   "src": "referencias/obra-79-apuntalando.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Albañiles apuntalando las viguetas del forjado"
+  },
+  {
+   "id": "obra-80-apuntalando-2",
+   "src": "referencias/obra-80-apuntalando-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Albañiles apuntalando las viguetas del forjado (otra toma)"
+  },
+  {
+   "id": "obra-81-viguetas-cielo",
+   "src": "referencias/obra-81-viguetas-cielo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Viguetas pretensadas sobre los muros nuevos, desde abajo"
+  },
+  {
+   "id": "obra-82-caseta-olivo",
+   "src": "referencias/obra-82-caseta-olivo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1126",
+   "titulo": "Volumen de bloque con la puerta y el forjado colocado arriba, bajo el olivo"
   }
  ]
 }

@@ -46,6 +46,7 @@ GRUPOS = {
     'obra-1111': 'Situación de la obra (11/11/2026)',
     'obra-1116': 'Situación de la obra (16/11/2026)',
     'obra-1120': 'Situación de la obra (19–20/11/2026)',
+    'obra-1126': 'Situación de la obra (26/11/2026)',
 }
 
 # fotos sueltas: md5 del original (12 primeros caracteres) → (id, grupo, título)
@@ -152,6 +153,22 @@ FOTOS = {
     '33ae6d29a05b': ('obra-64-zapata-olivo-2', 'obra-1120', 'Zapata hormigonada junto al olivo grande y relleno de piedra en el interior'),
     '6a4c6dd8ecbe': ('obra-65-dron-oblicua', 'obra-1120', 'Dron (19/11/2026): la casa entre el algarrobo y los olivos, con los muros nuevos de bloque en un extremo y los muros viejos aún en pie'),
     'd01115ac39ca': ('obra-66-dron-cenital', 'obra-1120', 'Dron en vertical (19/11/2026): perímetro de zapatas completo, muros de bloque en el extremo contrario al algarrobo y acopios alrededor'),
+    'ce4fa54da2d7': ('obra-67-muros-atardecer', 'obra-1126', 'Muros de bloque a altura completa en el extremo de la casa, con el muro encalado viejo todavía en pie a la izquierda'),
+    '1a80c39afece': ('obra-68-muros-atardecer-2', 'obra-1126', 'Muros de bloque a altura completa (otra toma, bajo el olivo)'),
+    'b5cfb8fd864a': ('obra-69-recinto-interior', 'obra-1126', 'Interior del extremo de la casa: muros de bloque a altura completa, viguetas apoyadas arriba y escombro en el suelo'),
+    'f12f37c1bb4f': ('obra-70-recinto-interior-2', 'obra-1126', 'Interior del extremo de la casa al atardecer (otra toma)'),
+    'fd97adbca057': ('obra-71-caseta-puerta', 'obra-1126', 'Volumen de bloque con el hueco de puerta y su dintel, levantado a altura completa'),
+    '999dec2ba8f0': ('obra-72-forjado-desde-abajo', 'obra-1126', 'Viguetas pretensadas con bovedilla cerámica plana colocadas sobre los muros nuevos, vistas desde dentro'),
+    '7af9e1c2243b': ('obra-73-muro-coronacion', 'obra-1126', 'Muro largo de bloque terminado arriba, con el andamio'),
+    '0cfc91a85513': ('obra-74-muro-junto-encalado', 'obra-1126', 'Primera hilada del muro nuevo levantándose pegada por fuera al muro encalado viejo'),
+    '94c724ba987c': ('obra-75-viguetas-nivel', 'obra-1126', 'Viguetas y bovedillas cerámicas colocadas, con el nivel encima'),
+    '91f56103bf70': ('obra-76-muro-esperas', 'obra-1126', 'Muro de bloque de ≈3 m con esperas de pilares'),
+    '703038297202': ('obra-77-muro-olivo', 'obra-1126', 'Muro largo de bloque junto al olivo, con el muro encalado viejo detrás'),
+    '5910717e0447': ('obra-78-hueco-escombro', 'obra-1126', 'Interior con escombro mezclado (azulejos y cerámica) visto desde un hueco del muro nuevo'),
+    '57defffdcb98': ('obra-79-apuntalando', 'obra-1126', 'Albañiles apuntalando las viguetas del forjado'),
+    'f12a9fa92f8e': ('obra-80-apuntalando-2', 'obra-1126', 'Albañiles apuntalando las viguetas del forjado (otra toma)'),
+    '40be20a93e09': ('obra-81-viguetas-cielo', 'obra-1126', 'Viguetas pretensadas sobre los muros nuevos, desde abajo'),
+    '75d3b5ea5cef': ('obra-82-caseta-olivo', 'obra-1126', 'Volumen de bloque con la puerta y el forjado colocado arriba, bajo el olivo'),
 }
 
 
