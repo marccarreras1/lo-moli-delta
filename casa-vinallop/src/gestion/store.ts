@@ -587,6 +587,20 @@ function migrate29(data: GestionData): GestionData {
   return { ...data, fases };
 }
 
+/** El primer forjado del 26/11/2026 es el de la caseta del cuarto técnico (propiedad): se actualizan esas observaciones si no se han tocado. */
+function migrate30(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-11-26-forjado-caseta';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const nuevos = new Map(SEGUIMIENTO_2026_11_26().map((x) => [x.id, x]));
+  const viejo = (x: { texto: string }) => x.texto.includes('(parece la caseta del cuarto técnico)') || x.texto.startsWith('Primer forjado: viguetas');
+  const fases = data.fases.map((f) => (f.seguimiento.some((x) => nuevos.has(x.id) && viejo(x))
+    ? { ...f, seguimiento: f.seguimiento.map((x) => (nuevos.has(x.id) && viejo(x) ? { ...nuevos.get(x.id)!, estado: x.estado } : x)) } : f));
+  return { ...data, fases };
+}
+
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };
   let raw: string | null = null;
@@ -599,7 +613,7 @@ function load(): { data: GestionData; aviso: string | null } {
   try {
     const parsed = JSON.parse(raw) as unknown;
     const base = parseGestion(parsed, false);
-    const data = migrate29(migrate28(migrate27(migrate26(migrate25(migrate24(migrate23(migrate22(migrate21(migrate20(migrate19(migrate18(migrate17(migrate16(migrate15(migrate14(migrate13(migrate12(migrate11(migrate10(migrate9(migrate8(migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(base)))))))))))))))))))))))))))));
+    const data = migrate30(migrate29(migrate28(migrate27(migrate26(migrate25(migrate24(migrate23(migrate22(migrate21(migrate20(migrate19(migrate18(migrate17(migrate16(migrate15(migrate14(migrate13(migrate12(migrate11(migrate10(migrate9(migrate8(migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(base))))))))))))))))))))))))))))));
     // las migraciones se marcan como hechas: hay que guardar ya su resultado o se perderían al recargar sin editar
     if (data !== base) try { window.localStorage.setItem(GESTION_KEY, JSON.stringify(envelope(data))); } catch { /* sin almacenamiento */ }
     let aviso: string | null = null;
