@@ -47,6 +47,7 @@ GRUPOS = {
     'obra-1116': 'Situación de la obra (16/11/2026)',
     'obra-1120': 'Situación de la obra (19–20/11/2026)',
     'obra-1126': 'Situación de la obra (26/11/2026)',
+    'obra-1127': 'Situación de la obra (27/11/2026)',
 }
 
 # fotos sueltas: md5 del original (12 primeros caracteres) → (id, grupo, título)
@@ -169,6 +170,18 @@ FOTOS = {
     'f12a9fa92f8e': ('obra-80-apuntalando-2', 'obra-1126', 'Albañiles apuntalando las viguetas del forjado (otra toma)'),
     '40be20a93e09': ('obra-81-viguetas-cielo', 'obra-1126', 'Viguetas pretensadas sobre los muros nuevos, desde abajo'),
     '75d3b5ea5cef': ('obra-82-caseta-olivo', 'obra-1126', 'Volumen de bloque con la puerta y el forjado colocado arriba, bajo el olivo'),
+    '21dcbb5a479e': ('obra-83-caseta-peto', 'obra-1127', 'Caseta del cuarto técnico con los albañiles levantando el peto de la terraza sobre el forjado'),
+    'c24425fcaf45': ('obra-84-bovedilla-caseta', 'obra-1127', 'Techo de la caseta desde abajo: viguetas pretensadas y bovedilla cerámica plana'),
+    'cf0d462bd50b': ('obra-85-caseta-xps', 'obra-1127', 'Interior de la caseta: forjado arriba y planchas de XPS colocadas en vertical al pie de los muros'),
+    '60b49b8af93a': ('obra-86-caseta-olivar', 'obra-1127', 'La caseta y los muros viejos desde el olivar'),
+    '1c735bcac650': ('obra-87-caseta-xps-suelo', 'obra-1127', 'Interior de la caseta con el XPS perimetral al pie de los muros y escombro en el suelo'),
+    '9d1dbc5879c8': ('obra-88-poda-algarrobo', 'obra-1127', 'Poda del algarrobo junto a la casa, con las ramas cortadas en el suelo'),
+    '9a7f4a0d68d3': ('obra-89-peto-terraza', 'obra-1127', 'Peto de bloque de la terraza del altell levantándose sobre el forjado de la caseta'),
+    '9f8468f2704c': ('obra-90-vista-terraza-sierra', 'obra-1127', 'Vista desde la terraza: el olivar, los invernaderos y la sierra al fondo'),
+    'e93d1fdd76bd': ('obra-91-muros-viejos-vaciado', 'obra-1127', 'Desde arriba: el muro de piedra y el muro encalado todavía en pie, con el interior vaciado y una zanja abierta'),
+    '2f642cec01e3': ('obra-92-vista-terraza-olivar', 'obra-1127', 'Vista desde la terraza hacia el olivar y la sierra'),
+    '7db39a83440c': ('obra-93-vista-terraza-peto', 'obra-1127', 'Vista desde la terraza por encima del peto: olivar y montañas'),
+    'c98da746cb82': ('obra-94-terraza-peto-bloques', 'obra-1127', 'Terraza de la caseta con el peto de bloque en marcha y bloques acopiados encima'),
 }
 
 

@@ -11,7 +11,8 @@
   "obra-1111": "Situación de la obra (11/11/2026)",
   "obra-1116": "Situación de la obra (16/11/2026)",
   "obra-1120": "Situación de la obra (19–20/11/2026)",
-  "obra-1126": "Situación de la obra (26/11/2026)"
+  "obra-1126": "Situación de la obra (26/11/2026)",
+  "obra-1127": "Situación de la obra (27/11/2026)"
  },
  "refs": {
   "01": {
@@ -1014,6 +1015,102 @@
    "h": 1800,
    "grupo": "obra-1126",
    "titulo": "Volumen de bloque con la puerta y el forjado colocado arriba, bajo el olivo"
+  },
+  {
+   "id": "obra-83-caseta-peto",
+   "src": "referencias/obra-83-caseta-peto.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Caseta del cuarto técnico con los albañiles levantando el peto de la terraza sobre el forjado"
+  },
+  {
+   "id": "obra-84-bovedilla-caseta",
+   "src": "referencias/obra-84-bovedilla-caseta.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Techo de la caseta desde abajo: viguetas pretensadas y bovedilla cerámica plana"
+  },
+  {
+   "id": "obra-85-caseta-xps",
+   "src": "referencias/obra-85-caseta-xps.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Interior de la caseta: forjado arriba y planchas de XPS colocadas en vertical al pie de los muros"
+  },
+  {
+   "id": "obra-86-caseta-olivar",
+   "src": "referencias/obra-86-caseta-olivar.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "La caseta y los muros viejos desde el olivar"
+  },
+  {
+   "id": "obra-87-caseta-xps-suelo",
+   "src": "referencias/obra-87-caseta-xps-suelo.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1127",
+   "titulo": "Interior de la caseta con el XPS perimetral al pie de los muros y escombro en el suelo"
+  },
+  {
+   "id": "obra-88-poda-algarrobo",
+   "src": "referencias/obra-88-poda-algarrobo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Poda del algarrobo junto a la casa, con las ramas cortadas en el suelo"
+  },
+  {
+   "id": "obra-89-peto-terraza",
+   "src": "referencias/obra-89-peto-terraza.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Peto de bloque de la terraza del altell levantándose sobre el forjado de la caseta"
+  },
+  {
+   "id": "obra-90-vista-terraza-sierra",
+   "src": "referencias/obra-90-vista-terraza-sierra.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Vista desde la terraza: el olivar, los invernaderos y la sierra al fondo"
+  },
+  {
+   "id": "obra-91-muros-viejos-vaciado",
+   "src": "referencias/obra-91-muros-viejos-vaciado.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Desde arriba: el muro de piedra y el muro encalado todavía en pie, con el interior vaciado y una zanja abierta"
+  },
+  {
+   "id": "obra-92-vista-terraza-olivar",
+   "src": "referencias/obra-92-vista-terraza-olivar.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Vista desde la terraza hacia el olivar y la sierra"
+  },
+  {
+   "id": "obra-93-vista-terraza-peto",
+   "src": "referencias/obra-93-vista-terraza-peto.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Vista desde la terraza por encima del peto: olivar y montañas"
+  },
+  {
+   "id": "obra-94-terraza-peto-bloques",
+   "src": "referencias/obra-94-terraza-peto-bloques.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1127",
+   "titulo": "Terraza de la caseta con el peto de bloque en marcha y bloques acopiados encima"
   }
  ]
 }

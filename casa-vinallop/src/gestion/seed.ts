@@ -577,6 +577,22 @@ export const SEGUIMIENTO_2026_11_26 = (): Seguimiento[] => [
     'Relleno del alzado de 36 cm (PAC-11): el escombro mezclado no debe quedar bajo la solera; antes de la solera, impermeabilización de la franja interior del muro y lámina.', ['78-hueco-escombro', '69-recinto-interior', '79-apuntalando']),
 ];
 
+/** Fotos de la propiedad del 27/11/2026: peto de la terraza de la caseta, XPS perimetral y poda del algarrobo. */
+export const SEGUIMIENTO_FECHA_1127 = '2026-11-27';
+const seg27 = (n: number, partida: string, estado: Seguimiento['estado'], texto: string, motivo: string, fotos: string[]): Seguimiento => ({
+  id: `seg-${SEGUIMIENTO_FECHA_1127}-${String(n).padStart(2, '0')}`, fecha: SEGUIMIENTO_FECHA_1127, texto, partida, motivo, estado, fotos: fotos.map((f) => `obra-${f}`),
+});
+export const SEGUIMIENTO_2026_11_27 = (): Seguimiento[] => [
+  seg27(1, EXTRAS_CODIGO, 'en curso', 'Peto de bloque de la terraza del altell levantándose sobre el forjado de la caseta del cuarto técnico.',
+    'Caseta del cuarto técnico (EXT-01). Antes de acabar la terraza: capa de compresión, pendientes hacia la gárgola, aislamiento e impermeabilización con remonte en el peto.', ['83-caseta-peto', '89-peto-terraza', '94-terraza-peto-bloques']),
+  seg27(2, EXTRAS_CODIGO, 'a comprobar', 'Planchas de XPS colocadas en vertical al pie de los muros, por dentro de la caseta (≈40–50 cm).',
+    'Parece el aislamiento del canto de la solera o el encofrado perdido del suelo. Confirmar con el constructor si va también XPS horizontal bajo la solera y la lámina, y si en la casa se hará igual (oferta del XPS pendiente).', ['85-caseta-xps', '87-caseta-xps-suelo']),
+  seg27(3, EXTRAS_CODIGO, 'a comprobar', 'El muro de piedra y el muro encalado siguen en pie; el interior de esa zona se ha vaciado y hay una zanja abierta.',
+    'Derribo de las paredes actuales (EXT-01): confirmar cuándo se derriban y para qué es la zanja (cimentación o instalaciones).', ['91-muros-viejos-vaciado']),
+  seg27(5, 'PAC-11', 'a comprobar', 'Sigue habiendo escombro mezclado dentro de la caseta y de la casa.',
+    'Relleno del alzado (PAC-11): retirar el escombro mezclado antes de la solera.', ['87-caseta-xps-suelo', '86-caseta-olivar']),
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -626,7 +642,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',
