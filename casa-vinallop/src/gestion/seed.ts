@@ -190,13 +190,15 @@ export const PEB_PARTIDAS = (): Partida[] => [
 export const PEB_F202 = { precio: 2400, notas: `Presupuesto ${PEB_REF}, línea 3: recuperación de la fosa séptica actual para convertirla en depósito de agua (2.400 € sin IVA). El presupuesto no detalla vaciado por gestor autorizado, desinfección, prueba de estanqueidad, registro, filtro, rebosadero ni bomba: aclarar el alcance.` };
 /** Extras pactados con el constructor (WhatsApp, finales de octubre de 2026): sin IVA según la propiedad. */
 export const EXTRAS_CODIGO = 'EXT-01';
+/** extras: 26.000 € pactados − 3.000 € de la escalera + 5.000 € de XPS y aislamiento (propiedad, 30/11/2026) */
+export const EXTRAS_IMPORTE = 26000 - 3000 + 5000;
 export const EXTRAS_PARTIDAS = (): Partida[] => [{
   id: 'p-ext-01', codigo: EXTRAS_CODIGO,
-  descripcion: 'Extras pactados: derribo de las paredes actuales, cimentación y muros nuevos de bloque en toda la casa, ampliación de 30 cm por el frontal A, escalera de hormigón, caseta del cuarto técnico y porche elevado a 3 cm del suelo de la casa (≈185–200 m²)',
+  descripcion: 'Extras pactados: derribo de las paredes actuales, cimentación y muros nuevos de bloque en toda la casa, ampliación de 30 cm por el frontal A, caseta del cuarto técnico, porche elevado a 3 cm del suelo de la casa (≈185–200 m²) y XPS y aislamiento (en lugar de la escalera de hormigón)',
   capitulo: CAP.estructura, fase: FASE_PAC,
-  cantidad: 1, unidad: 'PA', precio: 26000,
-  proveedor: PAC_PROVEEDOR, referencia: 'Acuerdo por WhatsApp', contratado: 26000, extras: DESVIACION_CIMENTACION.importe, real: null, pagos: [],
-  notas: 'Pactado por mensaje con el constructor: «Pactats 26.000 euros extres». Según su último mensaje quedan 28.000 € de lo pactado + 26.000 € de extras = 54.000 €, todo sin IVA (indicado por la propiedad). Pendiente de aclarar: si los 4.000 € que el constructor añadió al porche al pasar la solera a 6 m están dentro de los 26.000 €; si el muro nuevo lleva pilares y zuncho intermedio; quién calcula el cimiento de 30 × 40 cm. Sustituye a la escalera y al porche del PEB26-0001 (PEB-04 a PEB-07), a la caseta F2-01 y a la solera SOL-01.',
+  cantidad: 1, unidad: 'PA', precio: EXTRAS_IMPORTE,
+  proveedor: PAC_PROVEEDOR, referencia: 'Acuerdo por WhatsApp', contratado: EXTRAS_IMPORTE, extras: DESVIACION_CIMENTACION.importe, real: null, pagos: [],
+  notas: 'Pactado por mensaje con el constructor: «Pactats 26.000 euros extres». Cambio de la propiedad (30/11/2026): se quita la escalera de hormigón (3.000 €) y se añaden 5.000 € de XPS y aislamiento → 28.000 €. Según su último mensaje quedan 28.000 € de lo pactado + 26.000 € de extras = 54.000 €, todo sin IVA (indicado por la propiedad). Pendiente de aclarar: si los 4.000 € que el constructor añadió al porche al pasar la solera a 6 m están dentro de los 26.000 €; si el muro nuevo lleva pilares y zuncho intermedio; quién calcula el cimiento de 30 × 40 cm. Sustituye a la escalera y al porche del PEB26-0001 (PEB-04 a PEB-07), a la caseta F2-01 y a la solera SOL-01.',
   origenPrecio: 'Acuerdo con el constructor por mensaje (sin IVA)', fechaPrecio: '2026-10-29',
   condicion: 'contratado', impuesto: 0, base: null,
 }];
@@ -684,8 +686,8 @@ export const ENTREGAS_CUENTA = (): EntregaCuenta[] => [
     nota: 'A cuenta de la obra, sin partida (indicado por la propiedad: «otra factura para pagar»). Sin IVA (autoliquidación por inversión del sujeto pasivo). Igual que la FEM26-0031, el concepto no corresponde a la obra (mantenimiento del suelo de una nave) y va a nombre de una empresa: revisar con el gestor. Factura del 01/11/2026, pagada el miércoles 11/11/2026 (indicado por la propiedad).',
   },
   {
-    id: 'ac-fem26-0034', fecha: '2026-11-27', importe: 8000, emisor: 'Euromed Bat (Narbonne, Francia)', documento: 'Factura FEM26-0034', pagado: false,
-    nota: 'A cuenta de la obra, sin partida. Factura del 20/11/2026 por 8.000 €, sin IVA (autoliquidación por inversión del sujeto pasivo). Como las anteriores, el concepto no corresponde a la obra (mantenimiento del suelo de una nave) y va a nombre de una empresa: revisar con el gestor. Se pagará el viernes 27/11/2026 (indicado por la propiedad). Pendiente de pago.',
+    id: 'ac-fem26-0034', fecha: '2026-11-27', importe: 8000, emisor: 'Euromed Bat (Narbonne, Francia)', documento: 'Factura FEM26-0034', pagado: true,
+    nota: 'A cuenta de la obra, sin partida. Factura del 20/11/2026 por 8.000 €, sin IVA (autoliquidación por inversión del sujeto pasivo). Como las anteriores, el concepto no corresponde a la obra (mantenimiento del suelo de una nave) y va a nombre de una empresa: revisar con el gestor. Pagada el viernes 27/11/2026 (indicado por la propiedad).',
   },
 ];
 
@@ -693,6 +695,12 @@ export const ENTREGAS_CUENTA = (): EntregaCuenta[] => [
 export const DESVIACION_CIMENTACION: Cargo = {
   id: 'cargo-desviacion-cimentacion', fecha: '2026-11-20', concepto: 'Desviación en la cimentación (sobre los extras EXT-01)', importe: 2000, proveedor: PAC_PROVEEDOR,
   nota: 'Indicado por la propiedad (20/11/2026): la cimentación ha subido 2.000 € sin IVA. Pedir al constructor el motivo por escrito (más metros, más hormigón o hierro, zapatas más grandes, cuarto técnico más grande…).',
+};
+
+/** Cambio en los extras (propiedad, 30/11/2026): fuera la escalera de hormigón (−3.000 €) y dentro XPS y aislamiento (+5.000 €). */
+export const CAMBIO_ESCALERA_XPS: Cargo = {
+  id: 'cargo-escalera-xps', fecha: '2026-11-30', concepto: 'Cambio en los extras: sin escalera de hormigón (−3.000 €) y con XPS y aislamiento (+5.000 €)', importe: 2000, proveedor: PAC_PROVEEDOR,
+  nota: 'Indicado por la propiedad (30/11/2026), sin IVA. Los extras pasan de 26.000 a 28.000 €. Pendiente: qué superficies cubren los 5.000 € (suelo de la casa, caseta, terraza…) y cómo se resuelve la escalera al altell.',
 };
 
 /** Cuenta con el constructor (debe): lo pactado según sus mensajes; los pagos son el haber. Sin IVA (indicado por la propiedad). */
@@ -706,6 +714,7 @@ export const CARGOS_CONSTRUCTOR = (): Cargo[] => [
     nota: 'Sin IVA (propiedad). Pendiente: si incluye los 4.000 € que el constructor añadió al porche con la solera de 6 m.',
   },
   { ...DESVIACION_CIMENTACION },
+  { ...CAMBIO_ESCALERA_XPS },
 ];
 
 export const AVISO_FASES = 'Secuencia propuesta de planificación, no un calendario de obra aprobado; la secuencia y las fechas las fija el técnico. La sustitución de muros portantes o la retirada de cubierta no son trabajos simples sin secuencia técnica.';

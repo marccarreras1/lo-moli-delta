@@ -5,7 +5,7 @@
  * colaboración multiusuario). Se guarda con retardo tras cada cambio y al ocultar la página.
  */
 import { create } from 'zustand';
-import { ADDED_PARTIDAS, CARGOS_CONSTRUCTOR, EXTRAS_PARTIDAS, MOTIVO_RECRECIDO, OFERTA_PEB5, PEB5_DOCUMENTO, PEB5_PARTIDAS, sustituir, ADDED_TAREAS, DECISION_FOSA, DECISION_PUERTA_FINCA, DEP_CODIGO, DEMOLICION_PAGADA, DEP_DOCUMENTO, TAREA_LED_VIGAS, ENTREGAS_CUENTA, PAGO_DEMOLICION, FASE1_FIN, FASE2, FASE2_PARTIDAS, FASE_2, FASE_PAC, OFERTA_PEB, PEB_DOCUMENTO, PEB_F202, PEB_FECHA, PEB_PARTIDAS, PEB_PROVEEDOR, PEB_PROVEEDOR_ANTES, PEB_REF, PEB_TAREAS, OFERTA_DEPOSITO, SEGUIMIENTO_2026_10_21, SEGUIMIENTO_2026_11_11, SEGUIMIENTO_2026_11_16, SEGUIMIENTO_2026_11_20, SEGUIMIENTO_2026_11_26, SEGUIMIENTO_2026_11_27, DESVIACION_CIMENTACION, EXTRAS_CODIGO, ELE_PARTIDAS, OFERTA_ELE, ELE_DOCUMENTO, SEGUIMIENTO_ALZADO_ID, SEGUIMIENTO_DESCARTADO, SEGUIMIENTO_DRON_ID, seedGestion, TAREAS_FOSA } from './seed';
+import { ADDED_PARTIDAS, CARGOS_CONSTRUCTOR, EXTRAS_PARTIDAS, MOTIVO_RECRECIDO, OFERTA_PEB5, PEB5_DOCUMENTO, PEB5_PARTIDAS, sustituir, ADDED_TAREAS, DECISION_FOSA, DECISION_PUERTA_FINCA, DEP_CODIGO, DEMOLICION_PAGADA, DEP_DOCUMENTO, TAREA_LED_VIGAS, ENTREGAS_CUENTA, PAGO_DEMOLICION, FASE1_FIN, FASE2, FASE2_PARTIDAS, FASE_2, FASE_PAC, OFERTA_PEB, PEB_DOCUMENTO, PEB_F202, PEB_FECHA, PEB_PARTIDAS, PEB_PROVEEDOR, PEB_PROVEEDOR_ANTES, PEB_REF, PEB_TAREAS, OFERTA_DEPOSITO, SEGUIMIENTO_2026_10_21, SEGUIMIENTO_2026_11_11, SEGUIMIENTO_2026_11_16, SEGUIMIENTO_2026_11_20, SEGUIMIENTO_2026_11_26, SEGUIMIENTO_2026_11_27, DESVIACION_CIMENTACION, EXTRAS_CODIGO, CAMBIO_ESCALERA_XPS, ELE_PARTIDAS, OFERTA_ELE, ELE_DOCUMENTO, SEGUIMIENTO_ALZADO_ID, SEGUIMIENTO_DESCARTADO, SEGUIMIENTO_DRON_ID, seedGestion, TAREAS_FOSA } from './seed';
 import type {
   Asignacion, Bloqueo, Cargo, Comentario, EntregaCuenta, Decision, Documento, Fase, GestionData, Oferta, Pago, Partida, Presupuesto, Reserva, Seguimiento, Tarea,
 } from './types';
@@ -617,6 +617,37 @@ function migrate31(data: GestionData): GestionData {
   return { ...data, fases };
 }
 
+/** La FEM26-0034 (8.000 €) se pagó el viernes 27/11/2026 (propiedad): solo si sigue como estaba. */
+function migrate32(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-11-30-fem26-0034-pagada';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const pr = data.presupuesto;
+  const s34 = ENTREGAS_CUENTA().find((x) => x.id === 'ac-fem26-0034')!;
+  const toca = (x: GestionData['presupuesto']['aCuenta'][number]) => x.id === s34.id && !x.pagado && x.importe === s34.importe;
+  if (!pr.aCuenta.some(toca)) return data;
+  const aCuenta = pr.aCuenta.map((x) => (toca(x) ? { ...x, pagado: true, fecha: s34.fecha, nota: x.nota.endsWith('Pendiente de pago.') ? s34.nota : x.nota } : x));
+  return { ...data, presupuesto: { ...pr, aCuenta } };
+}
+
+/** Extras sin escalera (−3.000) y con XPS y aislamiento (+5.000): EXT-01 a 28.000 € y cargo de +2.000 € (propiedad, 30/11/2026). */
+function migrate33(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-11-30-extras-escalera-xps';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const pr = data.presupuesto;
+  const nueva = EXTRAS_PARTIDAS()[0];
+  const partidas = pr.partidas.map((p) => (p.codigo === EXTRAS_CODIGO && p.precio === 26000 && p.contratado === 26000
+    ? { ...p, descripcion: nueva.descripcion, precio: nueva.precio, contratado: nueva.contratado, notas: nueva.notas } : p));
+  const cargos = [...(pr.cargos ?? [])];
+  if (!cargos.some((x) => x.id === CAMBIO_ESCALERA_XPS.id)) cargos.push({ ...CAMBIO_ESCALERA_XPS });
+  return { ...data, presupuesto: { ...pr, partidas, cargos } };
+}
+
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };
   let raw: string | null = null;
@@ -629,7 +660,7 @@ function load(): { data: GestionData; aviso: string | null } {
   try {
     const parsed = JSON.parse(raw) as unknown;
     const base = parseGestion(parsed, false);
-    const data = migrate31(migrate30(migrate29(migrate28(migrate27(migrate26(migrate25(migrate24(migrate23(migrate22(migrate21(migrate20(migrate19(migrate18(migrate17(migrate16(migrate15(migrate14(migrate13(migrate12(migrate11(migrate10(migrate9(migrate8(migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(base)))))))))))))))))))))))))))))));
+    const data = migrate33(migrate32(migrate31(migrate30(migrate29(migrate28(migrate27(migrate26(migrate25(migrate24(migrate23(migrate22(migrate21(migrate20(migrate19(migrate18(migrate17(migrate16(migrate15(migrate14(migrate13(migrate12(migrate11(migrate10(migrate9(migrate8(migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(base)))))))))))))))))))))))))))))))));
     // las migraciones se marcan como hechas: hay que guardar ya su resultado o se perderían al recargar sin editar
     if (data !== base) try { window.localStorage.setItem(GESTION_KEY, JSON.stringify(envelope(data))); } catch { /* sin almacenamiento */ }
     let aviso: string | null = null;

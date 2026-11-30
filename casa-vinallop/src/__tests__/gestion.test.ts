@@ -68,7 +68,7 @@ describe('partidas sin valorar', () => {
     // (16 líneas, 43.700; sus 3 primeras son las fosas ya registradas); la caseta F2-01 va dentro de los extras;
     // y la acometida eléctrica del presupuesto 056/026 (8.643)
     expect(r.previsto.n).toBe(33);
-    expect(r.previsto.base).toBe(37900 + 2500 + 2000 + 3500 + 2282 + (13900 - 7200) + 26000 + 43700 + 8643);
+    expect(r.previsto.base).toBe(37900 + 2500 + 2000 + 3500 + 2282 + (13900 - 7200) + 28000 + 43700 + 8643);
     // revisado = previsto + la desviación de 2.000 € de la cimentación (EXT-01)
     expect(r.revisado.base).toBe(r.previsto.base + 2000);
     // no seleccionadas: las 3 del PAC y las 6 sustituidas por los extras (escalera y porche del PEB, caseta y solera)
@@ -83,7 +83,7 @@ describe('partidas sin valorar', () => {
     expect(r.reserva.disponible).toBeNull();
     // solo los extras pactados por mensaje (26.000) están contratados; no se inventan más obligaciones
     expect(r.obligaciones.n).toBe(1);
-    expect(r.obligaciones.base).toBe(26000 + 2000); // extras pactados + desviación de la cimentación
+    expect(r.obligaciones.base).toBe(28000 + 2000); // extras (sin escalera, con XPS) + desviación de la cimentación
     expect(r.pagado).toBe(1500);
   });
   it('no suma previsto, contratado y real como gastos distintos', () => {
@@ -225,14 +225,14 @@ describe('acometida eléctrica (presupuesto 056/026)', () => {
 
 describe('entregas a cuenta (sin partida)', () => {
   const g = seedGestion();
-  it('6.000 € pagados en agosto (sin fecha exacta), la FEM26-0031 de 3.500 € y la FEM26-0032 de 10.000 € pagadas y la FEM26-0034 de 8.000 € por pagar', () => {
+  it('6.000 € pagados en agosto (sin fecha exacta), la FEM26-0031 de 3.500 € y la FEM26-0032 de 10.000 € pagadas y la FEM26-0034 de 8.000 € pagada', () => {
     const ac = g.presupuesto.aCuenta;
     // de los 6.000 € de agosto, 1.500 € (sin IVA) se imputan a la demolición del techo (PAC-01)
-    expect(ac.map((x) => [x.importe, x.pagado])).toEqual([[4500, true], [3500, true], [10000, true], [8000, false]]);
+    expect(ac.map((x) => [x.importe, x.pagado])).toEqual([[4500, true], [3500, true], [10000, true], [8000, true]]);
     expect(ac[0].fecha).toBe('');
-    expect(aCuentaTotales(g.presupuesto)).toEqual({ n: 4, pagado: 18000, porPagar: 8000 });
+    expect(aCuentaTotales(g.presupuesto)).toEqual({ n: 4, pagado: 26000, porPagar: 0 });
     const pagadoPartidas = g.presupuesto.partidas.reduce((a, p) => a + p.pagos.reduce((b, x) => b + x.importe, 0), 0);
-    expect(pagadoPartidas + aCuentaTotales(g.presupuesto).pagado).toBe(19500);
+    expect(pagadoPartidas + aCuentaTotales(g.presupuesto).pagado).toBe(27500);
   });
   it('se exportan e importan', () => {
     useGestion.getState().resetGestion();
