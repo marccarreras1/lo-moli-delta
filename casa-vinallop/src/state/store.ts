@@ -57,12 +57,12 @@ export interface Visual {
   economiaTab: EconomiaTab;
 }
 
-export type AppSection = 'proyecto' | 'visor' | 'referencias' | 'instalaciones' | 'decisiones' | 'fases' | 'economia' | 'cambios';
+export type AppSection = 'proyecto' | 'visor' | 'referencias' | 'instalaciones' | 'decisiones' | 'fases' | 'economia' | 'memoria' | 'cambios';
 /** pestañas de «Economía de la obra» */
 export type EconomiaTab = 'cuenta' | 'presupuesto' | 'situacion';
 export const SECTIONS: { id: AppSection; label: string }[] = [
   { id: 'proyecto', label: 'Proyecto' }, { id: 'visor', label: 'Visor 3D' }, { id: 'referencias', label: 'Referencias' }, { id: 'instalaciones', label: 'Instalaciones' },
-  { id: 'decisiones', label: 'Decisiones' }, { id: 'fases', label: 'Fases de obra' }, { id: 'economia', label: 'Economía de la obra' }, { id: 'cambios', label: 'Cambios' },
+  { id: 'decisiones', label: 'Decisiones' }, { id: 'fases', label: 'Fases de obra' }, { id: 'economia', label: 'Economía de la obra' }, { id: 'memoria', label: 'Memoria de calidades' }, { id: 'cambios', label: 'Cambios' },
 ];
 
 /** Vista favorita guardada por el usuario. */
@@ -219,7 +219,7 @@ function cleanVisual(x: unknown): Visual {
     lampDimmer: num(o.lampDimmer, 0, 1, d.lampDimmer),
     showPassages: bool(o.showPassages, d.showPassages),
     // presupuesto, situación y pagos eran secciones separadas: ahora son pestañas de «Economía de la obra»
-    section: pick(ANTIGUAS[o.section as string] ? 'economia' : o.section, ['proyecto', 'visor', 'referencias', 'instalaciones', 'decisiones', 'fases', 'economia', 'cambios'] as const, d.section),
+    section: pick(ANTIGUAS[o.section as string] ? 'economia' : o.section, ['proyecto', 'visor', 'referencias', 'instalaciones', 'decisiones', 'fases', 'economia', 'memoria', 'cambios'] as const, d.section),
     economiaTab: pick(ANTIGUAS[o.section as string] ?? o.economiaTab, ['cuenta', 'presupuesto', 'situacion'] as const, d.economiaTab),
     presentation: bool(o.presentation, d.presentation),
     longSection: bool(o.longSection, d.longSection),

@@ -664,6 +664,9 @@ function migrate34(data: GestionData): GestionData {
   return { ...data, fases };
 }
 
+/** migraciones en orden: cada una solo se aplica una vez (se anota en MIGRATIONS_KEY) */
+const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34];
+
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };
   let raw: string | null = null;
@@ -676,7 +679,7 @@ function load(): { data: GestionData; aviso: string | null } {
   try {
     const parsed = JSON.parse(raw) as unknown;
     const base = parseGestion(parsed, false);
-    const data = migrate34(migrate33(migrate32(migrate31(migrate30(migrate29(migrate28(migrate27(migrate26(migrate25(migrate24(migrate23(migrate22(migrate21(migrate20(migrate19(migrate18(migrate17(migrate16(migrate15(migrate14(migrate13(migrate12(migrate11(migrate10(migrate9(migrate8(migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(base))))))))))))))))))))))))))))))))));
+    const data = MIGRACIONES.reduce((d, f) => f(d), base);
     // las migraciones se marcan como hechas: hay que guardar ya su resultado o se perderían al recargar sin editar
     if (data !== base) try { window.localStorage.setItem(GESTION_KEY, JSON.stringify(envelope(data))); } catch { /* sin almacenamiento */ }
     let aviso: string | null = null;

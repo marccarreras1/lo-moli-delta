@@ -11,6 +11,7 @@ const InstallationsPage = lazy(() => import('../instalaciones/InstallationsPage'
 const DecisionsPage = lazy(() => import('../gestion/DecisionsPage').then((m) => ({ default: m.DecisionsPage })));
 const PhasesPage = lazy(() => import('../gestion/PhasesPage').then((m) => ({ default: m.PhasesPage })));
 const EconomiaPage = lazy(() => import('../gestion/EconomiaPage').then((m) => ({ default: m.EconomiaPage })));
+const MemoriaPage = lazy(() => import('./MemoriaPage').then((m) => ({ default: m.MemoriaPage })));
 const BitacoraPage = lazy(() => import('../bitacora/BitacoraPage').then((m) => ({ default: m.BitacoraPage })));
 
 export function SectionContent({ section }: { section: Exclude<AppSection, 'visor'> }) {
@@ -33,6 +34,7 @@ export function SectionContent({ section }: { section: Exclude<AppSection, 'viso
         {section === 'decisiones' && <DecisionsPage />}
         {section === 'fases' && <PhasesPage />}
         {section === 'economia' && <EconomiaPage layout={layout} />}
+        {section === 'memoria' && <MemoriaPage />}
         {section === 'cambios' && <BitacoraPage />}
       </Suspense>
     </div>

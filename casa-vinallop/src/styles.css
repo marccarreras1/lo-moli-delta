@@ -570,3 +570,12 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em;
 .is-mobile.ui-ocultos .topbar, .is-mobile.ui-ocultos .sectionbar-wrap, .is-mobile.ui-ocultos .overlay-tl, .is-mobile.ui-ocultos .overlay-tr,
 .is-mobile.ui-ocultos .overlay-br, .is-mobile.ui-ocultos .walk-pad, .is-mobile.ui-ocultos .help, .is-mobile.ui-ocultos .aviso,
 .is-mobile.ui-ocultos .room-toast { display: none; }
+
+/* memoria de calidades */
+.memoria-page { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.5; }
+.memoria-page h1 { font-size: 1.5rem; margin: 0 0 12px; }
+.memoria-page h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.memoria-tabla { overflow-x: auto; margin: 8px 0 16px; }
+.memoria-page table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.memoria-page th, .memoria-page td { border: 1px solid rgba(127,127,127,.3); padding: 6px 8px; text-align: left; vertical-align: top; }
+.memoria-page th { background: rgba(127,127,127,.1); }
