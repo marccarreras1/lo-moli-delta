@@ -193,6 +193,7 @@ FOTOS = {
     'd0e2e37f325d': ('obra-102-muro-coronacion-manchas', 'obra-1203', 'Muro largo de bloque a altura completa, con manchas de agua en las hiladas de arriba'),
     '4c929243ecc7': ('obra-103-muros-viejos-algarrobo', 'obra-1203', 'Muro de mampostería y muro encalado que quedan en pie junto al algarrobo podado; zanja de zapata delante'),
     'e5e50a32f7a5': ('obra-104-muro-nuevo-muros-viejos', 'obra-1203', 'Muro nuevo de bloque a media altura y, detrás, los muros viejos con el escombro del derribo'),
+    '22c9550ac15c': ('obra-105-xps-mallazo-solera', 'obra-1203', 'Solera de la caseta hormigonándose: XPS horizontal bajo la solera y malla de acero apoyada directamente sobre el XPS'),
 }
 
 

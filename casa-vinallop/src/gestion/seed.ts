@@ -609,6 +609,8 @@ export const SEGUIMIENTO_2026_12_03 = (): Seguimiento[] => [
     'Derribo de las paredes actuales (EXT-01).', ['96-derribo-muro-viejo', '95-frontal-b-acopio', '103-muros-viejos-algarrobo', '104-muro-nuevo-muros-viejos']),
   seg03(4, EXTRAS_CODIGO, 'a comprobar', 'Manchas de agua en las hiladas altas del muro de bloque.',
     'Agua de lluvia entrando por la coronación abierta (EXT-01): tapar la coronación de los muros cuando llueva hasta que se haga el cinturón; que el bloque se seque antes de revestir.', ['102-muro-coronacion-manchas']),
+  seg03(5, EXTRAS_CODIGO, 'a comprobar', 'Solera de la caseta: XPS horizontal bajo la solera (no solo en el canto) y malla de acero apoyada directamente sobre el XPS, sin separadores; no se ve lámina de polietileno.',
+    'XPS dentro de los extras (EXT-01). La malla debe ir sobre separadores de 2–3 cm para quedar dentro del hormigón; confirmar si hay lámina de polietileno bajo el XPS. En la casa: relleno limpio, lámina con remonte de 15–20 cm, XPS, malla con separadores y hormigón.', ['105-xps-mallazo-solera']),
 ];
 
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */

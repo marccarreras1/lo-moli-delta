@@ -664,8 +664,24 @@ function migrate34(data: GestionData): GestionData {
   return { ...data, fases };
 }
 
+/** Observación añadida a las fotos del 03/12/2026: XPS y malla de la solera de la caseta. */
+function migrate35(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-12-03-seguimiento-xps-malla';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const obs = SEGUIMIENTO_2026_12_03();
+  const fases = data.fases.map((f) => {
+    if (f.id !== FASE_PAC) return f;
+    const nuevos = obs.filter((x) => !f.seguimiento.some((y) => y.id === x.id));
+    return nuevos.length ? { ...f, seguimiento: [...f.seguimiento, ...nuevos] } : f;
+  });
+  return { ...data, fases };
+}
+
 /** migraciones en orden: cada una solo se aplica una vez (se anota en MIGRATIONS_KEY) */
-const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34];
+const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35];
 
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };

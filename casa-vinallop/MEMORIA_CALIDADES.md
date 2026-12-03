@@ -57,9 +57,10 @@ Importes sin IVA (pagos desde el extranjero).
 
 | Elemento | Calidad | Estado |
 |---|---|---|
-| Suelo (bajo solera) | **XPS ChovAFOAM 300 M40 (BMI), 40 mm**, λ 0,034 W/mK, R 1,15 m²K/W, 300 kPa a compresión; incluido en los extras (+5.000 €) | En obra (acopiado y en el canto de la caseta). Pendiente: superficie que cubre; con suelo radiante, mejor 50–60 mm |
+| Suelo (bajo solera) | **XPS ChovAFOAM 300 M40 (BMI), 40 mm**, λ 0,034 W/mK, R 1,15 m²K/W, 300 kPa a compresión; incluido en los extras (+5.000 €) | En obra: bajo toda la solera de la caseta y en su canto. Pendiente: superficie que cubre en la casa; con suelo radiante, mejor 50–60 mm |
 | Canto de solera | XPS de 40 mm vertical en el perímetro | En obra (caseta) |
-| Lámina bajo solera | Polietileno sobre encachado de grava, subiendo 15–20 cm por el muro | Pendiente: no se ve en las fotos |
+| Lámina bajo solera | Polietileno sobre encachado de grava, subiendo 15–20 cm por el muro | Pendiente: no se ve en las fotos de la caseta |
+| Malla de la solera | Mallazo sobre separadores de 2–3 cm, para que quede dentro del hormigón | En la caseta, apoyada sobre el XPS sin separadores: pedirlos en la casa |
 | Base de los muros | Impermeabilizar la cara interior del bloque en la franja que toca el relleno; mortero hidrófugo en la primera hilada | Pendiente (el constructor dijo que no hacía falta) |
 | Muros interiores | Trasdosado con lana de roca en los muros perimetrales (PEB26-0005, 6.500 €) | Presupuestado. Pendiente: grosor y tipo |
 | Fachada | Monocapa exterior con malla, impermeable (PEB26-0005); recomendado que sea transpirable | Presupuestado |
