@@ -48,6 +48,7 @@ GRUPOS = {
     'obra-1120': 'Situación de la obra (19–20/11/2026)',
     'obra-1126': 'Situación de la obra (26/11/2026)',
     'obra-1127': 'Situación de la obra (27/11/2026)',
+    'obra-1203': 'Situación de la obra (03/12/2026)',
 }
 
 # fotos sueltas: md5 del original (12 primeros caracteres) → (id, grupo, título)
@@ -182,6 +183,16 @@ FOTOS = {
     '2f642cec01e3': ('obra-92-vista-terraza-olivar', 'obra-1127', 'Vista desde la terraza hacia el olivar y la sierra'),
     '7db39a83440c': ('obra-93-vista-terraza-peto', 'obra-1127', 'Vista desde la terraza por encima del peto: olivar y montañas'),
     'c98da746cb82': ('obra-94-terraza-peto-bloques', 'obra-1127', 'Terraza de la caseta con el peto de bloque en marcha y bloques acopiados encima'),
+    'a63624a2518b': ('obra-95-frontal-b-acopio', 'obra-1203', 'Frontal B: muro encalado viejo todavía en pie con su puerta metálica, primera hilada del muro nuevo a su pie y acopio de XPS, placas y cemento'),
+    '3634e12f8b0e': ('obra-96-derribo-muro-viejo', 'obra-1203', 'Derribo del muro viejo de la casa junto al algarrobo (mampostería y encalado), con la viga de hormigón antigua todavía encima'),
+    '26f24bde336e': ('obra-97-caseta-solera-ventanas', 'obra-1203', 'Caseta del cuarto técnico: solera interior hormigonada, dos huecos altos rectangulares, pilares rellenos de hormigón y puerta metálica galvanizada a pie de obra'),
+    '30b789e83fba': ('obra-98-xps-etiqueta', 'obra-1203', 'Etiqueta del XPS: ChovAFOAM 300 M40 (BMI), 40 mm, 1250 × 600 mm, λ 0,034 W/mK, R 1,15 m²K/W, CS(10/Y) 300 kPa'),
+    'a4f2d2a8ca4e': ('obra-99-xps-acopio', 'obra-1203', 'Acopio de planchas de XPS ChovAFOAM 300 M40 de 40 mm'),
+    '452951884439': ('obra-100-solera-caseta', 'obra-1203', 'Solera de la caseta recién hormigonada, con el XPS perimetral de 40 mm en el canto'),
+    '094b3d9fa283': ('obra-101-solera-caseta-puerta', 'obra-1203', 'Solera de la caseta y su canto en la puerta, con el XPS perimetral'),
+    'd0e2e37f325d': ('obra-102-muro-coronacion-manchas', 'obra-1203', 'Muro largo de bloque a altura completa, con manchas de agua en las hiladas de arriba'),
+    '4c929243ecc7': ('obra-103-muros-viejos-algarrobo', 'obra-1203', 'Muro de mampostería y muro encalado que quedan en pie junto al algarrobo podado; zanja de zapata delante'),
+    'e5e50a32f7a5': ('obra-104-muro-nuevo-muros-viejos', 'obra-1203', 'Muro nuevo de bloque a media altura y, detrás, los muros viejos con el escombro del derribo'),
 }
 
 

@@ -12,7 +12,8 @@
   "obra-1116": "Situación de la obra (16/11/2026)",
   "obra-1120": "Situación de la obra (19–20/11/2026)",
   "obra-1126": "Situación de la obra (26/11/2026)",
-  "obra-1127": "Situación de la obra (27/11/2026)"
+  "obra-1127": "Situación de la obra (27/11/2026)",
+  "obra-1203": "Situación de la obra (03/12/2026)"
  },
  "refs": {
   "01": {
@@ -1111,6 +1112,86 @@
    "h": 1800,
    "grupo": "obra-1127",
    "titulo": "Terraza de la caseta con el peto de bloque en marcha y bloques acopiados encima"
+  },
+  {
+   "id": "obra-95-frontal-b-acopio",
+   "src": "referencias/obra-95-frontal-b-acopio.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Frontal B: muro encalado viejo todavía en pie con su puerta metálica, primera hilada del muro nuevo a su pie y acopio de XPS, placas y cemento"
+  },
+  {
+   "id": "obra-96-derribo-muro-viejo",
+   "src": "referencias/obra-96-derribo-muro-viejo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Derribo del muro viejo de la casa junto al algarrobo (mampostería y encalado), con la viga de hormigón antigua todavía encima"
+  },
+  {
+   "id": "obra-97-caseta-solera-ventanas",
+   "src": "referencias/obra-97-caseta-solera-ventanas.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1203",
+   "titulo": "Caseta del cuarto técnico: solera interior hormigonada, dos huecos altos rectangulares, pilares rellenos de hormigón y puerta metálica galvanizada a pie de obra"
+  },
+  {
+   "id": "obra-98-xps-etiqueta",
+   "src": "referencias/obra-98-xps-etiqueta.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1203",
+   "titulo": "Etiqueta del XPS: ChovAFOAM 300 M40 (BMI), 40 mm, 1250 × 600 mm, λ 0,034 W/mK, R 1,15 m²K/W, CS(10/Y) 300 kPa"
+  },
+  {
+   "id": "obra-99-xps-acopio",
+   "src": "referencias/obra-99-xps-acopio.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Acopio de planchas de XPS ChovAFOAM 300 M40 de 40 mm"
+  },
+  {
+   "id": "obra-100-solera-caseta",
+   "src": "referencias/obra-100-solera-caseta.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Solera de la caseta recién hormigonada, con el XPS perimetral de 40 mm en el canto"
+  },
+  {
+   "id": "obra-101-solera-caseta-puerta",
+   "src": "referencias/obra-101-solera-caseta-puerta.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Solera de la caseta y su canto en la puerta, con el XPS perimetral"
+  },
+  {
+   "id": "obra-102-muro-coronacion-manchas",
+   "src": "referencias/obra-102-muro-coronacion-manchas.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Muro largo de bloque a altura completa, con manchas de agua en las hiladas de arriba"
+  },
+  {
+   "id": "obra-103-muros-viejos-algarrobo",
+   "src": "referencias/obra-103-muros-viejos-algarrobo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Muro de mampostería y muro encalado que quedan en pie junto al algarrobo podado; zanja de zapata delante"
+  },
+  {
+   "id": "obra-104-muro-nuevo-muros-viejos",
+   "src": "referencias/obra-104-muro-nuevo-muros-viejos.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1203",
+   "titulo": "Muro nuevo de bloque a media altura y, detrás, los muros viejos con el escombro del derribo"
   }
  ]
 }

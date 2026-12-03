@@ -595,6 +595,22 @@ export const SEGUIMIENTO_2026_11_27 = (): Seguimiento[] => [
     'Relleno del alzado (PAC-11): retirar el escombro mezclado antes de la solera.', ['87-caseta-xps-suelo', '86-caseta-olivar']),
 ];
 
+/** Fotos de la propiedad del 03/12/2026: solera de la caseta con XPS, derribo de los muros viejos. */
+export const SEGUIMIENTO_FECHA_1203 = '2026-12-03';
+const seg03 = (n: number, partida: string, estado: Seguimiento['estado'], texto: string, motivo: string, fotos: string[]): Seguimiento => ({
+  id: `seg-${SEGUIMIENTO_FECHA_1203}-${String(n).padStart(2, '0')}`, fecha: SEGUIMIENTO_FECHA_1203, texto, partida, motivo, estado, fotos: fotos.map((f) => `obra-${f}`),
+});
+export const SEGUIMIENTO_2026_12_03 = (): Seguimiento[] => [
+  seg03(1, EXTRAS_CODIGO, 'en curso', 'Solera interior de la caseta del cuarto técnico hormigonada, con XPS de 40 mm (ChovAFOAM 300 M40) en el canto perimetral; dos huecos altos en la fachada y pilares rellenos de hormigón.',
+    'Caseta y XPS dentro de los extras (EXT-01). Confirmar si bajo la solera hay XPS horizontal y lámina, y para qué son los dos huecos altos (ventilación de la aerotermia o ventanas).', ['97-caseta-solera-ventanas', '100-solera-caseta', '101-solera-caseta-puerta']),
+  seg03(2, EXTRAS_CODIGO, 'en curso', 'XPS en obra: ChovAFOAM 300 M40 de BMI, 40 mm, λ 0,034 W/mK, R 1,15 m²K/W, 300 kPa a compresión.',
+    'Aislamiento pactado en los extras (EXT-01, +5.000 €). Material adecuado para bajo solera; 40 mm es el mínimo razonable (con suelo radiante, mejor 50–60 mm).', ['98-xps-etiqueta', '99-xps-acopio']),
+  seg03(3, EXTRAS_CODIGO, 'en curso', 'Derribo de los muros viejos empezado: se tira el muro junto al algarrobo; siguen en pie la mampostería y el encalado del frontal B, con el muro nuevo a su pie.',
+    'Derribo de las paredes actuales (EXT-01).', ['96-derribo-muro-viejo', '95-frontal-b-acopio', '103-muros-viejos-algarrobo', '104-muro-nuevo-muros-viejos']),
+  seg03(4, EXTRAS_CODIGO, 'a comprobar', 'Manchas de agua en las hiladas altas del muro de bloque.',
+    'Agua de lluvia entrando por la coronación abierta (EXT-01): tapar la coronación de los muros cuando llueva hasta que se haga el cinturón; que el bloque se seque antes de revestir.', ['102-muro-coronacion-manchas']),
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -644,7 +660,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',

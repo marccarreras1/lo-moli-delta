@@ -1,0 +1,120 @@
+# Lo Molí · Memoria de materiales y calidades
+
+Estado a 03/12/2026. Recoge lo que se ve en obra (fotos de la propiedad), lo que dicen los presupuestos y lo que ha decidido la propiedad.
+No es un proyecto técnico: las soluciones estructurales, de aislamiento y de impermeabilización las tiene que validar el técnico.
+Importes sin IVA (pagos desde el extranjero).
+
+**Estado de cada línea**
+- **En obra**: se ve en las fotos.
+- **Presupuestado**: está en un presupuesto (PAC26-0052, extras EXT-01, PEB26-0001/0005, 056/026, PN20260783), aceptado o no.
+- **Decidido**: lo ha indicado la propiedad, sin presupuesto escrito.
+- **Pendiente**: falta definirlo o confirmarlo.
+
+---
+
+## 1. Datos generales
+
+| Concepto | Calidad / medida | Estado |
+|---|---|---|
+| Superficie | 16,33 × 5,83 m por fuera; 5,43 m de ancho por dentro del bloque y ≈5,23 m libres; planta baja ≈81 m² útiles + altell ≈30 m² | En obra (medida de la propiedad, 19/11/2026) |
+| Alturas | Suelo interior a +0,36 m; altell a +2,80 m sobre el suelo; coronación a 6,00 m sobre el terreno; techo plano en toda la casa | Decidido |
+| Cuarto técnico | 2,66 × 5,43 m por dentro del bloque (≈2,46 × 5,23 m libres), con terraza del altell encima | En obra |
+
+## 2. Demoliciones y movimiento de tierras
+
+| Partida | Calidad | Estado |
+|---|---|---|
+| Cubierta antigua | Retirada completa (PAC-01) | En obra, casi terminada |
+| Muros antiguos | Derribo de todas las paredes actuales (EXT-01) | En obra, en curso: quedan la mampostería y el encalado del frontal B |
+| Fibrocemento | Comprobar si la placa ondulada que queda tiene amianto; si lo tiene, retirada por empresa inscrita en el RERA | Pendiente |
+| Escombro | La piedra y la tierra se quedan en la finca; lo demás, a vertedero. **El escombro mezclado no debe quedar bajo la solera** | Pendiente: sigue habiendo escombro mezclado dentro |
+
+## 3. Cimentación y estructura
+
+| Elemento | Calidad | Estado |
+|---|---|---|
+| Cimentación | Zapata corrida de hormigón armado de ≈30 × 40 cm en todo el perímetro (EXT-01, +2.000 € de desviación) | En obra, hecha. Pendiente: quién la ha calculado y si llevaba hormigón de limpieza |
+| Muros de carga | Bloque de hormigón de 20 cm | En obra |
+| Pilares | Pilares armados (4 barras + estribos) dentro de los huecos del bloque, rellenos de hormigón, en esquinas y cada ≈2–3 m | En obra |
+| Cinturón | Zuncho perimetral de hormigón armado en la coronación (PAC-04) | Presupuestado |
+| Zuncho del ventanal | 40 × 70 cm con triple armado, conectado al cinturón (PAC-03); para la abertura de 7 m (9 m como variante) | Presupuestado. Pendiente de cálculo |
+| Cubierta de la casa | Vigas de hormigón y **revoltón cerámico terracota visto** (volta) con relleno superior (PAC-06) | Presupuestado. **Confirmar que no se hace con bovedilla plana como en la caseta** |
+| Forjado de la caseta | Viguetas pretensadas y bovedilla cerámica plana | En obra |
+| Forjado del altell | Vigas de madera y tablero atornillado (planxer, PAC-08) | Presupuestado |
+| Escalera al altell | La de hormigón se quita de los extras (30/11/2026) | Pendiente: definir otra (madera, metal…) |
+
+## 4. Cubierta y terraza
+
+| Elemento | Calidad | Estado |
+|---|---|---|
+| Cubierta plana | Perímetro para recoger aguas, mortero con pendientes e impermeabilización (PAC-07) | Presupuestado |
+| Aislamiento de cubierta | **No está en ningún presupuesto.** Recomendado: XPS de 6–8 cm en cubierta invertida (por encima de la impermeabilización) | Pendiente: es lo que más importa aislar |
+| Terraza del altell | Peto de bloque de ≈1 m; compresión con mallazo, pendientes hacia la gárgola, aislamiento e impermeabilización con remonte en el peto | En obra el peto; el acabado, pendiente |
+| Remates | Piedra de remate en petos y terraza (la aporta la propiedad, PEB26-0005) | Presupuestado |
+| Pluviales | Cadena de lluvia de tejas en la esquina de la entrada hacia el aljibe; tres bajantes (PEB26-0005) que conviene llevar al aljibe y no al campo | Decidido / presupuestado |
+
+## 5. Aislamiento e impermeabilización
+
+| Elemento | Calidad | Estado |
+|---|---|---|
+| Suelo (bajo solera) | **XPS ChovAFOAM 300 M40 (BMI), 40 mm**, λ 0,034 W/mK, R 1,15 m²K/W, 300 kPa a compresión; incluido en los extras (+5.000 €) | En obra (acopiado y en el canto de la caseta). Pendiente: superficie que cubre; con suelo radiante, mejor 50–60 mm |
+| Canto de solera | XPS de 40 mm vertical en el perímetro | En obra (caseta) |
+| Lámina bajo solera | Polietileno sobre encachado de grava, subiendo 15–20 cm por el muro | Pendiente: no se ve en las fotos |
+| Base de los muros | Impermeabilizar la cara interior del bloque en la franja que toca el relleno; mortero hidrófugo en la primera hilada | Pendiente (el constructor dijo que no hacía falta) |
+| Muros interiores | Trasdosado con lana de roca en los muros perimetrales (PEB26-0005, 6.500 €) | Presupuestado. Pendiente: grosor y tipo |
+| Fachada | Monocapa exterior con malla, impermeable (PEB26-0005); recomendado que sea transpirable | Presupuestado |
+
+## 6. Carpinterías
+
+| Elemento | Calidad | Estado |
+|---|---|---|
+| Ventanal del frontal A | 7 m de ancho × 2,50 m de alto, acristalado | Decidido. Pendiente: sistema, perfil y vidrio |
+| Puertas exteriores | Entrada de 1,20 × 2,10 m; dormitorio de 1,50 m de dos hojas de vidrio; ducha de vidrio mate de 0,70 m; terraza del altell de vidrio de 0,90 m | Decidido |
+| Cuarto técnico | Puerta metálica galvanizada; dos huecos altos (¿ventilación?) | En obra. Pendiente: para qué son los huecos |
+| Color | Azul humo (Pantone 17-4412 TCX Smoke Blue) | Decidido |
+| Vidrio | Doble con cámara y bajo emisivo recomendado; mate en el baño | Pendiente |
+| Puertas interiores | Tres puertas abatibles (las aporta la propiedad) con premarco y colocación (PEB26-0005) | Presupuestado |
+
+## 7. Acabados interiores
+
+| Elemento | Calidad | Estado |
+|---|---|---|
+| Suelo interior | Microcemento terracota claro (≈120 m², PEB26-0005: 2.800 €, ≈23 €/m²) | Presupuestado. Pendiente: capas, malla, imprimación y sellador (precio muy bajo) |
+| Paredes | Mortero de cal o monocapa interior, cal muy clara (PEB26-0005) | Presupuestado |
+| Techos | Revoltón terracota visto entre vigas de hormigón en gris cemento | Decidido |
+| Cocina y baño | Microcemento en paredes de la cocina (20 m²) y del baño y la ducha (30 m²) | Presupuestado. Pendiente: impermeabilización bajo el microcemento de las duchas |
+| Tabiques | Obra en pasillo, dormitorio y baño (PEB26-0005) | Presupuestado |
+| Isla de cocina | Estructura según referencia 05 y piezas verticales de terracota (referencia 06); encimera mineral clara | Decidido (referencias de diseño) |
+
+## 8. Exterior
+
+| Elemento | Calidad | Estado |
+|---|---|---|
+| Solera del frontal A | 6 m de fondo, hormigón con microcemento exterior antideslizante (PEB26-0005, 180–200 m²); alcorque de Ø 2 m en el olivo grande | Decidido / presupuestado |
+| Porche | Pilares de obra encalados de 40 × 40, vigas de madera y cañizo, 3,40 m de fondo | Decidido (sin presupuesto propio) |
+| Escalera de la solera | 2 m de ancho, centrada, con tira LED bajo cada canto | Decidido (añadido, sin precio) |
+| Solera de la entrada | ≈2 m de fondo, con banco de obra | Decidido |
+| Jardín | Jardín seco (xerojardinería) y paseos de losas | Propuesto |
+
+## 9. Instalaciones
+
+| Instalación | Calidad | Estado |
+|---|---|---|
+| Acometida eléctrica | 120 m de cable de 25 mm² libre de halógenos en tubo de 63 mm, CPM monofásica, poste, cuadro con sobretensiones, legalización; 8 kW (056/026, 8.643 €) | Presupuestado, no aceptado. Pendiente: sección (puede hacer falta 50 mm²) y toma de tierra |
+| Electricidad interior | 38 enchufes, 30 puntos de luz, 20 interruptores, cuadro con tierra (PEB26-0005) | Presupuestado |
+| Domótica y seguridad | KNX y Ajax | Decidido. Pendiente: presupuesto |
+| Iluminación | LED 24 V, 2700 K y CRI ≥ 90 en las vigas; 13 focos de suelo EfectoLED ref. 6181 (inox, IP67, IK10, GU10) | Decidido |
+| Agua | Fría y caliente, desagües y bomba de presión (PEB26-0005); depósito enterrado DE12000 de 12.000 l (PN20260783, 2.282 €) | Presupuestado |
+| Saneamiento | Fosa séptica nueva; la fosa antigua se recupera como aljibe de pluviales | Presupuestado (PEB26-0001) |
+| Clima y ACS | Aerotermia (≈8.000 € estimados) | Pendiente: presupuesto. Si se pone suelo radiante, condiciona el XPS |
+
+---
+
+## Lo más urgente para decidir ahora
+
+1. **Lámina bajo la solera e impermeabilización de la franja interior del muro**, antes de hormigonar la casa.
+2. **Superficie y grosor del XPS** de los +5.000 € (casa, caseta, porche); 50–60 mm si va suelo radiante.
+3. **Aislamiento de la cubierta plana**: no está presupuestado y es lo más importante.
+4. **Revoltón terracota visto** en el techo de la casa, no bovedilla plana.
+5. **Tapar la coronación de los muros** cuando llueva, hasta hacer el cinturón.
+6. **Escalera al altell**: definir cómo será.
