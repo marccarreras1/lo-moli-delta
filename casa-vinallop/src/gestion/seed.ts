@@ -707,6 +707,10 @@ export const ENTREGAS_CUENTA = (): EntregaCuenta[] => [
     id: 'ac-fem26-0034', fecha: '2026-11-27', importe: 8000, emisor: 'Euromed Bat (Narbonne, Francia)', documento: 'Factura FEM26-0034', pagado: true,
     nota: 'A cuenta de la obra, sin partida. Factura del 20/11/2026 por 8.000 €, sin IVA (autoliquidación por inversión del sujeto pasivo). Como las anteriores, el concepto no corresponde a la obra (mantenimiento del suelo de una nave) y va a nombre de una empresa: revisar con el gestor. Pagada el viernes 27/11/2026 (indicado por la propiedad).',
   },
+  {
+    id: 'ac-eb26-0076', fecha: '2026-12-07', importe: 6500, emisor: 'Ebrebuilding S.C.C.L. (Santa Bàrbara, Tarragona)', documento: 'Factura EB26-0076', pagado: false,
+    nota: 'A cuenta de la obra, sin partida. Factura del 07/12/2026: base 6.500 € + IVA 21 % (1.365 €) = 7.865 €. A diferencia de las anteriores (Euromed Bat, sin IVA), la emite la constructora española con IVA: se anota la base, que es lo que descuenta de la obra; confirmar si se paga la base o el total y si el IVA se puede evitar o deducir. Como las anteriores, va a nombre de una empresa con concepto de mantenimiento del suelo de una nave: revisar con el gestor. Pendiente de pago.',
+  },
 ];
 
 /** Desviación de la cimentación indicada por la propiedad (20/11/2026): +2.000 € sobre los extras (EXT-01), sin IVA. */

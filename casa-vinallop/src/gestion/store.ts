@@ -680,8 +680,21 @@ function migrate35(data: GestionData): GestionData {
   return { ...data, fases };
 }
 
+/** Factura EB26-0076 de Ebrebuilding (6.500 € + IVA, 07/12/2026), pendiente de pago. */
+function migrate36(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-12-07-eb26-0076';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const pr = data.presupuesto;
+  const nueva = ENTREGAS_CUENTA().find((x) => x.id === 'ac-eb26-0076')!;
+  if (pr.aCuenta.some((x) => x.id === nueva.id)) return data;
+  return { ...data, presupuesto: { ...pr, aCuenta: [...pr.aCuenta, { ...nueva }] } };
+}
+
 /** migraciones en orden: cada una solo se aplica una vez (se anota en MIGRATIONS_KEY) */
-const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35];
+const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35, migrate36];
 
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };

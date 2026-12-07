@@ -228,16 +228,16 @@ describe('entregas a cuenta (sin partida)', () => {
   it('6.000 € pagados en agosto (sin fecha exacta), la FEM26-0031 de 3.500 € y la FEM26-0032 de 10.000 € pagadas y la FEM26-0034 de 8.000 € pagada', () => {
     const ac = g.presupuesto.aCuenta;
     // de los 6.000 € de agosto, 1.500 € (sin IVA) se imputan a la demolición del techo (PAC-01)
-    expect(ac.map((x) => [x.importe, x.pagado])).toEqual([[4500, true], [3500, true], [10000, true], [8000, true]]);
+    expect(ac.map((x) => [x.importe, x.pagado])).toEqual([[4500, true], [3500, true], [10000, true], [8000, true], [6500, false]]);
     expect(ac[0].fecha).toBe('');
-    expect(aCuentaTotales(g.presupuesto)).toEqual({ n: 4, pagado: 26000, porPagar: 0 });
+    expect(aCuentaTotales(g.presupuesto)).toEqual({ n: 5, pagado: 26000, porPagar: 6500 });
     const pagadoPartidas = g.presupuesto.partidas.reduce((a, p) => a + p.pagos.reduce((b, x) => b + x.importe, 0), 0);
     expect(pagadoPartidas + aCuentaTotales(g.presupuesto).pagado).toBe(27500);
   });
   it('se exportan e importan', () => {
     useGestion.getState().resetGestion();
     expect(importGestion(exportGestion())).toEqual({ ok: true });
-    expect(useGestion.getState().presupuesto.aCuenta).toHaveLength(4);
+    expect(useGestion.getState().presupuesto.aCuenta).toHaveLength(5);
   });
 });
 
