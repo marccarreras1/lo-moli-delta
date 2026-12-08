@@ -305,7 +305,16 @@ const furniture: Furniture[] = [
   f({ id: 'butaca-salon', onlyIf: { salon: 'sofa-l' }, type: 'butaca', label: 'Butaca de ratán (propuesta)', roomId: 'dia', x: 14.2, y: 2.15, w: 0.72, d: 0.72, h: 0.75, rot: 90, status: 'propuesto', note: 'Propuesta de mobiliario (02/11/2026): pieza orientativa, se puede quitar o mover. Cierra el estar entre la mesa baja y la estufa, de cara al sofá, sin tapar la cristalera ni el paso al comedor.' }),
   f({ id: 'escritorio-altell', type: 'mesa', label: 'Escritorio de madera 120 × 60 (propuesta)', roomId: 'altell', x: 2.83, y: 0.62, w: 1.2, d: 0.6, h: 0.75, rot: 0, status: 'propuesto', color: '#8d5c3c', note: 'Propuesta de mobiliario (02/11/2026): pieza orientativa, se puede quitar o mover. Bajo la ventana del altell, con luz natural de frente.' }),
   f({ id: 'silla-escritorio-altell', type: 'silla', label: 'Silla de escritorio (propuesta)', roomId: 'altell', x: 2.83, y: 1.15, w: 0.44, d: 0.44, h: 0.82, rot: 180, status: 'propuesto', note: 'Propuesta de mobiliario (02/11/2026): pieza orientativa, se puede quitar o mover.' }),
-  f({ id: 'banera-altell', type: 'banera', label: 'Bañera exenta 170 × 75 (propuesta)', roomId: 'altell', x: 4.95, y: 0.72, w: 1.7, d: 0.75, h: 0.6, rot: 0, status: 'propuesto', note: 'Indicación de la propiedad (02/11/2026): bañera en la habitación del altell. Exenta, contra el frontal A junto a la ventana, encima del pasillo y del baño de abajo: el desagüe baja al baño en menos de 1 m y el agua sube del baño. Pendiente: refuerzo del forjado de madera del altell bajo la bañera (llena pesa ≈300–400 kg), impermeabilización del suelo alrededor, pendiente del desagüe y cómo se separa del vacío de la doble altura (humedad y vistas desde el salón). No está en el presupuesto PEB26-0005.' }),
+  // planta alta completa (propuesta, 08/12/2026): baño compartido y dos dormitorios sobre la zona de día
+  f({ id: 'banera-alta', onlyIf: { plantaAlta: 'completa' }, type: 'banera', label: 'Bañera exenta 170 × 75 (planta alta)', roomId: 'bano-alto', x: 8.42, y: r2(YB - 0.45), w: 1.7, d: 0.75, h: 0.6, rot: 0, status: 'propuesto', note: 'Con la planta completa, la bañera pasa al baño de la planta alta.' }),
+  f({ id: 'lavabo-alto', onlyIf: { plantaAlta: 'completa' }, type: 'lavabo', label: 'Lavabo de obra (planta alta)', roomId: 'bano-alto', x: 9.27, y: 2.55, w: 1.05, d: 0.55, h: 0.85, rot: 90, status: 'propuesto' }),
+  f({ id: 'inodoro-alto', onlyIf: { plantaAlta: 'completa' }, type: 'inodoro', label: 'Inodoro (planta alta)', roomId: 'bano-alto', x: 7.63, y: 2.9, w: 0.38, d: 0.65, h: 0.42, rot: 270, status: 'propuesto' }),
+  f({ id: 'cama-dorm-2', onlyIf: { plantaAlta: 'completa' }, type: 'cama', label: 'Cama 150 × 200 (dormitorio 2)', roomId: 'dorm-2', x: 11.2, y: r2(YB - 1.0), w: 1.5, d: 2.0, h: 0.55, rot: 180, status: 'propuesto' }),
+  f({ id: 'armario-dorm-2', onlyIf: { plantaAlta: 'completa' }, type: 'armario', label: 'Armario (dormitorio 2)', roomId: 'dorm-2', x: 12.52, y: 2.55, w: 1.6, d: 0.5, h: 2.1, rot: 90, status: 'propuesto' }),
+  f({ id: 'cama-dorm-3', onlyIf: { plantaAlta: 'completa' }, type: 'cama', label: 'Cama 150 × 200 (dormitorio 3)', roomId: 'dorm-3', x: 14.6, y: r2(YB - 1.0), w: 1.5, d: 2.0, h: 0.55, rot: 180, status: 'propuesto' }),
+  f({ id: 'armario-dorm-3', onlyIf: { plantaAlta: 'completa' }, type: 'armario', label: 'Armario (dormitorio 3)', roomId: 'dorm-3', x: 13.18, y: 2.55, w: 1.6, d: 0.5, h: 2.1, rot: 270, status: 'propuesto' }),
+  f({ id: 'mesa-dorm-3', onlyIf: { plantaAlta: 'completa' }, type: 'mesa', label: 'Escritorio (dormitorio 3)', roomId: 'dorm-3', x: 15.6, y: 2.2, w: 1.2, d: 0.6, h: 0.75, rot: 90, status: 'propuesto' }),
+  f({ id: 'banera-altell', onlyIf: { plantaAlta: 'altell' }, type: 'banera', label: 'Bañera exenta 170 × 75 (propuesta)', roomId: 'altell', x: 4.95, y: 0.72, w: 1.7, d: 0.75, h: 0.6, rot: 0, status: 'propuesto', note: 'Indicación de la propiedad (02/11/2026): bañera en la habitación del altell. Exenta, contra el frontal A junto a la ventana, encima del pasillo y del baño de abajo: el desagüe baja al baño en menos de 1 m y el agua sube del baño. Pendiente: refuerzo del forjado de madera del altell bajo la bañera (llena pesa ≈300–400 kg), impermeabilización del suelo alrededor, pendiente del desagüe y cómo se separa del vacío de la doble altura (humedad y vistas desde el salón). No está en el presupuesto PEB26-0005.' }),
   f({ id: 'burra-altell', type: 'armario', open: true, label: 'Burra abierta de madera (propuesta)', roomId: 'altell', x: 0.56, y: 2.9, w: 1.5, d: 0.5, h: 1.8, rot: 270, status: 'propuesto', note: 'Propuesta de mobiliario (02/11/2026): pieza orientativa, se puede quitar o mover. Armario abierto contra el lateral izquierdo, al lado de la cama.' }),
 ];
 
@@ -685,6 +694,60 @@ const references: DesignReference[] = [
   ref('ref-comedor-exterior', 'Comedor exterior', 'https://pin.it/6BEmckzBK', 'Mesa circular grande de tablero mineral grueso y pie central, sillas ligeras oscuras con detalles de madera, solera clara.'),
 ];
 
+// ---------------------------------------------------------------- planta alta completa (propuesta, 08/12/2026)
+/**
+ * La propiedad se plantea una planta alta completa, del mismo largo y ancho que la baja, en lugar del altell con la zona de
+ * día a doble altura. Propuesta: forjado en toda la casa salvo el hueco de la escalera; la suite del altell se queda en su
+ * sitio (sin la bañera); distribuidor junto a la escalera y pasillo a lo largo del frontal A; baño compartido y dos
+ * dormitorios hacia el frontal B. Medidas propuestas, sin cálculo de estructura.
+ */
+const ALT_TAB = { levelId: 'altell', thickness: TP, height: 2.39, kind: 'tabique' as const, status: 'propuesto' as const, sourceId: S.prop };
+const X_SUITE = 5.0;
+const Y_PAS_ALTO = r2(ESC[1] + TP / 2);
+const X_BANO_ALTO = 9.6;
+const X_DORM_ALTO = 12.85;
+const PLANTA_COMPLETA: NonNullable<ProjectData['plantaCompleta']> = {
+  note: 'Propuesta (08/12/2026): planta alta completa en lugar del altell. Arriba, suite actual (sin bañera), distribuidor junto a la escalera, pasillo junto al frontal A, baño compartido con bañera y dos dormitorios hacia el frontal B. Abajo la zona de día deja de ser de doble altura (techo a 2,50 m). Sin cálculo de estructura.',
+  quitar: ['doble-altura'],
+  walls: [
+    { ...ALT_TAB, id: 'tab-alta-suite', a: [X_SUITE, y0], b: [X_SUITE, y1] },
+    { ...ALT_TAB, id: 'tab-alta-pasillo', a: [ESC[2], Y_PAS_ALTO], b: [x1, Y_PAS_ALTO] },
+    { ...ALT_TAB, id: 'tab-alta-escalera', a: [r2(ESC[2] + TP / 2), r2(Y_PAS_ALTO + TP / 2)], b: [r2(ESC[2] + TP / 2), y1] },
+    { ...ALT_TAB, id: 'tab-alta-bano', a: [X_BANO_ALTO, r2(Y_PAS_ALTO + TP / 2)], b: [X_BANO_ALTO, y1] },
+    { ...ALT_TAB, id: 'tab-alta-dorm', a: [X_DORM_ALTO, r2(Y_PAS_ALTO + TP / 2)], b: [X_DORM_ALTO, y1] },
+  ],
+  openings: [
+    { id: 'pa-puerta-suite', label: 'Puerta de la suite (planta alta)', wallId: 'tab-alta-suite', kind: 'puerta', offset: 0.9, width: 0.8, sill: 0, height: 2.1, system: { type: 'abatible', leaves: 1, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-puerta-bano', label: 'Puerta del baño (planta alta)', wallId: 'tab-alta-pasillo', kind: 'puerta', offset: 0.35, width: 0.8, sill: 0, height: 2.1, system: { type: 'abatible', leaves: 1, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-puerta-dorm-2', label: 'Puerta del dormitorio 2', wallId: 'tab-alta-pasillo', kind: 'puerta', offset: 2.65, width: 0.8, sill: 0, height: 2.1, system: { type: 'abatible', leaves: 1, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-puerta-dorm-3', label: 'Puerta del dormitorio 3', wallId: 'tab-alta-pasillo', kind: 'puerta', offset: 6.3, width: 0.8, sill: 0, height: 2.1, system: { type: 'abatible', leaves: 1, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-dorm-2', label: 'Ventana del dormitorio 2 (frontal B)', wallId: 'muro-B', kind: 'ventana', offset: onAB(10.5), width: 1.4, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-dorm-3', label: 'Ventana del dormitorio 3 (frontal B)', wallId: 'muro-B', kind: 'ventana', offset: onAB(13.9), width: 1.4, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-bano', label: 'Ventana del baño (planta alta)', wallId: 'muro-B', kind: 'ventana', offset: onAB(7.6), width: 0.8, sill: r2(ALTELL + 1.4), height: 0.7, glazed: 'mate', system: { type: 'abatible', leaves: 1, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-pasillo-1', label: 'Ventana del pasillo alto (frontal A)', wallId: 'muro-A', kind: 'ventana', offset: onAB(9.0), width: 1.2, sill: r2(ALTELL + 0.6), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-pasillo-2', label: 'Ventana del pasillo alto (frontal A)', wallId: 'muro-A', kind: 'ventana', offset: onAB(12.6), width: 1.2, sill: r2(ALTELL + 0.6), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+  ],
+  rooms: [
+    room('altell', 'altell', 'Suite (planta alta)', rect(x0, y0, X_SUITE - TP / 2, y1), 'propuesto', S.prop, 'Suite de la planta alta: la del altell actual, con cama, escritorio y burra, y salida a la terraza del cuarto técnico.'),
+    room('distribuidor-alto', 'altell', 'Distribuidor y pasillo', [[r2(X_SUITE + TP / 2), y0], [x1, y0], [x1, r2(Y_PAS_ALTO - TP / 2)], [ESC[0], r2(Y_PAS_ALTO - TP / 2)], [ESC[0], y1], [r2(X_SUITE + TP / 2), y1]], 'propuesto', S.prop, 'Llegada de la escalera y pasillo de ≈0,95 m a lo largo del frontal A.'),
+    room('bano-alto', 'altell', 'Baño (planta alta)', rect(r2(ESC[2] + TP), r2(Y_PAS_ALTO + TP / 2), r2(X_BANO_ALTO - TP / 2), y1), 'propuesto', S.prop, 'Baño compartido con la bañera exenta, lavabo e inodoro.'),
+    room('dorm-2', 'altell', 'Dormitorio 2', rect(r2(X_BANO_ALTO + TP / 2), r2(Y_PAS_ALTO + TP / 2), r2(X_DORM_ALTO - TP / 2), y1), 'propuesto', S.prop, 'Dormitorio doble hacia el frontal B (sol de tarde y de invierno).'),
+    room('dorm-3', 'altell', 'Dormitorio 3', rect(r2(X_DORM_ALTO + TP / 2), r2(Y_PAS_ALTO + TP / 2), x1, y1), 'propuesto', S.prop, 'Dormitorio doble o estudio hacia el frontal B.'),
+  ],
+  slabs: [
+    { id: 'forjado-altell', levelId: 'altell', thickness: SLAB, status: 'propuesto', sourceId: S.prop, polygon: [[x0, y0], [x1, y0], [x1, y1], [ESC[2], y1], [ESC[2], ESC[1]], [ESC[0], ESC[1]], [ESC[0], y1], [x0, y1]], note: 'Forjado en toda la planta, con el hueco de la escalera (propuesta). Hay que calcularlo: con 5,23 m de luz entre muros hacen falta vigas de más canto que las del altell o un apoyo intermedio.' },
+  ],
+  railings: [
+    { id: 'barandilla-altell', levelId: 'altell', label: 'Barandilla del hueco de la escalera (lado del distribuidor)', points: [[ESC[0], ESC[1]], [ESC[0], r2(y1 - 0.65)]], height: 1.0, material: 'vidrio', spacing: 0, status: 'propuesto', sourceId: S.prop },
+    { id: 'barandilla-hueco', levelId: 'altell', label: 'Barandilla del hueco de la escalera (lado del pasillo)', points: [[ESC[0], ESC[1]], [ESC[2], ESC[1]]], height: 1.0, material: 'vidrio', spacing: 0, status: 'propuesto', sourceId: S.prop },
+  ],
+  views: [
+    { id: 'pa-01-pasillo', label: 'Planta alta · pasillo y dormitorios (propuesta)', group: 'interior', eyeLevel: true, roomId: 'distribuidor-alto', elevation: r2(PB_EL + ALTELL), position: [5.5, 0.78, 1.6], target: [15.5, 0.78, 1.4], fov: 70 },
+    { id: 'pa-02-dormitorio-2', label: 'Planta alta · dormitorio 2 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [10.2, 1.8, 1.6], target: [11.6, 5.2, 1.2], fov: 72 },
+    { id: 'pa-03-bano', label: 'Planta alta · baño con bañera (propuesta)', group: 'interior', eyeLevel: true, roomId: 'bano-alto', elevation: r2(PB_EL + ALTELL), position: [8.1, 1.7, 1.6], target: [8.4, 5.4, 0.9], fov: 74 },
+  ],
+};
+
 const PROJECT: ProjectData = {
   id: 'casa-vinallop',
   name: 'Casa Vinallop',
@@ -831,6 +894,7 @@ const PROJECT: ProjectData = {
   // propuesta de la propiedad (18/10/2026, boceto del alzado): la zona del comedor se ve muy alta y se baja;
   // la parte alta del interior queda a 4 m del suelo (cara inferior de la cubierta, clave de la volta)
   lighting: LIGHTING,
+  plantaCompleta: PLANTA_COMPLETA,
   escalonComedor: { x: 10.4, libre: 4.0, top: r2(PB_EL + 4.0 + 0.25), note: 'Descartado (propiedad, 28/10/2026): «al final el techo lo puedes hacer todo plano a 6 m»; queda como variante. Boceto de la propiedad: volumen alto de 6 m (altell, baño, escalera y cocina) y zona de comedor y salón más baja. La propiedad fija la parte alta del interior de esa zona a 4,00 m sobre el suelo interior (clave de la volta, cara inferior de la cubierta; ≈3,90 m bajo las vigas). Con el suelo interior a +0,36 y la cubierta de 0,25 m, los muros coronan a ≈4,61 m sobre el terreno (más el peto si se elige el remate ibicenco). Posición del escalón (≈10,4 m desde el extremo del dormitorio) medida sobre el boceto: pendiente de fijar. Sin cálculo de estructura ni de impermeabilización del encuentro.' },
   facades: { A: 'Frontal A', B: 'Frontal B', izquierdo: 'Lateral izquierdo', derecho: 'Lateral derecho' },
   notices: ['Geometría de los bocetos fotografiados y de las respuestas de la propiedad. Revisa las preguntas en «Medidas y documentación».'],

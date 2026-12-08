@@ -227,7 +227,7 @@ export interface Furniture {
   underStair?: boolean;
   /** solo aparece con esa opción de diseño (p. ej. estufa o chimenea de obra) */
   /** se muestra solo con estas opciones (una lista admite cualquiera de sus valores) */
-  onlyIf?: { chimenea?: 'estufa' | 'obra'; mesaComedor?: MesaComedor | MesaComedor[]; salon?: 'sofa-l' | 'enfrentados' };
+  onlyIf?: { chimenea?: 'estufa' | 'obra'; mesaComedor?: MesaComedor | MesaComedor[]; salon?: 'sofa-l' | 'enfrentados'; plantaAlta?: 'altell' | 'completa' };
 }
 
 export type RoofType = 'dos-aguas' | 'un-agua' | 'un-agua-teja' | 'plana' | 'plana-peto';
@@ -534,6 +534,13 @@ export interface ProjectData {
   /** opción de bajar la zona del comedor: desde x (planta) la cubierta corona a `top` sobre el terreno */
   /** escalón de la zona de comedor: desde x la casa corona a `top` (sobre el terreno); `libre`: altura interior hasta la cara inferior de la cubierta */
   escalonComedor?: { x: number; top: number; libre?: number; note: string };
+  /** planta alta completa (opción): lo que se añade y lo que se quita respecto al altell */
+  plantaCompleta?: {
+    walls: Wall[]; openings: Opening[]; rooms: Room[]; slabs: Slab[]; railings: Railing[]; views: CameraPreset[];
+    /** ids que se sustituyen o se quitan (forjado, estancias, trazos) */
+    quitar: string[];
+    note: string;
+  };
   /** fachadas identificadas: id → nombre visible */
   facades: Record<string, string>;
   notices: string[];
@@ -579,6 +586,8 @@ export interface DesignOptions {
   salon: 'sofa-l' | 'enfrentados';
   /** zona de comedor: con la casa entera a 6 m (doble altura) o bajada a 4 m (propuesta de la propiedad) */
   alturaComedor: 'alta' | 'baja';
+  /** planta alta: solo el altell sobre dormitorio y baño (con doble altura en la zona de día) o planta completa (propuesta) */
+  plantaAlta: 'altell' | 'completa';
 }
 
 export const EXTRA_OPENINGS: { key: string; label: string }[] = [
@@ -598,7 +607,7 @@ export const PROPUESTA_VENTANAS = ['ventilacion-cruzada', 'ventana-dormitorio', 
 /** mesa de comedor del interior; «ninguna» la quita (con sus sillas) */
 export type MesaComedor = 'rectangular' | 'redonda' | 'ninguna';
 
-export const DEFAULT_OPTIONS: DesignOptions = { celosia: 'A', lamparas: 'A', lamparasUbicacion: 'isla', puertaEntrada: 'tablones', entradaSaliente: false, ventanal: '7', aberturas: [], lamparaExterior: 'arbol', chimenea: 'estufa', mesaComedor: 'rectangular', salon: 'sofa-l', alturaComedor: 'alta' };
+export const DEFAULT_OPTIONS: DesignOptions = { celosia: 'A', lamparas: 'A', lamparasUbicacion: 'isla', puertaEntrada: 'tablones', entradaSaliente: false, ventanal: '7', aberturas: [], lamparaExterior: 'arbol', chimenea: 'estufa', mesaComedor: 'rectangular', salon: 'sofa-l', alturaComedor: 'alta', plantaAlta: 'altell' };
 
 export interface Layout extends ProjectData {
   options: DesignOptions;

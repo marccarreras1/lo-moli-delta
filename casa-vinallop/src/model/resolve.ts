@@ -35,9 +35,27 @@ export interface Variant {
   furnitureOverrides: Record<string, FurnitureOverride>;
 }
 
-export function resolveLayout(p: ProjectData, v: Variant | null): Layout {
+export function resolveLayout(p0: ProjectData, v: Variant | null): Layout {
   const ov = v?.openingOverrides ?? {};
   const options = { ...DEFAULT_OPTIONS, ...(v?.options ?? {}) };
+  // planta alta completa (opción): se sustituye el forjado del altell y se añaden tabiques, huecos, estancias y barandillas
+  const pc = p0.plantaCompleta;
+  const p: ProjectData = pc && options.plantaAlta === 'completa'
+    ? (() => {
+      const nuevos = new Set([...pc.rooms, ...pc.slabs, ...pc.railings, ...pc.walls].map((x) => x.id));
+      const fuera = (x: { id: string }) => !pc.quitar.includes(x.id) && !nuevos.has(x.id);
+      return {
+        ...p0,
+        walls: [...p0.walls.filter(fuera), ...pc.walls],
+        openings: [...p0.openings, ...pc.openings],
+        rooms: [...p0.rooms.filter(fuera), ...pc.rooms],
+        slabs: [...p0.slabs.filter(fuera), ...pc.slabs],
+        railings: [...(p0.railings ?? []).filter(fuera), ...pc.railings],
+        traces: p0.traces.filter(fuera),
+        views: [...(p0.views ?? []), ...pc.views],
+      };
+    })()
+    : p0;
   // aberturas alternativas: solo las que la variante activa
   const active = (o: Opening) => {
     if (!o.variantKey) return true;

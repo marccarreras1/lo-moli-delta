@@ -205,6 +205,13 @@ function ProposalsSection() {
           ))}
         </fieldset>
       )}
+      {project.plantaCompleta && (
+        <>
+          <Segmented label="Planta alta" id="opt-planta-alta" value={o.plantaAlta} onChange={(x) => setOption('plantaAlta', x)}
+            options={[{ value: 'altell', label: 'Altell (actual)' }, { value: 'completa', label: 'Planta completa (propuesta)' }]} />
+          {o.plantaAlta === 'completa' && <p className="hint">{project.plantaCompleta.note}</p>}
+        </>
+      )}
       {project.escalonComedor && (
         <>
           <Segmented label="Altura de la zona de comedor" id="opt-altura-comedor" value={o.alturaComedor} onChange={(x) => setOption('alturaComedor', x)}
@@ -343,7 +350,7 @@ function SelectionBlock() {
 
 /** Vistas preparadas del proyecto (posiciones fijas comprobadas) y vistas favoritas del usuario. */
 function PreparedViews() {
-  const { project } = useModel();
+  const { layout } = useModel();
   const goView = useStore((s) => s.goView);
   const current = useStore((s) => s.lastPreset[s.tab]);
   const favorites = useStore((s) => s.favorites);
@@ -351,7 +358,8 @@ function PreparedViews() {
   const removeFavorite = useStore((s) => s.removeFavorite);
   const goFavorite = useStore((s) => s.goFavorite);
   const [name, setName] = useState('');
-  const views = project.views ?? [];
+  // las vistas de la planta completa solo aparecen con esa opción
+  const views = layout.views ?? [];
   if (!views.length && !favorites.length) return null;
   const tabOf = (g: string) => (g === 'interior' ? 'interior' : g === 'planta' ? 'plantas' : 'exterior') as 'exterior' | 'plantas' | 'interior';
   return (
