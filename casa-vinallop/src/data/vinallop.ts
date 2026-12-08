@@ -860,7 +860,7 @@ const PLANTA_PASARELA: NonNullable<ProjectData['plantaPasarela']> = {
   views: [
     { id: 'ps-01-comedor-hueco', label: 'Hueco y pasarela · comedor y doble altura (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [12.2, 4.6, 1.6], target: [6.6, 1.2, 2.6], fov: 76 },
     { id: 'ps-02-cocina', label: 'Hueco y pasarela · cocina y baño (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [5.75, 0.75, 1.6], target: [2.4, 5.0, 1.0], fov: 78 },
-    { id: 'ps-03-doble-altura', label: 'Hueco y pasarela · mirando arriba (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [9.6, 3.2, 1.5], target: [6.6, 2.4, 4.6], fov: 74 },
+    { id: 'ps-03-doble-altura', label: 'Hueco y pasarela · mirando arriba (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [7.65, 0.7, 1.5], target: [6.4, 3.2, 4.9], fov: 82 },
     { id: 'ps-04-pasarela', label: 'Hueco y pasarela · desde el pasillo alto (propuesta)', group: 'interior', eyeLevel: true, roomId: 'pasillo-alto', elevation: r2(PB_EL + ALTELL), position: [9.6, 5.0, 1.6], target: [3.0, 2.2, 0.6], fov: 74 },
     { id: 'ps-05-suite', label: 'Hueco y pasarela · suite (propuesta)', group: 'interior', eyeLevel: true, roomId: 'altell', elevation: r2(PB_EL + ALTELL), position: [1.0, 1.2, 1.6], target: [9.0, 3.6, 0.8], fov: 74 },
     { id: 'ps-06-dormitorio-2', label: 'Hueco y pasarela · dormitorio 2 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [12.7, 4.0, 1.6], target: [10.6, 0.4, 0.9], fov: 74 },
