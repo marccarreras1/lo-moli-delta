@@ -749,8 +749,7 @@ const PLANTA_COMPLETA: NonNullable<ProjectData['plantaCompleta']> = {
     { id: 'pa-02-dormitorio-2', label: 'Planta alta · dormitorio 2 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [10.2, 1.8, 1.6], target: [11.6, 5.2, 1.2], fov: 72 },
     { id: 'pa-03-bano', label: 'Planta alta · baño con bañera (propuesta)', group: 'interior', eyeLevel: true, roomId: 'bano-alto', elevation: r2(PB_EL + ALTELL), position: [8.1, 1.7, 1.6], target: [8.4, 5.4, 0.9], fov: 74 },
     { id: 'pa-04-suite', label: 'Planta alta · suite (propuesta)', group: 'interior', eyeLevel: true, roomId: 'altell', elevation: r2(PB_EL + ALTELL), position: [4.4, 1.2, 1.6], target: [1.2, 4.6, 1.0], fov: 74 },
-    { id: 'pa-05-dormitorio-3', label: 'Planta alta · dormitorio 3 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-3', elevation: r2(PB_EL + ALTELL), position: [13.75, 1.7, 1.6], target: [15.6, 5.0, 1.1], fov: 74 },
-    { id: 'pa-06-llegada-escalera', label: 'Planta alta · llegada de la escalera y pasillo (propuesta)', group: 'interior', eyeLevel: true, roomId: 'distribuidor-alto', elevation: r2(PB_EL + ALTELL), position: [5.5, 4.9, 1.6], target: [9.0, 0.6, 1.3], fov: 74 },
+    { id: 'pa-05-dormitorio-3', label: 'Planta alta · dormitorio 3 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-3', elevation: r2(PB_EL + ALTELL), position: [14.3, 1.75, 1.6], target: [14.9, 5.4, 1.1], fov: 76 },
   ],
 };
 
