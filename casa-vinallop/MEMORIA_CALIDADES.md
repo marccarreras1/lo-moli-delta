@@ -111,18 +111,17 @@ Importes sin IVA (pagos desde el extranjero).
 
 ---
 
-## 10. Productos identificados en obra
+## 10. Productos usados en obra
 
-Referencias leídas en las etiquetas de las fotos de la propiedad. Sirven para comprobar fichas técnicas y garantías.
+Materiales colocados en obra, con su referencia, qué son, sus características y dónde se han usado. Sirven para pedir fichas técnicas y garantías.
 
-| Producto | Fabricante | Datos de la etiqueta | Dónde se usa | Foto |
-|---|---|---|---|---|
-| **ChovAFOAM 300 M40** (poliestireno extruido XPS) | BMI · Asfaltos Chova S.A.U. | 40 mm; placa de 1250 × 600 mm; 9 placas = 6,75 m² por paquete; λ 0,034 W/mK; R 1,15 m²K/W; compresión CS(10/Y) 300 kPa; EN 13164; Euroclase de emisiones A+; certificado AENOR | Bajo la solera y en el canto de la solera de la caseta; acopiado para la casa | 03/12/2026 |
-| **Supermul** (imprimador de superficies a impermeabilizar) | BMI · Chova | Emulsión bituminosa no iónica con cargas, soluble en agua, sin disolventes (COV 0,00 g/l); 25 kg; UNE 104231; lote 605201 del 27/01/2026; consumo ≈300–500 g/m²; puente de adherencia antes de soldar láminas asfálticas; **«producto no apto para intemperie»** | Capa negra en el suelo y el peto de la terraza de la caseta | 08/12/2026 |
-| Segundo bidón azul (BMI · Chova) | BMI · Chova | La etiqueta no se lee entera en la foto | Junto al Supermul | 08/12/2026 |
-| Puerta metálica galvanizada | — | Sin etiqueta visible | Cuarto técnico | 03/12/2026 |
+| Producto | Qué es | Características | Dónde se ha usado |
+|---|---|---|---|
+| **ChovAFOAM 300 M40** · BMI · Asfaltos Chova | Aislante térmico de poliestireno extruido (XPS) en placas rígidas | 40 mm de grosor; placas de 1250 × 600 mm (paquetes de 9 placas = 6,75 m²); λ 0,034 W/mK; R 1,15 m²K/W; resistencia a compresión 300 kPa; norma EN 13164; certificado AENOR | Bajo la solera y en el canto perimetral de la solera de la caseta; previsto para la solera de la casa |
+| **Supermul** · BMI · Chova | Imprimación bituminosa: emulsión de betún en agua que prepara la superficie y hace de puente de adherencia antes de soldar una lámina asfáltica | Sin disolventes; bidones de 25 kg; norma UNE 104231; consumo ≈300–500 g/m²; **no es apto para quedar a la intemperie**: necesita una lámina o membrana encima | Suelo y peto de la terraza de la caseta (terraza del altell) |
+| Puerta metálica galvanizada | Puerta de chapa de acero galvanizado | — | Cuarto técnico |
 
-Pendiente: identificar la lámina o membrana que irá encima del Supermul en la terraza y pedir sus fichas técnicas.
+Pendiente: qué lámina o membrana irá encima del Supermul en la terraza.
 
 ---
 
