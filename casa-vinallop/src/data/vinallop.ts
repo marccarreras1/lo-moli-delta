@@ -851,13 +851,14 @@ const PLANTA_PASARELA: NonNullable<ProjectData['plantaPasarela']> = {
     { id: 'barandilla-escalera', levelId: 'pb', label: 'Barandilla de la escalera', points: [[ESC_PS[2], ESC_PS[1]], [ESC_PS[2], ESC_PS[3]]], rise: [0.19, ALTELL], height: 1.0, material: 'barrotes', spacing: 0.11, color: 'carpinteria', status: 'propuesto', sourceId: S.prop },
   ],
   stairs: [
-    { id: 'escalera', fromLevel: 'pb', toLevel: 'altell', rect: ESC_PS, up: '+y', topFlush: true, risers: 15, status: 'propuesto', sourceId: S.prop, note: 'Escalera recta de 1,20 m que sube hacia el frontal B y desembarca en la pasarela: 15 tabicas de ≈0,187 m y 14 huellas de ≈0,27 m (propuesta).' },
+    { id: 'escalera', fromLevel: 'pb', toLevel: 'altell', rect: ESC_PS, up: '+y', topFlush: true, openUnderFrom: 1.4, risers: 15, status: 'propuesto', sourceId: S.prop, note: 'Escalera recta de 1,20 m que sube hacia el frontal B y desembarca en la pasarela: 15 tabicas de ≈0,187 m y 14 huellas de ≈0,27 m, volada a partir del primer metro para dejar ver la cocina (propuesta).' },
   ],
   pendants: [
     { id: 'lamparas-isla', location: 'isla', label: 'Sobre la isla', points: [[3.9, 3.5], [4.4, 3.5], [4.9, 3.5]], bottom: 1.65, status: 'propuesto', note: 'Tres piezas sobre la isla de la cocina.' },
+    { id: 'lamparas-salon', location: 'salon', label: 'Sobre la mesa de comedor', points: [[9.4, 1.85], [9.9, 1.85], [10.4, 1.85]], bottom: 1.6, status: 'propuesto', note: 'Tres piezas sobre la mesa de comedor del ventanal.' },
   ],
   views: [
-    { id: 'ps-01-comedor-hueco', label: 'Hueco y pasarela · comedor y doble altura (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [13.2, 3.9, 1.6], target: [6.8, 1.6, 3.2], fov: 72 },
+    { id: 'ps-01-comedor-hueco', label: 'Hueco y pasarela · comedor y doble altura (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [12.2, 4.6, 1.6], target: [6.6, 1.2, 2.6], fov: 76 },
     { id: 'ps-02-cocina', label: 'Hueco y pasarela · cocina y baño (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [8.6, 1.4, 1.6], target: [3.2, 4.4, 1.2], fov: 72 },
     { id: 'ps-03-doble-altura', label: 'Hueco y pasarela · mirando arriba (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [9.6, 3.2, 1.5], target: [6.6, 2.4, 4.6], fov: 74 },
     { id: 'ps-04-pasarela', label: 'Hueco y pasarela · desde el pasillo alto (propuesta)', group: 'interior', eyeLevel: true, roomId: 'pasillo-alto', elevation: r2(PB_EL + ALTELL), position: [9.6, 5.0, 1.6], target: [3.0, 2.2, 0.6], fov: 74 },
