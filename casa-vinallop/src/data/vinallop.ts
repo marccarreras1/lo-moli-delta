@@ -724,6 +724,9 @@ const PLANTA_COMPLETA: NonNullable<ProjectData['plantaCompleta']> = {
     { id: 'pa-ventana-dorm-2', label: 'Ventana del dormitorio 2 (frontal B)', wallId: 'muro-B', kind: 'ventana', offset: onAB(10.5), width: 1.4, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
     { id: 'pa-ventana-dorm-3', label: 'Ventana del dormitorio 3 (frontal B)', wallId: 'muro-B', kind: 'ventana', offset: onAB(13.9), width: 1.4, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
     { id: 'pa-ventana-bano', label: 'Ventana del baño (planta alta)', wallId: 'muro-B', kind: 'ventana', offset: onAB(7.6), width: 0.8, sill: r2(ALTELL + 1.4), height: 0.7, glazed: 'mate', system: { type: 'abatible', leaves: 1, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-suite', label: 'Ventana de la suite (frontal B)', wallId: 'muro-B', kind: 'ventana', offset: onAB(0.9), width: 1.0, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-dorm-3-lateral', label: 'Ventana del dormitorio 3 (lateral del algarrobo)', wallId: 'muro-derecho', kind: 'ventana', offset: 2.6, width: 1.2, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
+    { id: 'pa-ventana-pasillo-fondo', label: 'Ventana al fondo del pasillo alto (lateral del algarrobo)', wallId: 'muro-derecho', kind: 'ventana', offset: 0.25, width: 0.7, sill: r2(ALTELL + 0.6), height: 1.4, system: { type: 'abatible', leaves: 1, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
     { id: 'pa-ventana-pasillo-1', label: 'Ventana del pasillo alto (frontal A)', wallId: 'muro-A', kind: 'ventana', offset: onAB(9.0), width: 1.2, sill: r2(ALTELL + 0.6), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
     { id: 'pa-ventana-pasillo-2', label: 'Ventana del pasillo alto (frontal A)', wallId: 'muro-A', kind: 'ventana', offset: onAB(12.6), width: 1.2, sill: r2(ALTELL + 0.6), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' }, status: 'propuesto', sourceId: S.prop },
   ],
@@ -745,6 +748,9 @@ const PLANTA_COMPLETA: NonNullable<ProjectData['plantaCompleta']> = {
     { id: 'pa-01-pasillo', label: 'Planta alta · pasillo y dormitorios (propuesta)', group: 'interior', eyeLevel: true, roomId: 'distribuidor-alto', elevation: r2(PB_EL + ALTELL), position: [5.5, 0.78, 1.6], target: [15.5, 0.78, 1.4], fov: 70 },
     { id: 'pa-02-dormitorio-2', label: 'Planta alta · dormitorio 2 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [10.2, 1.8, 1.6], target: [11.6, 5.2, 1.2], fov: 72 },
     { id: 'pa-03-bano', label: 'Planta alta · baño con bañera (propuesta)', group: 'interior', eyeLevel: true, roomId: 'bano-alto', elevation: r2(PB_EL + ALTELL), position: [8.1, 1.7, 1.6], target: [8.4, 5.4, 0.9], fov: 74 },
+    { id: 'pa-04-suite', label: 'Planta alta · suite (propuesta)', group: 'interior', eyeLevel: true, roomId: 'altell', elevation: r2(PB_EL + ALTELL), position: [4.4, 1.2, 1.6], target: [1.2, 4.6, 1.0], fov: 74 },
+    { id: 'pa-05-dormitorio-3', label: 'Planta alta · dormitorio 3 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-3', elevation: r2(PB_EL + ALTELL), position: [13.75, 1.7, 1.6], target: [15.6, 5.0, 1.1], fov: 74 },
+    { id: 'pa-06-llegada-escalera', label: 'Planta alta · llegada de la escalera y pasillo (propuesta)', group: 'interior', eyeLevel: true, roomId: 'distribuidor-alto', elevation: r2(PB_EL + ALTELL), position: [5.5, 4.9, 1.6], target: [9.0, 0.6, 1.3], fov: 74 },
   ],
 };
 
