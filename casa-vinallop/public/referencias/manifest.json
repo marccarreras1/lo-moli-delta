@@ -13,7 +13,8 @@
   "obra-1120": "Situación de la obra (19–20/11/2026)",
   "obra-1126": "Situación de la obra (26/11/2026)",
   "obra-1127": "Situación de la obra (27/11/2026)",
-  "obra-1203": "Situación de la obra (03/12/2026)"
+  "obra-1203": "Situación de la obra (03/12/2026)",
+  "obra-1208": "Situación de la obra (08/12/2026)"
  },
  "refs": {
   "01": {
@@ -1200,6 +1201,94 @@
    "h": 1800,
    "grupo": "obra-1203",
    "titulo": "Solera de la caseta hormigonándose: XPS horizontal bajo la solera y malla de acero apoyada directamente sobre el XPS"
+  },
+  {
+   "id": "obra-106-supermul",
+   "src": "referencias/obra-106-supermul.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Bidón de Supermul (BMI · Chova): imprimador de emulsión bituminosa para preparar superficies antes de la lámina asfáltica"
+  },
+  {
+   "id": "obra-107-supermul-etiqueta",
+   "src": "referencias/obra-107-supermul-etiqueta.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Etiqueta del Supermul: emulsión bituminosa no iónica, 25 kg, «producto no apto para intemperie»"
+  },
+  {
+   "id": "obra-108-vista-olivar",
+   "src": "referencias/obra-108-vista-olivar.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Vista desde arriba hacia el olivar y la sierra"
+  },
+  {
+   "id": "obra-109-muro-piedra-xps",
+   "src": "referencias/obra-109-muro-piedra-xps.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Zona del frontal B tras el derribo del muro encalado: queda el muro de mampostería; XPS verde en el pie del muro nuevo junto al olivo y escombro mezclado"
+  },
+  {
+   "id": "obra-110-pilar-peto",
+   "src": "referencias/obra-110-pilar-peto.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Espera de pilar en la esquina del peto de la terraza, con la primera hilada pintada de negro"
+  },
+  {
+   "id": "obra-111-muro-nuevo-pilares",
+   "src": "referencias/obra-111-muro-nuevo-pilares.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Muro nuevo de bloque con pilares armados en los huecos, sobre la zapata; escombro mezclado al lado"
+  },
+  {
+   "id": "obra-112-terraza-impermeabilizada",
+   "src": "referencias/obra-112-terraza-impermeabilizada.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Terraza de la caseta con una capa bituminosa negra en toda la superficie y subiendo por el peto"
+  },
+  {
+   "id": "obra-113-terraza-impermeabilizada-2",
+   "src": "referencias/obra-113-terraza-impermeabilizada-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Terraza de la caseta impermeabilizada (otra toma), con pisadas sobre la capa"
+  },
+  {
+   "id": "obra-114-terraza-esquina-peto",
+   "src": "referencias/obra-114-terraza-esquina-peto.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Esquina de la terraza: capa bituminosa subiendo por el peto y huecos del bloque abiertos arriba"
+  },
+  {
+   "id": "obra-115-terraza-sierra",
+   "src": "referencias/obra-115-terraza-sierra.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Terraza de la caseta con la sierra al fondo"
+  },
+  {
+   "id": "obra-116-terraza-sierra-2",
+   "src": "referencias/obra-116-terraza-sierra-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1208",
+   "titulo": "Terraza de la caseta con la sierra al fondo (otra toma)"
   }
  ]
 }

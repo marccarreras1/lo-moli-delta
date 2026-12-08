@@ -49,7 +49,7 @@ Importes sin IVA (pagos desde el extranjero).
 |---|---|---|
 | Cubierta plana | Perímetro para recoger aguas, mortero con pendientes e impermeabilización (PAC-07) | Presupuestado |
 | Aislamiento de cubierta | **No está en ningún presupuesto.** Recomendado: XPS de 6–8 cm en cubierta invertida (por encima de la impermeabilización) | Pendiente: es lo que más importa aislar |
-| Terraza del altell | Peto de bloque de ≈1 m; compresión con mallazo, pendientes hacia la gárgola, aislamiento e impermeabilización con remonte en el peto | En obra el peto; el acabado, pendiente |
+| Terraza del altell | Peto de bloque de ≈1 m; compresión con mallazo, pendientes hacia la gárgola, aislamiento e impermeabilización con remonte en el peto | En obra: peto y capa bituminosa de imprimación (Supermul de BMI · Chova, no apta para intemperie) en suelo y peto. Pendiente: lámina o membrana, aislamiento, pendientes, desagüe y protección transitable |
 | Remates | Piedra de remate en petos y terraza (la aporta la propiedad, PEB26-0005) | Presupuestado |
 | Pluviales | Cadena de lluvia de tejas en la esquina de la entrada hacia el aljibe; tres bajantes (PEB26-0005) que conviene llevar al aljibe y no al campo | Decidido / presupuestado |
 

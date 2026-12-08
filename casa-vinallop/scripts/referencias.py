@@ -49,6 +49,7 @@ GRUPOS = {
     'obra-1126': 'Situación de la obra (26/11/2026)',
     'obra-1127': 'Situación de la obra (27/11/2026)',
     'obra-1203': 'Situación de la obra (03/12/2026)',
+    'obra-1208': 'Situación de la obra (08/12/2026)',
 }
 
 # fotos sueltas: md5 del original (12 primeros caracteres) → (id, grupo, título)
@@ -194,6 +195,17 @@ FOTOS = {
     '4c929243ecc7': ('obra-103-muros-viejos-algarrobo', 'obra-1203', 'Muro de mampostería y muro encalado que quedan en pie junto al algarrobo podado; zanja de zapata delante'),
     'e5e50a32f7a5': ('obra-104-muro-nuevo-muros-viejos', 'obra-1203', 'Muro nuevo de bloque a media altura y, detrás, los muros viejos con el escombro del derribo'),
     '22c9550ac15c': ('obra-105-xps-mallazo-solera', 'obra-1203', 'Solera de la caseta hormigonándose: XPS horizontal bajo la solera y malla de acero apoyada directamente sobre el XPS'),
+    '91b3163b225c': ('obra-106-supermul', 'obra-1208', 'Bidón de Supermul (BMI · Chova): imprimador de emulsión bituminosa para preparar superficies antes de la lámina asfáltica'),
+    '92655adf246f': ('obra-107-supermul-etiqueta', 'obra-1208', 'Etiqueta del Supermul: emulsión bituminosa no iónica, 25 kg, «producto no apto para intemperie»'),
+    '6671e54c6c8f': ('obra-108-vista-olivar', 'obra-1208', 'Vista desde arriba hacia el olivar y la sierra'),
+    '7c37e623ae04': ('obra-109-muro-piedra-xps', 'obra-1208', 'Zona del frontal B tras el derribo del muro encalado: queda el muro de mampostería; XPS verde en el pie del muro nuevo junto al olivo y escombro mezclado'),
+    '7ac330afabed': ('obra-110-pilar-peto', 'obra-1208', 'Espera de pilar en la esquina del peto de la terraza, con la primera hilada pintada de negro'),
+    'a18132fb5df7': ('obra-111-muro-nuevo-pilares', 'obra-1208', 'Muro nuevo de bloque con pilares armados en los huecos, sobre la zapata; escombro mezclado al lado'),
+    '72f8b79ed36f': ('obra-112-terraza-impermeabilizada', 'obra-1208', 'Terraza de la caseta con una capa bituminosa negra en toda la superficie y subiendo por el peto'),
+    'e06e17fb243b': ('obra-113-terraza-impermeabilizada-2', 'obra-1208', 'Terraza de la caseta impermeabilizada (otra toma), con pisadas sobre la capa'),
+    '49c974c4c422': ('obra-114-terraza-esquina-peto', 'obra-1208', 'Esquina de la terraza: capa bituminosa subiendo por el peto y huecos del bloque abiertos arriba'),
+    '5b5a7b9c3e3c': ('obra-115-terraza-sierra', 'obra-1208', 'Terraza de la caseta con la sierra al fondo'),
+    '5e6ea7d313b4': ('obra-116-terraza-sierra-2', 'obra-1208', 'Terraza de la caseta con la sierra al fondo (otra toma)'),
 }
 
 

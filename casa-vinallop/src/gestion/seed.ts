@@ -613,6 +613,22 @@ export const SEGUIMIENTO_2026_12_03 = (): Seguimiento[] => [
     'XPS dentro de los extras (EXT-01). La malla debe ir sobre separadores de 2–3 cm para quedar dentro del hormigón; confirmar si hay lámina de polietileno bajo el XPS. En la casa: relleno limpio, lámina con remonte de 15–20 cm, XPS, malla con separadores y hormigón.', ['105-xps-mallazo-solera']),
 ];
 
+/** Fotos de la propiedad del 08/12/2026: impermeabilización bituminosa de la terraza y derribo del muro encalado. */
+export const SEGUIMIENTO_FECHA_1208 = '2026-12-08';
+const seg08 = (n: number, partida: string, estado: Seguimiento['estado'], texto: string, motivo: string, fotos: string[]): Seguimiento => ({
+  id: `seg-${SEGUIMIENTO_FECHA_1208}-${String(n).padStart(2, '0')}`, fecha: SEGUIMIENTO_FECHA_1208, texto, partida, motivo, estado, fotos: fotos.map((f) => `obra-${f}`),
+});
+export const SEGUIMIENTO_2026_12_08 = (): Seguimiento[] => [
+  seg08(1, EXTRAS_CODIGO, 'a comprobar', 'Terraza de la caseta con una capa bituminosa negra en toda la superficie y subiendo por el peto; en obra, bidones de Supermul (BMI · Chova), un imprimador de emulsión bituminosa que según su etiqueta no es apto para intemperie.',
+    'Caseta y terraza del altell (EXT-01). El Supermul es la imprimación previa a una lámina asfáltica, no una impermeabilización final: confirmar que encima va lámina (o membrana apta para exterior), aislamiento, pendientes hacia la gárgola y protección transitable. No se ven pendientes ni desagüe.', ['112-terraza-impermeabilizada', '113-terraza-impermeabilizada-2', '114-terraza-esquina-peto', '106-supermul', '107-supermul-etiqueta']),
+  seg08(2, EXTRAS_CODIGO, 'a comprobar', 'Peto de la terraza con los huecos del bloque abiertos arriba y esperas de pilar en las esquinas.',
+    'Cerrar los huecos y rematar el peto con albardilla o la piedra de remate (PEB26-0005) para que el agua no entre en el bloque.', ['114-terraza-esquina-peto', '110-pilar-peto']),
+  seg08(3, EXTRAS_CODIGO, 'en curso', 'Derribado el muro encalado del frontal B; sigue en pie el muro de mampostería. Muro nuevo de bloque con pilares armados en marcha y XPS verde al pie del muro nuevo junto al olivo.',
+    'Derribo de las paredes actuales y muros nuevos (EXT-01).', ['109-muro-piedra-xps', '111-muro-nuevo-pilares']),
+  seg08(4, 'PAC-11', 'a comprobar', 'Sigue habiendo escombro mezclado (teja, azulejo, cerámica) en el interior de la casa.',
+    'Relleno del alzado (PAC-11): retirarlo antes de la solera.', ['109-muro-piedra-xps', '111-muro-nuevo-pilares']),
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -662,7 +678,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',
