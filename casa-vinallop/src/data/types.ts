@@ -53,6 +53,10 @@ export interface Slab {
   levelId: string;
   polygon: Vec2[];
   thickness: number;
+  /** cara inferior vista: revoltón cerámico entre vigas */
+  ceiling?: 'revolton';
+  /** chapa metálica en el color de la carpintería (pasarela) */
+  material?: 'metal';
   status: DataStatus;
   sourceId: string;
   note?: string;
@@ -96,6 +100,16 @@ export interface Trace {
 }
 
 /** Barandilla sobre el suelo de un nivel (p. ej. el borde del altell hacia la doble altura). */
+/** variante de planta: lo que se añade, se sustituye (mismo id) o se quita respecto a la casa base */
+export interface PlantaVariante {
+  walls: Wall[]; openings: Opening[]; rooms: Room[]; slabs: Slab[]; railings: Railing[]; views: CameraPreset[];
+  stairs?: Stair[];
+  pendants?: PendantGroup[];
+  /** ids que se quitan (muros, huecos, estancias, forjados, barandillas, trazos y muebles) */
+  quitar: string[];
+  note: string;
+}
+
 export interface Railing {
   id: string;
   levelId: string;
@@ -106,6 +120,8 @@ export interface Railing {
   material: 'vidrio' | 'barrotes';
   /** separación entre barrotes */
   spacing: number;
+  /** color de la carpintería (azul humo) en lugar del metal */
+  color?: 'carpinteria';
   /** cota de la base sobre el nivel en el primer y el último punto (barandillas inclinadas de escalera) */
   rise?: [number, number];
   status: DataStatus;
@@ -227,7 +243,7 @@ export interface Furniture {
   underStair?: boolean;
   /** solo aparece con esa opción de diseño (p. ej. estufa o chimenea de obra) */
   /** se muestra solo con estas opciones (una lista admite cualquiera de sus valores) */
-  onlyIf?: { chimenea?: 'estufa' | 'obra'; mesaComedor?: MesaComedor | MesaComedor[]; salon?: 'sofa-l' | 'enfrentados'; plantaAlta?: 'altell' | 'completa' };
+  onlyIf?: { chimenea?: 'estufa' | 'obra'; mesaComedor?: MesaComedor | MesaComedor[]; salon?: 'sofa-l' | 'enfrentados'; plantaAlta?: PlantaAlta | PlantaAlta[] };
 }
 
 export type RoofType = 'dos-aguas' | 'un-agua' | 'un-agua-teja' | 'plana' | 'plana-peto';
@@ -535,12 +551,9 @@ export interface ProjectData {
   /** escalón de la zona de comedor: desde x la casa corona a `top` (sobre el terreno); `libre`: altura interior hasta la cara inferior de la cubierta */
   escalonComedor?: { x: number; top: number; libre?: number; note: string };
   /** planta alta completa (opción): lo que se añade y lo que se quita respecto al altell */
-  plantaCompleta?: {
-    walls: Wall[]; openings: Opening[]; rooms: Room[]; slabs: Slab[]; railings: Railing[]; views: CameraPreset[];
-    /** ids que se sustituyen o se quitan (forjado, estancias, trazos) */
-    quitar: string[];
-    note: string;
-  };
+  plantaCompleta?: PlantaVariante;
+  /** planta alta con hueco a doble altura y pasarela metálica (opción) */
+  plantaPasarela?: PlantaVariante;
   /** fachadas identificadas: id → nombre visible */
   facades: Record<string, string>;
   notices: string[];
@@ -587,7 +600,7 @@ export interface DesignOptions {
   /** zona de comedor: con la casa entera a 6 m (doble altura) o bajada a 4 m (propuesta de la propiedad) */
   alturaComedor: 'alta' | 'baja';
   /** planta alta: solo el altell sobre dormitorio y baño (con doble altura en la zona de día) o planta completa (propuesta) */
-  plantaAlta: 'altell' | 'completa';
+  plantaAlta: PlantaAlta;
 }
 
 export const EXTRA_OPENINGS: { key: string; label: string }[] = [
@@ -606,6 +619,8 @@ export const PROPUESTA_VENTANAS = ['ventilacion-cruzada', 'ventana-dormitorio', 
 
 /** mesa de comedor del interior; «ninguna» la quita (con sus sillas) */
 export type MesaComedor = 'rectangular' | 'redonda' | 'ninguna';
+
+export type PlantaAlta = 'altell' | 'completa' | 'pasarela';
 
 export const DEFAULT_OPTIONS: DesignOptions = { celosia: 'A', lamparas: 'A', lamparasUbicacion: 'isla', puertaEntrada: 'tablones', entradaSaliente: false, ventanal: '7', aberturas: [], lamparaExterior: 'arbol', chimenea: 'estufa', mesaComedor: 'rectangular', salon: 'sofa-l', alturaComedor: 'alta', plantaAlta: 'altell' };
 

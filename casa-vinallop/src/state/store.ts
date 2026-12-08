@@ -242,7 +242,7 @@ function cleanOptions(x: unknown): DesignOptions {
     mesaComedor: pick(o.mesaComedor, ['rectangular', 'redonda', 'ninguna'] as const, d.mesaComedor),
     salon: pick(o.salon, ['sofa-l', 'enfrentados'] as const, d.salon),
     alturaComedor: pick(o.alturaComedor, ['alta', 'baja'] as const, d.alturaComedor),
-    plantaAlta: pick(o.plantaAlta, ['altell', 'completa'] as const, d.plantaAlta),
+    plantaAlta: pick(o.plantaAlta, ['altell', 'completa', 'pasarela'] as const, d.plantaAlta),
   };
 }
 

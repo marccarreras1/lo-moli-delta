@@ -62,6 +62,11 @@ export function validateLayout(layout: Layout): Issue[] {
     if (!host) continue;
     for (const t of layout.walls) {
       if (t.id === host.id || t.kind !== 'tabique') continue;
+      // tabiques de otra planta que no llegan a la altura del hueco (p. ej. la planta alta sobre el ventanal)
+      const lv = (id: string) => layout.levels.find((l) => l.id === id)?.elevation ?? 0;
+      const o0 = lv(host.levelId) + o.sill;
+      const t0 = lv(t.levelId) + (t.base ?? 0);
+      if (!(o0 < t0 + t.height - 1e-6 && t0 < o0 + o.height - 1e-6)) continue;
       for (const end of [t.a, t.b]) {
         // ¿el extremo del tabique toca la cara del muro anfitrión?
         const s = projectOnWall(host, end);

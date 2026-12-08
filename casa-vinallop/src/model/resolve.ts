@@ -38,19 +38,22 @@ export interface Variant {
 export function resolveLayout(p0: ProjectData, v: Variant | null): Layout {
   const ov = v?.openingOverrides ?? {};
   const options = { ...DEFAULT_OPTIONS, ...(v?.options ?? {}) };
-  // planta alta completa (opción): se sustituye el forjado del altell y se añaden tabiques, huecos, estancias y barandillas
-  const pc = p0.plantaCompleta;
-  const p: ProjectData = pc && options.plantaAlta === 'completa'
+  // planta alta (opción): completa o con pasarela; se sustituyen (mismo id), se añaden y se quitan elementos de la casa base
+  const pc = options.plantaAlta === 'completa' ? p0.plantaCompleta : options.plantaAlta === 'pasarela' ? p0.plantaPasarela : undefined;
+  const p: ProjectData = pc
     ? (() => {
-      const nuevos = new Set([...pc.rooms, ...pc.slabs, ...pc.railings, ...pc.walls].map((x) => x.id));
+      const nuevos = new Set([...pc.rooms, ...pc.slabs, ...pc.railings, ...pc.walls, ...pc.openings, ...(pc.stairs ?? []), ...(pc.pendants ?? [])].map((x) => x.id));
       const fuera = (x: { id: string }) => !pc.quitar.includes(x.id) && !nuevos.has(x.id);
       return {
         ...p0,
         walls: [...p0.walls.filter(fuera), ...pc.walls],
-        openings: [...p0.openings, ...pc.openings],
+        openings: [...p0.openings.filter(fuera), ...pc.openings],
         rooms: [...p0.rooms.filter(fuera), ...pc.rooms],
         slabs: [...p0.slabs.filter(fuera), ...pc.slabs],
         railings: [...(p0.railings ?? []).filter(fuera), ...pc.railings],
+        stairs: [...p0.stairs.filter(fuera), ...(pc.stairs ?? [])],
+        pendants: p0.pendants ? [...p0.pendants.filter(fuera), ...(pc.pendants ?? [])] : pc.pendants,
+        furniture: p0.furniture.filter((f) => !pc.quitar.includes(f.id)),
         traces: p0.traces.filter(fuera),
         views: [...(p0.views ?? []), ...pc.views],
       };

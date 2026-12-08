@@ -39,7 +39,10 @@ export function House({ layout, mats, showRoof, showCeiling, mode, sectionHeight
     <group>
       <Slab layout={layout} mats={mats} />
       {layout.slabs.filter((sl) => visible(sl.levelId)).map((sl) => (
-        <SlabMesh key={sl.id} poly={sl.polygon} top={elev(sl.levelId)} thickness={sl.thickness} mat={mats.floorSlab} />
+        <SlabMesh key={sl.id} poly={sl.polygon} top={elev(sl.levelId)} thickness={sl.thickness} mat={sl.material === 'metal' ? mats.carpentry : mats.floorSlab} />
+      ))}
+      {mode === 'solido' && layout.slabs.filter((sl) => sl.ceiling === 'revolton' && visible(sl.levelId)).map((sl) => (
+        <SlabVaults key={`rv-${sl.id}`} poly={sl.polygon} bottom={elev(sl.levelId) - sl.thickness} mats={mats} />
       ))}
       {layout.rooms.filter((r) => visible(r.levelId)).map((r) => (
         <RoomFloor key={r.id} poly={r.polygon} y={elev(r.levelId)} mat={selection?.kind === 'room' && r.id === selection.id ? mats.floorSelected : mats.floor}
@@ -333,6 +336,48 @@ function Vaults({ layout, mats, lampLevel = 0 }: { layout: Layout; mats: Materia
         <mesh key={`b${i}`} position={[x, spring - beamH / 2 + 0.02 + bajada(x + (tramos.some(([, b]) => Math.abs(b - x) < 1e-6) ? -0.01 : 0.01)), (iy0 + iy1) / 2]} material={mats.beam} castShadow geometry={uvBox(0.08, beamH, span)} />
       ))}
     </group>
+    </group>
+  );
+}
+
+/**
+ * Revoltón cerámico visto bajo un forjado intermedio (opción de planta alta con pasarela): vigas que cruzan el ancho de
+ * la casa cada ≈0,55 m y bovedillas de terracota rebajadas entre ellas, como el techo de la cubierta. Se dibuja en el
+ * rectángulo que envuelve el forjado.
+ */
+function SlabVaults({ poly, bottom, mats }: { poly: Vec2[]; bottom: number; mats: MaterialSet }) {
+  const xs = poly.map((p) => p[0]);
+  const ys = poly.map((p) => p[1]);
+  const ix0 = Math.min(...xs), ix1 = Math.max(...xs), iy0 = Math.min(...ys), iy1 = Math.max(...ys);
+  const span = iy1 - iy0;
+  const n = Math.max(1, Math.round((ix1 - ix0) / 0.55));
+  const s = (ix1 - ix0) / n;
+  const rise = 0.08;
+  const R = (s * s / 4 + rise * rise) / (2 * rise);
+  const theta = 2 * Math.asin(Math.min(1, s / 2 / R));
+  const beamH = 0.12;
+  const crown = bottom - 0.005;
+  const spring = crown - rise;
+  const geo = useMemo(() => {
+    const g = new THREE.CylinderGeometry(R, R, span, 14, 1, true, Math.PI - theta / 2, theta);
+    const uv = g.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * R * theta, uv.getY(i) * span);
+    uv.needsUpdate = true;
+    return g;
+  }, [R, span, theta]);
+  const beam = useMemo(() => uvBox(0.08, beamH, span), [span]);
+  useEffect(() => () => { geo.dispose(); beam.dispose(); }, [geo, beam]);
+  const yMid = (iy0 + iy1) / 2;
+  return (
+    <group>
+      {Array.from({ length: n }, (_, i) => (
+        <group key={`v${i}`} position={[ix0 + s * (i + 0.5), crown - R, yMid]} rotation={[Math.PI / 2, 0, 0]}>
+          <mesh geometry={geo} material={mats.vault} receiveShadow />
+        </group>
+      ))}
+      {Array.from({ length: n + 1 }, (_, i) => (
+        <mesh key={`b${i}`} position={[Math.min(ix1 - 0.04, Math.max(ix0 + 0.04, ix0 + s * i)), spring - beamH / 2 + 0.02, yMid]} material={mats.beam} castShadow geometry={beam} />
+      ))}
     </group>
   );
 }
@@ -646,7 +691,8 @@ function bandGeometry(len: number, b0: number, b1: number, z0: number, z1: numbe
  * Barandilla por tramos. Vidrio: paño continuo con perfil superior fino. Barrotes:
  * pasamanos, zócalo y barrotes verticales. Si tiene `rise`, la base sigue la pendiente.
  */
-function RailingMesh({ r, y, mats }: { r: Railing; y: number; mats: MaterialSet }) {
+function RailingMesh({ r, y, mats: mats0 }: { r: Railing; y: number; mats: MaterialSet }) {
+  const mats = useMemo(() => (r.color === 'carpinteria' ? { ...mats0, metal: mats0.carpentry, blackMetal: mats0.carpentry } : mats0), [r.color, mats0]);
   const segs = useMemo(() => {
     const total = r.points.slice(1).reduce((acc, p, i) => acc + Math.hypot(p[0] - r.points[i][0], p[1] - r.points[i][1]), 0) || 1;
     const [r0, r1] = r.rise ?? [0, 0];
