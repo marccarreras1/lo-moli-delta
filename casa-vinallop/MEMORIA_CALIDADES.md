@@ -111,6 +111,21 @@ Importes sin IVA (pagos desde el extranjero).
 
 ---
 
+## 10. Productos identificados en obra
+
+Referencias leídas en las etiquetas de las fotos de la propiedad. Sirven para comprobar fichas técnicas y garantías.
+
+| Producto | Fabricante | Datos de la etiqueta | Dónde se usa | Foto |
+|---|---|---|---|---|
+| **ChovAFOAM 300 M40** (poliestireno extruido XPS) | BMI · Asfaltos Chova S.A.U. | 40 mm; placa de 1250 × 600 mm; 9 placas = 6,75 m² por paquete; λ 0,034 W/mK; R 1,15 m²K/W; compresión CS(10/Y) 300 kPa; EN 13164; Euroclase de emisiones A+; certificado AENOR | Bajo la solera y en el canto de la solera de la caseta; acopiado para la casa | 03/12/2026 |
+| **Supermul** (imprimador de superficies a impermeabilizar) | BMI · Chova | Emulsión bituminosa no iónica con cargas, soluble en agua, sin disolventes (COV 0,00 g/l); 25 kg; UNE 104231; lote 605201 del 27/01/2026; consumo ≈300–500 g/m²; puente de adherencia antes de soldar láminas asfálticas; **«producto no apto para intemperie»** | Capa negra en el suelo y el peto de la terraza de la caseta | 08/12/2026 |
+| Segundo bidón azul (BMI · Chova) | BMI · Chova | La etiqueta no se lee entera en la foto | Junto al Supermul | 08/12/2026 |
+| Puerta metálica galvanizada | — | Sin etiqueta visible | Cuarto técnico | 03/12/2026 |
+
+Pendiente: identificar la lámina o membrana que irá encima del Supermul en la terraza y pedir sus fichas técnicas.
+
+---
+
 ## Lo más urgente para decidir ahora
 
 1. **Lámina bajo la solera e impermeabilización de la franja interior del muro**, antes de hormigonar la casa.
