@@ -629,6 +629,14 @@ export const SEGUIMIENTO_2026_12_08 = (): Seguimiento[] => [
     'Relleno del alzado (PAC-11): retirarlo antes de la solera.', ['109-muro-piedra-xps', '111-muro-nuevo-pilares']),
 ];
 
+/** Estado indicado por la propiedad el 10/12/2026 (sin fotos nuevas). */
+export const SEGUIMIENTO_FECHA_1210 = '2026-12-10';
+export const SEGUIMIENTO_2026_12_10 = (): Seguimiento[] => [
+  { id: `seg-${SEGUIMIENTO_FECHA_1210}-01`, fecha: SEGUIMIENTO_FECHA_1210, partida: EXTRAS_CODIGO, estado: 'hecho', fotos: [],
+    texto: 'Caseta del cuarto técnico (caseta de máquinas) realizada (propiedad, 10/12/2026).',
+    motivo: 'Indicado por la propiedad (10/12/2026). Caseta de los extras pactados (EXT-01). Queda abierto el acabado de la terraza de encima: lámina o membrana sobre la imprimación, aislamiento, pendientes y desagüe.' },
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -678,7 +686,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08(), ...SEGUIMIENTO_2026_12_10()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',
