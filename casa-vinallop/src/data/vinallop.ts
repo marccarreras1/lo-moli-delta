@@ -957,8 +957,8 @@ const PLANTA_CENTRAL: NonNullable<ProjectData['plantaCentral']> = {
     { id: 'ec-02-cocina', label: 'Escalera central · cocina (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [7.2, 0.8, 1.6], target: [3.0, 4.8, 1.0], fov: 78 },
     { id: 'ec-03-pasillo', label: 'Escalera central · pasillo alto (propuesta)', group: 'interior', eyeLevel: true, roomId: 'pasillo-alto', elevation: r2(PB_EL + ALTELL), position: [12.2, 0.85, 1.6], target: [5.0, 0.85, 1.2], fov: 72 },
     { id: 'ec-04-suite', label: 'Escalera central · suite (propuesta)', group: 'interior', eyeLevel: true, roomId: 'altell', elevation: r2(PB_EL + ALTELL), position: [4.6, 1.0, 1.6], target: [1.0, 4.6, 0.9], fov: 76 },
-    { id: 'ec-05-dormitorio-2', label: 'Escalera central · dormitorio 2 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [12.1, 1.9, 1.6], target: [10.0, 5.4, 0.9], fov: 76 },
-    { id: 'ec-06-dormitorio-3', label: 'Escalera central · dormitorio 3 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-3', elevation: r2(PB_EL + ALTELL), position: [12.9, 0.8, 1.6], target: [15.6, 4.6, 0.9], fov: 78 },
+    { id: 'ec-05-dormitorio-2', label: 'Escalera central · dormitorio 2 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [11.7, 1.75, 1.6], target: [9.4, 5.2, 0.9], fov: 76 },
+    { id: 'ec-06-dormitorio-3', label: 'Escalera central · dormitorio 3 (propuesta)', group: 'interior', eyeLevel: true, roomId: 'dorm-3', elevation: r2(PB_EL + ALTELL), position: [15.7, 5.15, 1.6], target: [12.9, 1.0, 0.9], fov: 78 },
   ],
 };
 
