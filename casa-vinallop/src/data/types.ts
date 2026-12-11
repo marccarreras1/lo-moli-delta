@@ -554,6 +554,8 @@ export interface ProjectData {
   plantaCompleta?: PlantaVariante;
   /** planta alta con hueco a doble altura y pasarela metálica (opción) */
   plantaPasarela?: PlantaVariante;
+  /** dos plantas completas con la escalera en el centro de la casa (opción) */
+  plantaCentral?: PlantaVariante;
   /** fachadas identificadas: id → nombre visible */
   facades: Record<string, string>;
   notices: string[];
@@ -620,7 +622,7 @@ export const PROPUESTA_VENTANAS = ['ventilacion-cruzada', 'ventana-dormitorio', 
 /** mesa de comedor del interior; «ninguna» la quita (con sus sillas) */
 export type MesaComedor = 'rectangular' | 'redonda' | 'ninguna';
 
-export type PlantaAlta = 'altell' | 'completa' | 'pasarela';
+export type PlantaAlta = 'altell' | 'completa' | 'pasarela' | 'central';
 
 export const DEFAULT_OPTIONS: DesignOptions = { celosia: 'A', lamparas: 'A', lamparasUbicacion: 'isla', puertaEntrada: 'tablones', entradaSaliente: false, ventanal: '7', aberturas: [], lamparaExterior: 'arbol', chimenea: 'estufa', mesaComedor: 'rectangular', salon: 'sofa-l', alturaComedor: 'alta', plantaAlta: 'altell' };
 

@@ -39,7 +39,7 @@ export function resolveLayout(p0: ProjectData, v: Variant | null): Layout {
   const ov = v?.openingOverrides ?? {};
   const options = { ...DEFAULT_OPTIONS, ...(v?.options ?? {}) };
   // planta alta (opción): completa o con pasarela; se sustituyen (mismo id), se añaden y se quitan elementos de la casa base
-  const pc = options.plantaAlta === 'completa' ? p0.plantaCompleta : options.plantaAlta === 'pasarela' ? p0.plantaPasarela : undefined;
+  const pc = options.plantaAlta === 'completa' ? p0.plantaCompleta : options.plantaAlta === 'pasarela' ? p0.plantaPasarela : options.plantaAlta === 'central' ? p0.plantaCentral : undefined;
   const p: ProjectData = pc
     ? (() => {
       const nuevos = new Set([...pc.rooms, ...pc.slabs, ...pc.railings, ...pc.walls, ...pc.openings, ...(pc.stairs ?? []), ...(pc.pendants ?? [])].map((x) => x.id));
