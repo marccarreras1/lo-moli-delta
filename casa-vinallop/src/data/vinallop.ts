@@ -895,13 +895,13 @@ const PLANTA_PASARELA: NonNullable<ProjectData['plantaPasarela']> = {
 
 /**
  * Opción de dos plantas con la escalera en el centro (propiedad, 11/12/2026): abajo baño junto al cuarto técnico,
- * cocina, escalera en el centro de la casa y comedor y salón junto al ventanal; arriba, planta completa sin hueco (la
- * propiedad no eligió; se toma la opción recomendada): suite sobre el cuarto técnico, baño, pasillo junto al frontal A y
+ * cocina, escalera en el centro de la casa y comedor y salón junto al ventanal; arriba, planta completa sin hueco
+ * (confirmada por la propiedad el 11/12/2026): suite sobre el cuarto técnico, baño, pasillo junto al frontal A y
  * dos dormitorios. Revoltón visto bajo el forjado. Medidas propuestas, sin cálculo de estructura.
  */
 const EC_PUERTA = (dir?: 1 | -1) => ({ ...PS_PUERTA, ...(dir ? { swing: { hinge: 'inicio' as const, dir } } : {}) });
 const PLANTA_CENTRAL: NonNullable<ProjectData['plantaCentral']> = {
-  note: 'Propuesta (11/12/2026): dos plantas con la escalera recta en el centro de la casa. Abajo, baño junto al cuarto técnico, cocina con isla, escalera, y comedor y salón junto al ventanal. Arriba, planta completa: suite sobre el cuarto técnico, baño, pasillo junto al frontal A y dos dormitorios hacia el frontal B. Revoltón visto bajo el forjado. Sin cálculo de estructura.',
+  note: 'Propuesta (11/12/2026): dos plantas con la escalera recta en el centro de la casa. Abajo, baño junto al cuarto técnico, cocina con isla, escalera, y comedor y salón junto al ventanal. Arriba, planta completa (confirmada por la propiedad): suite sobre el cuarto técnico, baño, pasillo junto al frontal A y dos dormitorios hacia el frontal B. Revoltón visto bajo el forjado. Sin cálculo de estructura.',
   quitar: PLANTA_PASARELA.quitar,
   walls: [
     { ...PS_TAB_PB, id: 'tab-ps-bano', a: [X_BANO_PB, y0], b: [X_BANO_PB, y1] },
