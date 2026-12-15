@@ -50,6 +50,7 @@ GRUPOS = {
     'obra-1127': 'Situación de la obra (27/11/2026)',
     'obra-1203': 'Situación de la obra (03/12/2026)',
     'obra-1208': 'Situación de la obra (08/12/2026)',
+    'obra-1215': 'Situación de la obra (15/12/2026)',
 }
 
 # fotos sueltas: md5 del original (12 primeros caracteres) → (id, grupo, título)
@@ -206,7 +207,23 @@ FOTOS = {
     '49c974c4c422': ('obra-114-terraza-esquina-peto', 'obra-1208', 'Esquina de la terraza: capa bituminosa subiendo por el peto y huecos del bloque abiertos arriba'),
     '5b5a7b9c3e3c': ('obra-115-terraza-sierra', 'obra-1208', 'Terraza de la caseta con la sierra al fondo'),
     '5e6ea7d313b4': ('obra-116-terraza-sierra-2', 'obra-1208', 'Terraza de la caseta con la sierra al fondo (otra toma)'),
+    'bf0cc7be8511': ('obra-117-algarrobo-relleno', 'obra-1215', 'Algarrobo con relleno de piedra y escombro hasta el tronco; al fondo, armaduras de pilares y acopio'),
+    '9a504fd4fd6f': ('obra-118-murete-zuncho-algarrobo', 'obra-1215', 'Murete perimetral de bloque con zuncho en U armado, sin hormigonar, y relleno de escombro junto al algarrobo'),
+    'f603af02a83c': ('obra-119-olivo-muros-nuevos', 'obra-1215', 'Olivo dentro del relleno y, detrás, los muros nuevos de bloque con una espera de pilar'),
+    '96eb58492761': ('obra-120-olivo-muros-nuevos-2', 'obra-1215', 'Olivo y muros nuevos de bloque (otra toma)'),
+    '374f44d80313': ('obra-121-olivo-relleno-murete', 'obra-1215', 'Olivo con relleno de piedra alrededor del tronco; a la derecha, el murete con zuncho armado'),
+    '8b7a94aa3710': ('obra-122-olivar-murete', 'obra-1215', 'El olivar desde el murete con zuncho; bloques acopiados'),
+    '90985273d81d': ('obra-123-piscina-hormigonera', 'obra-1215', 'Piscina desmontable y hormigonera en el olivar'),
+    'a40fac70b715': ('obra-124-olivo-relleno-murete-2', 'obra-1215', 'Olivo con relleno alrededor del tronco y murete con zuncho (otra toma)'),
+    '07e9ca54def3': ('obra-125-algarrobo-relleno-tronco', 'obra-1215', 'Relleno de escombro mezclado (bloque, teja, cerámica) hasta el tronco del algarrobo; murete con zuncho a la izquierda'),
+    'f46e80375c7a': ('obra-126-interior-muro-nuevo', 'obra-1215', 'Muro nuevo de bloque a media altura con un perfil metálico de replanteo y esperas de pilar'),
+    '4fcfeae356cb': ('obra-127-muros-bloque-caseta', 'obra-1215', 'Muros nuevos de bloque: la caseta a altura completa y el resto más bajo, con escombro dentro'),
+    '28794ba08f83': ('obra-128-murete-zuncho', 'obra-1215', 'Murete perimetral de bloque con zuncho armado que encierra el relleno junto al olivo y el algarrobo'),
+    '6f06ddde8157': ('obra-129-muro-relleno-olivar', 'obra-1215', 'Muro de bloque a media altura, relleno de piedra y el olivar detrás'),
+    '8bb4c9c16e1c': ('obra-130-recinto-relleno-muro-viejo', 'obra-1215', 'Relleno de tierra y piedra entre el murete con zuncho y el muro nuevo; tramo de muro viejo encalado en pie al fondo'),
+    '83dc9fcf880b': ('obra-131-caseta-muro-nuevo', 'obra-1215', 'Fachada de la caseta y muro nuevo de bloque a su lado'),
 }
+
 
 
 def save(img: Image.Image, path: str) -> tuple[int, int]:
@@ -254,6 +271,9 @@ def main(src: str, out: str) -> None:
     orden = list(GRUPOS)
     ids = [v[0] for v in FOTOS.values()]
     galeria.sort(key=lambda g: (orden.index(g['grupo']), ids.index(g['id'])))
+    # sin el ZIP en la carpeta se conservan las referencias ya publicadas
+    if not refs and os.path.exists(previo):
+        refs = json.load(open(previo, encoding='utf-8')).get('refs', {})
     manifest = {'version': 1, 'grupos': GRUPOS, 'refs': refs, 'galeria': galeria}
     with open(os.path.join(dest, 'manifest.json'), 'w', encoding='utf-8') as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)

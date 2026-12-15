@@ -637,6 +637,22 @@ export const SEGUIMIENTO_2026_12_10 = (): Seguimiento[] => [
     motivo: 'Indicado por la propiedad (10/12/2026). Caseta de los extras pactados (EXT-01). Queda abierto el acabado de la terraza de encima: lámina o membrana sobre la imprimación, aislamiento, pendientes y desagüe.' },
 ];
 
+/** Fotos de la propiedad del 15/12/2026: murete con zuncho y relleno exterior alrededor del algarrobo y el olivo; muros de la casa. */
+export const SEGUIMIENTO_FECHA_1215 = '2026-12-15';
+const seg15 = (n: number, partida: string, estado: Seguimiento['estado'], texto: string, motivo: string, fotos: string[]): Seguimiento => ({
+  id: `seg-${SEGUIMIENTO_FECHA_1215}-${String(n).padStart(2, '0')}`, fecha: SEGUIMIENTO_FECHA_1215, texto, partida, motivo, estado, fotos: fotos.map((f) => `obra-${f}`),
+});
+export const SEGUIMIENTO_2026_12_15 = (): Seguimiento[] => [
+  seg15(1, EXTRAS_CODIGO, 'en curso', 'Murete perimetral de bloque con zuncho en U armado (sin hormigonar todavía) por fuera de la casa, que encierra un relleno de piedra y escombro donde están el olivo grande y el algarrobo.',
+    'Por su posición parece el muro de contención de la solera en L / porche (antes PEB-05 y PEB-06, ahora dentro de los extras EXT-01): confirmarlo con el constructor, y también la cota final de la solera respecto al suelo interior y la pendiente del 1,5–2 % hacia la canaleta.', ['118-murete-zuncho-algarrobo', '128-murete-zuncho', '121-olivo-relleno-murete', '122-olivar-murete']),
+  seg15(2, EXTRAS_CODIGO, 'a comprobar', 'El relleno llega hasta el tronco del algarrobo y del olivo: no se ha dejado alcorque y el cuello de la raíz queda enterrado.',
+    'En el diseño los dos árboles tienen alcorque permeable (algarrobo Ø 3,10 m, olivo Ø 2,00 m). Subir el terreno contra el tronco ahoga las raíces y pudre la corteza: retirar el relleno del círculo del alcorque hasta el nivel original del suelo y separarlo con un bordillo o murete bajo antes de hormigonar.', ['117-algarrobo-relleno', '125-algarrobo-relleno-tronco', '124-olivo-relleno-murete-2', '119-olivo-muros-nuevos']),
+  seg15(3, EXTRAS_CODIGO, 'a comprobar', 'El relleno de la solera exterior es escombro mezclado (bloque, teja, cerámica, azulejo) con piedra y tierra.',
+    'Bajo una solera conviene relleno compactado por tongadas y una capa de zahorra o grava limpia encima; los trozos huecos de cerámica y bloque dejan vacíos que asientan y agrietan el hormigón. Preguntar cómo se va a compactar y qué capa va bajo la solera.', ['125-algarrobo-relleno-tronco', '130-recinto-relleno-muro-viejo', '129-muro-relleno-olivar']),
+  seg15(4, EXTRAS_CODIGO, 'en curso', 'Muros nuevos de bloque de la casa levantándose: la caseta a altura completa y el resto a media altura, con esperas de pilar; queda en pie un tramo de muro viejo encalado junto al algarrobo.',
+    'Muros nuevos y derribo de las paredes actuales (EXT-01). Igual que el 03/12: tapar la coronación de los muros si llueve hasta que se haga el cinturón.', ['127-muros-bloque-caseta', '126-interior-muro-nuevo', '131-caseta-muro-nuevo', '120-olivo-muros-nuevos-2', '130-recinto-relleno-muro-viejo']),
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -686,7 +702,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08(), ...SEGUIMIENTO_2026_12_10()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08(), ...SEGUIMIENTO_2026_12_10(), ...SEGUIMIENTO_2026_12_15()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',

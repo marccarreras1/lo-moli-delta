@@ -14,7 +14,8 @@
   "obra-1126": "Situación de la obra (26/11/2026)",
   "obra-1127": "Situación de la obra (27/11/2026)",
   "obra-1203": "Situación de la obra (03/12/2026)",
-  "obra-1208": "Situación de la obra (08/12/2026)"
+  "obra-1208": "Situación de la obra (08/12/2026)",
+  "obra-1215": "Situación de la obra (15/12/2026)"
  },
  "refs": {
   "01": {
@@ -1289,6 +1290,126 @@
    "h": 1800,
    "grupo": "obra-1208",
    "titulo": "Terraza de la caseta con la sierra al fondo (otra toma)"
+  },
+  {
+   "id": "obra-117-algarrobo-relleno",
+   "src": "referencias/obra-117-algarrobo-relleno.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Algarrobo con relleno de piedra y escombro hasta el tronco; al fondo, armaduras de pilares y acopio"
+  },
+  {
+   "id": "obra-118-murete-zuncho-algarrobo",
+   "src": "referencias/obra-118-murete-zuncho-algarrobo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Murete perimetral de bloque con zuncho en U armado, sin hormigonar, y relleno de escombro junto al algarrobo"
+  },
+  {
+   "id": "obra-119-olivo-muros-nuevos",
+   "src": "referencias/obra-119-olivo-muros-nuevos.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Olivo dentro del relleno y, detrás, los muros nuevos de bloque con una espera de pilar"
+  },
+  {
+   "id": "obra-120-olivo-muros-nuevos-2",
+   "src": "referencias/obra-120-olivo-muros-nuevos-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Olivo y muros nuevos de bloque (otra toma)"
+  },
+  {
+   "id": "obra-121-olivo-relleno-murete",
+   "src": "referencias/obra-121-olivo-relleno-murete.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Olivo con relleno de piedra alrededor del tronco; a la derecha, el murete con zuncho armado"
+  },
+  {
+   "id": "obra-122-olivar-murete",
+   "src": "referencias/obra-122-olivar-murete.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "El olivar desde el murete con zuncho; bloques acopiados"
+  },
+  {
+   "id": "obra-123-piscina-hormigonera",
+   "src": "referencias/obra-123-piscina-hormigonera.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Piscina desmontable y hormigonera en el olivar"
+  },
+  {
+   "id": "obra-124-olivo-relleno-murete-2",
+   "src": "referencias/obra-124-olivo-relleno-murete-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Olivo con relleno alrededor del tronco y murete con zuncho (otra toma)"
+  },
+  {
+   "id": "obra-125-algarrobo-relleno-tronco",
+   "src": "referencias/obra-125-algarrobo-relleno-tronco.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1215",
+   "titulo": "Relleno de escombro mezclado (bloque, teja, cerámica) hasta el tronco del algarrobo; murete con zuncho a la izquierda"
+  },
+  {
+   "id": "obra-126-interior-muro-nuevo",
+   "src": "referencias/obra-126-interior-muro-nuevo.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1215",
+   "titulo": "Muro nuevo de bloque a media altura con un perfil metálico de replanteo y esperas de pilar"
+  },
+  {
+   "id": "obra-127-muros-bloque-caseta",
+   "src": "referencias/obra-127-muros-bloque-caseta.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1215",
+   "titulo": "Muros nuevos de bloque: la caseta a altura completa y el resto más bajo, con escombro dentro"
+  },
+  {
+   "id": "obra-128-murete-zuncho",
+   "src": "referencias/obra-128-murete-zuncho.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1215",
+   "titulo": "Murete perimetral de bloque con zuncho armado que encierra el relleno junto al olivo y el algarrobo"
+  },
+  {
+   "id": "obra-129-muro-relleno-olivar",
+   "src": "referencias/obra-129-muro-relleno-olivar.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1215",
+   "titulo": "Muro de bloque a media altura, relleno de piedra y el olivar detrás"
+  },
+  {
+   "id": "obra-130-recinto-relleno-muro-viejo",
+   "src": "referencias/obra-130-recinto-relleno-muro-viejo.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1215",
+   "titulo": "Relleno de tierra y piedra entre el murete con zuncho y el muro nuevo; tramo de muro viejo encalado en pie al fondo"
+  },
+  {
+   "id": "obra-131-caseta-muro-nuevo",
+   "src": "referencias/obra-131-caseta-muro-nuevo.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1215",
+   "titulo": "Fachada de la caseta y muro nuevo de bloque a su lado"
   }
  ]
 }
