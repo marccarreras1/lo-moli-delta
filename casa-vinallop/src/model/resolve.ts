@@ -42,7 +42,7 @@ export function resolveLayout(p0: ProjectData, v: Variant | null): Layout {
   const pc = options.plantaAlta === 'completa' ? p0.plantaCompleta : options.plantaAlta === 'pasarela' ? p0.plantaPasarela : options.plantaAlta === 'central' ? p0.plantaCentral : options.plantaAlta === 'caracol' ? p0.plantaCaracol : undefined;
   const p: ProjectData = pc
     ? (() => {
-      const nuevos = new Set([...pc.rooms, ...pc.slabs, ...pc.railings, ...pc.walls, ...pc.openings, ...(pc.stairs ?? []), ...(pc.pendants ?? [])].map((x) => x.id));
+      const nuevos = new Set([...pc.rooms, ...pc.slabs, ...pc.railings, ...pc.walls, ...pc.openings, ...(pc.stairs ?? []), ...(pc.pendants ?? []), ...(pc.traces ?? [])].map((x) => x.id));
       const fuera = (x: { id: string }) => !pc.quitar.includes(x.id) && !nuevos.has(x.id);
       return {
         ...p0,
@@ -54,7 +54,7 @@ export function resolveLayout(p0: ProjectData, v: Variant | null): Layout {
         stairs: [...p0.stairs.filter(fuera), ...(pc.stairs ?? [])],
         pendants: p0.pendants ? [...p0.pendants.filter(fuera), ...(pc.pendants ?? [])] : pc.pendants,
         furniture: p0.furniture.filter((f) => !pc.quitar.includes(f.id)),
-        traces: p0.traces.filter(fuera),
+        traces: [...p0.traces.filter(fuera), ...(pc.traces ?? [])],
         views: [...(p0.views ?? []), ...pc.views],
       };
     })()

@@ -112,6 +112,8 @@ export interface PlantaVariante {
   walls: Wall[]; openings: Opening[]; rooms: Room[]; slabs: Slab[]; railings: Railing[]; views: CameraPreset[];
   stairs?: Stair[];
   pendants?: PendantGroup[];
+  /** anotaciones de la variante (p. ej. una bajante) */
+  traces?: Trace[];
   /** ids que se quitan (muros, huecos, estancias, forjados, barandillas, trazos y muebles) */
   quitar: string[];
   note: string;
