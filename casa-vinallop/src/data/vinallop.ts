@@ -468,8 +468,11 @@ const PORCHE_FONDO = 3.4;
 const OLIVO_GRANDE = SITE_REFORMA.trees.find((t) => t.id === 'olivo-cristalera')!.c;
 /** el porche cubre toda la solera del frontal A, hasta el dormitorio (propiedad, 10/10/2026) */
 const PORCHE_X0 = 0;
-/** solera de la entrada, decidida: ≈2 m de fondo desde el algarrobo hasta la puerta de entrada (propiedad, 11/11/2026) */
-const SOL_INV: [number, number, number, number] = [r2(X_PUERTA - 0.2), W, r2(L + SOL_LATERAL), r2(W + 2.0)];
+/**
+ * solera de la entrada, decidida: ≈2 m de fondo desde el algarrobo hasta la puerta de entrada (propiedad, 11/11/2026).
+ * Alargada hasta el acceso a 8 m del plano R11 (propiedad, 17/12/2026): empieza 0,20 m antes de esa puerta (antes, en 9,60 m).
+ */
+const SOL_INV: [number, number, number, number] = [r2(Math.min(X_PUERTA, CR_PUERTA_X) - 0.2), W, r2(L + SOL_LATERAL), r2(W + 2.0)];
 /**
  * escalera de la solera de la cristalera (propiedad, 11/11/2026; será un añadido): ≈2 m de ancho, centrada en el frontal A,
  * para bajar del borde de la solera (a 6 m de la fachada) al terreno. Contrahuellas ≤ 0,17 m y huellas de 0,35 m.
@@ -607,7 +610,7 @@ const outdoor: Outdoor = {
     },
     {
       id: 'solera-sol-invierno', label: 'Solera de la entrada (sol de invierno)', rect: SOL_INV, joints: 2.2, top: SOL_TOP, status: 'confirmado',
-      note: 'Indicación de la propiedad: a la derecha de la puerta de entrada, mirando la fachada, una pequeña zona de solera con un banco de obra pegado a la pared para tomar el sol en la época de frío. El frontal B mira al sur-suroeste: en invierno recibe sol casi todo el día y el muro de 0,60 m guarda calor. De cemento claro, como la solera en L, delante de la puerta de entrada (un solo escalón de 0,18 m hasta el interior), unida al paseo y continua con el tramo del algarrobo (propiedad: «la solera delantera la juntaría con la del algarrobo»). Decidida (propiedad, 11/11/2026): ≈2 m de fondo, desde el algarrobo hasta la puerta de entrada (antes se proponían 2,40 m); medida aproximada.',
+      note: 'Indicación de la propiedad: a la derecha de la puerta de entrada, mirando la fachada, una pequeña zona de solera con un banco de obra pegado a la pared para tomar el sol en la época de frío. El frontal B mira al sur-suroeste: en invierno recibe sol casi todo el día y el muro de 0,60 m guarda calor. Alargada el 17/12/2026 (propiedad) hasta el acceso a 8 m del plano R11: empieza en 8,10 m y sirve a las dos posiciones de la puerta. De cemento claro, como la solera en L, delante de la puerta de entrada (un solo escalón de 0,18 m hasta el interior), unida al paseo y continua con el tramo del algarrobo (propiedad: «la solera delantera la juntaría con la del algarrobo»). Decidida (propiedad, 11/11/2026): ≈2 m de fondo, desde el algarrobo hasta la puerta de entrada (antes se proponían 2,40 m); medida aproximada.',
     },
     // escalera de la cristalera: peldaños intermedios entre la solera y el terreno (con 0,18 m, uno: dos contrahuellas de 0,09 m)
     ...(() => {
