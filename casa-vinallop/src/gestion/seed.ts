@@ -749,7 +749,7 @@ export const ENTREGAS_CUENTA = (): EntregaCuenta[] => [
   },
   {
     id: 'ac-eb26-0076', fecha: '2026-12-07', importe: 6500, emisor: 'Ebrebuilding S.C.C.L. (Santa Bàrbara, Tarragona)', documento: 'Factura EB26-0076', pagado: true,
-    nota: 'A cuenta de la obra, sin partida. Factura del 07/12/2026: base 6.500 € + IVA 21 % (1.365 €) = 7.865 €. A diferencia de las de Euromed Bat (sin IVA), la emite la constructora española con IVA: se anota la base, que es lo que descuenta de la obra. Pagada (indicado por la propiedad el 17/12/2026): fecha del pago e importe pagado (base o total con IVA) sin indicar. La versión recibida el 17/12/2026 cambia el concepto a «Remodelación interior de oficinas» en Sabadell, a nombre de una empresa: no corresponde a la obra, revisar con el gestor.',
+    nota: 'A cuenta de la obra, sin partida. Factura del 07/12/2026: base 6.500 € + IVA 21 % (1.365 €) = 7.865 €. A diferencia de las de Euromed Bat (sin IVA), la emite la constructora española con IVA: se anota la base, que es lo que descuenta de la obra. Pagada con IVA, 7.865 € (indicado por la propiedad el 17/12/2026; fecha del pago sin indicar). Aquí cuentan los 6.500 € de base, que es lo que descuenta de la obra (pactada sin IVA); los 1.365 € de IVA son un coste añadido que no reduce el saldo: confirmar con el constructor que no los descuenta y, con el gestor, si se pueden deducir. La versión recibida el 17/12/2026 cambia el concepto a «Remodelación interior de oficinas» en Sabadell, a nombre de una empresa: no corresponde a la obra, revisar con el gestor.',
   },
   {
     id: 'ac-fem26-0035', fecha: '2026-12-15', importe: 3000, emisor: 'Euromed Bat (Narbonne, Francia)', documento: 'Factura FEM26-0035', pagado: false,
