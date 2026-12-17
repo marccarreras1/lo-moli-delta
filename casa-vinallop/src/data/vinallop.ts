@@ -1093,6 +1093,8 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     { id: 'cr-04-entrada', label: 'Vinoteca y caracol · desde el acceso (R11)', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [8.9, 4.9, 1.6], target: [15.5, 1.0, 1.2], fov: 78 },
     { id: 'cr-05-suite', label: 'Vinoteca y caracol · suite y pasarela (R11)', group: 'interior', eyeLevel: true, roomId: 'altell', elevation: r2(PB_EL + ALTELL), position: [2.2, 1.0, 1.6], target: [9.0, 4.6, 0.6], fov: 74 },
     { id: 'cr-06-pasarela', label: 'Vinoteca y caracol · desde el pasillo alto (R11)', group: 'interior', eyeLevel: true, roomId: 'pasillo-alto', elevation: r2(PB_EL + ALTELL), position: [11.0, 5.0, 1.6], target: [3.0, 3.0, 0.4], fov: 74 },
+    { id: 'cr-07-bano-alto', label: 'Vinoteca y caracol · baño en la esquina (R11)', group: 'interior', eyeLevel: true, roomId: 'bano-alto', elevation: r2(PB_EL + ALTELL), position: [15.05, 4.25, 1.6], target: [14.4, 0.4, 0.9], fov: 82 },
+    { id: 'cr-08-dormitorio-2', label: 'Vinoteca y caracol · dormitorio 2 (R11)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [8.7, 4.2, 1.6], target: [10.6, 1.0, 0.8], fov: 80 },
   ],
 };
 
