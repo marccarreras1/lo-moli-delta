@@ -224,6 +224,8 @@ export type FurnitureType =
 export interface KitchenModule {
   kind: 'fregadero' | 'lavavajillas' | 'placa-horno' | 'frigorifico' | 'cajones' | 'puertas';
   w: number;
+  /** placa-horno: medida de la placa (ancho a lo largo del mueble × fondo, m) si está decidida */
+  placa?: [number, number];
 }
 
 export interface Furniture {

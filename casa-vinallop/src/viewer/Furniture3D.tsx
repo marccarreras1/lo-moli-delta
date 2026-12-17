@@ -476,7 +476,7 @@ function Kitchen({ w, d, h, modules, mats, underStair }: { w: number; d: number;
                 <B x={cx} y={plinth + avail - 0.2} z={front + 0.012} w={fw - 0.1} h={0.015} d={0.02} m={mats.metal} />
                 <B x={cx} y={bodyH - 0.14} z={front - 0.009} w={fw} h={0.135} d={0.018} m={mats.wood} />
                 {/* placa de inducción enrasada */}
-                <B x={cx} y={h - 0.001} z={0.01} w={mod.w - 0.04} h={0.004} d={d - 0.08} m={mats.blackMetal} shadow={false} />
+                <B x={cx} y={h - 0.001} z={0.01} w={mod.placa?.[0] ?? mod.w - 0.04} h={0.004} d={mod.placa?.[1] ?? d - 0.08} m={mats.blackMetal} shadow={false} />
               </group>
             );
           case 'frigorifico':

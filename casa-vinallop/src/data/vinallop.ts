@@ -264,7 +264,7 @@ const CR_Y_PASARELA = CR_EJE[1]; // 4,53 pasarela de 1,00 m junto al frontal B
 const CR_Y_PASILLO = r2(CR_Y_PASARELA - TP / 2); // 4,48 tabique de los dormitorios hacia el pasillo alto
 const CR_X_DORM2 = 10.75; // tabique dormitorio 2 / dormitorio 3 (planta alta)
 const CR_X_BANO_ALTO = 13.75; // tabique dormitorio 3 / baño: el baño va a la esquina derecha (propiedad, 17/12/2026)
-const CR_ISLA: Vec2 = [4.62, 2.74];
+const CR_ISLA: Vec2 = [4.9, 2.74]; // isla de 1,80: 1,00 m libre hasta el lateral de la cocina
 const CR_MESA: Vec2 = [10.55, 2.2];
 const cr = (x: Partial<Furniture> & Pick<Furniture, 'id' | 'type' | 'label' | 'roomId' | 'x' | 'y' | 'w' | 'd' | 'h' | 'rot'>): Furniture => ({ status: 'propuesto', onlyIf: { plantaAlta: 'caracol' }, ...x } as Furniture);
 const f = (x: Furniture) => x;
@@ -397,13 +397,13 @@ const furniture: Furniture[] = [
   cr({ id: 'cr-ducha', type: 'ducha', label: 'Ducha', roomId: 'bano', x: r2(x0 + 0.45), y: r2(y1 - 0.45), w: 0.9, d: 0.9, h: 2.0, rot: 0, note: 'Plano R11: ducha de ≈0,90 × 0,90 m en la esquina del lateral y el frontal B.' }),
   cr({ id: 'cr-lavabo', type: 'lavabo', label: 'Lavabo', roomId: 'bano', x: r2(CR_X_BANO - TP / 2 - 0.28), y: 4.2, w: 0.8, d: 0.55, h: 0.85, rot: 90 }),
   cr({ id: 'cr-cocina-lateral', type: 'encimera', label: 'Cocina (lateral, contra el baño)', roomId: 'dia', x: r2(CR_COC_X0 + 0.3), y: r2((CR_Y_BANO + TP / 2 + y1 - 0.6) / 2), w: r2(y1 - 0.6 - CR_Y_BANO - TP / 2), d: 0.6, h: 0.9, rot: 270,
-    modules: [{ kind: 'cajones', w: 0.9 }, { kind: 'placa-horno', w: 0.6 }, { kind: 'cajones', w: 0.2 }, { kind: 'frigorifico', w: 0.7 }],
-    note: 'Plano R11: cocina en L; el lateral, con la nevera y las placas, va contra el tabique del baño y termina, como él, a 3 m del frontal B.' }),
+    modules: [{ kind: 'cajones', w: 0.9 }, { kind: 'placa-horno', w: 0.8, placa: [0.8, 0.5] }, { kind: 'frigorifico', w: 0.7 }],
+    note: 'Plano R11: cocina en L; el lateral, con la nevera y la placa vitrocerámica de 80 × 50 cm (decisión de la propiedad, 17/12), va contra el tabique del baño y termina, como él, a 3 m del frontal B.' }),
   cr({ id: 'cr-cocina-frente', type: 'encimera', label: 'Frente de cocina', roomId: 'dia', x: r2((CR_COC_X0 + CR_COC_X1) / 2), y: r2(y1 - 0.3), w: r2(CR_COC_X1 - CR_COC_X0), d: 0.6, h: 0.9, rot: 180,
     modules: [{ kind: 'cajones', w: 1.2 }, { kind: 'fregadero', w: 0.7 }, { kind: 'lavavajillas', w: 0.6 }, { kind: 'cajones', w: 0.7 }],
     note: 'Plano R11: frente de cocina de 3,30 m (con el tabique) contra el frontal B, con el fregadero (LV); queda a 0,10 m del caracol. Lavavajillas y cajones propuestos.' }),
-  cr({ id: 'cr-isla', type: 'isla', label: 'Isla con punto de agua', roomId: 'dia', x: CR_ISLA[0], y: CR_ISLA[1], w: 1.2, d: 0.92, h: 0.9, rot: 0, note: 'Plano R11: isla de ≈1,16 × 0,92 m con punto de agua, desplazada 49 cm hacia el frontal A, con dos taburetes.' }),
-  ...[-0.3, 0.3].map((dx, i) => cr({ id: `cr-taburete-${i + 1}`, type: 'taburete', label: 'Taburete', roomId: 'dia', x: r2(CR_ISLA[0] + dx), y: r2(CR_ISLA[1] - 0.46 - 0.3), w: 0.38, d: 0.38, h: 0.65, rot: 0 })),
+  cr({ id: 'cr-isla', type: 'isla', label: 'Isla con punto de agua', roomId: 'dia', x: CR_ISLA[0], y: CR_ISLA[1], w: 1.8, d: 0.9, h: 0.9, rot: 0, note: 'Isla de 1,80 × 0,90 m con punto de agua (decisión de la propiedad, 17/12; el plano R11 dibujaba ≈1,16 × 0,92 m), con taburetes.' }),
+  ...[-0.55, 0, 0.55].map((dx, i) => cr({ id: `cr-taburete-${i + 1}`, type: 'taburete', label: 'Taburete', roomId: 'dia', x: r2(CR_ISLA[0] + dx), y: r2(CR_ISLA[1] - 0.46 - 0.3), w: 0.38, d: 0.38, h: 0.65, rot: 0 })),
   cr({ id: 'cr-mesa-comedor', type: 'mesa', label: 'Mesa de comedor (6 plazas)', roomId: 'dia', x: CR_MESA[0], y: CR_MESA[1], w: 1.0, d: 2.0, h: 0.75, rot: 0, color: '#8d5c3c', note: 'Plano R11: mesa de ≈1,00 × 2,00 m perpendicular al ventanal, con seis sillas.' }),
   ...[-0.6, 0, 0.6].flatMap((dy, i) => [-1, 1].map((side, k) => cr({ id: `cr-silla-${i * 2 + k + 1}`, type: 'silla', label: 'Silla de comedor', roomId: 'dia', x: r2(CR_MESA[0] + side * 0.72), y: r2(CR_MESA[1] + dy), w: 0.44, d: 0.44, h: 0.82, rot: side < 0 ? 270 : 90 }))),
   cr({ id: 'cr-sofa-b', onlyIf: { plantaAlta: 'caracol', salon: 'sofa-l' }, type: 'sofa-l', label: 'Sofá en L (frontal B)', roomId: 'dia', x: r2((12.3 + x1 - 0.65) / 2), y: r2(YB - 0.43), w: r2(x1 - 0.65 - 12.3), d: 0.85, h: 0.8, rot: 180, note: 'Plano R11: tramo del sofá en L contra el frontal B, desde ≈12,3 m hasta el tramo del lateral.' }),
@@ -1083,7 +1083,7 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     note: 'Plano R11 (marca 03) y propiedad (17/12/2026): el tubo que sube junto a la chimenea, contra el lateral derecho, es la bajante de los desagües del baño de la planta alta. Diámetro supuesto (Ø 110 mm); trazado, registro y forrado por definir.',
   })),
   pendants: [
-    { id: 'lamparas-isla', location: 'isla', label: 'Sobre la isla', points: [[r2(CR_ISLA[0] - 0.3), CR_ISLA[1]], [r2(CR_ISLA[0] + 0.3), CR_ISLA[1]]], bottom: 1.65, status: 'propuesto', note: 'Dos piezas sobre la isla.' },
+    { id: 'lamparas-isla', location: 'isla', label: 'Sobre la isla', points: [[r2(CR_ISLA[0] - 0.45), CR_ISLA[1]], [r2(CR_ISLA[0] + 0.45), CR_ISLA[1]]], bottom: 1.65, status: 'propuesto', note: 'Dos piezas sobre la isla.' },
     { id: 'lamparas-salon', location: 'salon', label: 'Sobre la mesa de comedor', points: [[CR_MESA[0], r2(CR_MESA[1] - 0.55)], [CR_MESA[0], CR_MESA[1]], [CR_MESA[0], r2(CR_MESA[1] + 0.55)]], bottom: 1.6, status: 'propuesto', note: 'Tres piezas sobre la mesa de comedor.' },
   ],
   views: [
