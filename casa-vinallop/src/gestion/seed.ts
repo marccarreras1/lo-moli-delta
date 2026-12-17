@@ -748,8 +748,12 @@ export const ENTREGAS_CUENTA = (): EntregaCuenta[] => [
     nota: 'A cuenta de la obra, sin partida. Factura del 20/11/2026 por 8.000 €, sin IVA (autoliquidación por inversión del sujeto pasivo). Como las anteriores, el concepto no corresponde a la obra (mantenimiento del suelo de una nave) y va a nombre de una empresa: revisar con el gestor. Pagada el viernes 27/11/2026 (indicado por la propiedad).',
   },
   {
-    id: 'ac-eb26-0076', fecha: '2026-12-07', importe: 6500, emisor: 'Ebrebuilding S.C.C.L. (Santa Bàrbara, Tarragona)', documento: 'Factura EB26-0076', pagado: false,
-    nota: 'A cuenta de la obra, sin partida. Factura del 07/12/2026: base 6.500 € + IVA 21 % (1.365 €) = 7.865 €. A diferencia de las anteriores (Euromed Bat, sin IVA), la emite la constructora española con IVA: se anota la base, que es lo que descuenta de la obra; confirmar si se paga la base o el total y si el IVA se puede evitar o deducir. Como las anteriores, va a nombre de una empresa con concepto de mantenimiento del suelo de una nave: revisar con el gestor. Pendiente de pago.',
+    id: 'ac-eb26-0076', fecha: '2026-12-07', importe: 6500, emisor: 'Ebrebuilding S.C.C.L. (Santa Bàrbara, Tarragona)', documento: 'Factura EB26-0076', pagado: true,
+    nota: 'A cuenta de la obra, sin partida. Factura del 07/12/2026: base 6.500 € + IVA 21 % (1.365 €) = 7.865 €. A diferencia de las de Euromed Bat (sin IVA), la emite la constructora española con IVA: se anota la base, que es lo que descuenta de la obra. Pagada (indicado por la propiedad el 17/12/2026): fecha del pago e importe pagado (base o total con IVA) sin indicar. La versión recibida el 17/12/2026 cambia el concepto a «Remodelación interior de oficinas» en Sabadell, a nombre de una empresa: no corresponde a la obra, revisar con el gestor.',
+  },
+  {
+    id: 'ac-fem26-0035', fecha: '2026-12-15', importe: 3000, emisor: 'Euromed Bat (Narbonne, Francia)', documento: 'Factura FEM26-0035', pagado: false,
+    nota: 'A cuenta de la obra, sin partida. Factura del 15/12/2026 por 3.000 €, sin IVA (autoliquidación por inversión del sujeto pasivo). Concepto «Remodelación de interior de oficinas» en Sabadell, a nombre de una empresa: no corresponde a la obra, revisar con el gestor. Pendiente de pago.',
   },
 ];
 
