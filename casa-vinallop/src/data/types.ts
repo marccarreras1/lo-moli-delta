@@ -77,6 +77,13 @@ export interface Stair {
   openUnderFrom?: number;
   /** el último peldaño desembarca a ras del forjado de llegada: dentro de la huella hay `risers − 1` huellas */
   topFlush?: boolean;
+  /**
+   * escalera de caracol: `rect` es el cuadrado que la contiene (centro = eje del caracol). `inicio` es el ángulo en planta
+   * del borde del primer peldaño (0° = +x, 90° = +y) y `giro`, los grados que recorre hasta el último (positivo = de +x hacia +y).
+   */
+  caracol?: { inicio: number; giro: number };
+  /** zona sin forjado sobre la escalera en el nivel de llegada (por defecto, todo `rect`) */
+  huecoLlegada?: [number, number, number, number];
   risers: number;
   status: DataStatus;
   sourceId: string;
@@ -209,7 +216,7 @@ export type FurnitureType =
   | 'cama' | 'mesita' | 'armario' | 'sofa' | 'mesa' | 'silla' | 'mesa-centro'
   | 'butaca' | 'alfombra' | 'encimera' | 'nevera' | 'inodoro' | 'lavabo' | 'ducha' | 'banera' | 'banco'
   | 'sofa-l' | 'isla' | 'estufa' | 'chimenea-obra' | 'mesa-redonda'
-  | 'taburete' | 'mesa-exterior' | 'silla-exterior' | 'maceta' | 'farola' | 'aplique' | 'jarron' | 'balda';
+  | 'taburete' | 'mesa-exterior' | 'silla-exterior' | 'maceta' | 'farola' | 'aplique' | 'jarron' | 'balda' | 'vinoteca';
 
 /** Módulo de una cocina lineal (de izquierda a derecha según el eje del mueble). */
 export interface KitchenModule {
@@ -556,6 +563,7 @@ export interface ProjectData {
   plantaPasarela?: PlantaVariante;
   /** dos plantas completas con la escalera en el centro de la casa (opción) */
   plantaCentral?: PlantaVariante;
+  plantaCaracol?: PlantaVariante;
   /** fachadas identificadas: id → nombre visible */
   facades: Record<string, string>;
   notices: string[];
@@ -622,7 +630,7 @@ export const PROPUESTA_VENTANAS = ['ventilacion-cruzada', 'ventana-dormitorio', 
 /** mesa de comedor del interior; «ninguna» la quita (con sus sillas) */
 export type MesaComedor = 'rectangular' | 'redonda' | 'ninguna';
 
-export type PlantaAlta = 'altell' | 'completa' | 'pasarela' | 'central';
+export type PlantaAlta = 'altell' | 'completa' | 'pasarela' | 'central' | 'caracol';
 
 export const DEFAULT_OPTIONS: DesignOptions = { celosia: 'A', lamparas: 'A', lamparasUbicacion: 'isla', puertaEntrada: 'tablones', entradaSaliente: false, ventanal: '7', aberturas: [], lamparaExterior: 'arbol', chimenea: 'estufa', mesaComedor: 'rectangular', salon: 'sofa-l', alturaComedor: 'alta', plantaAlta: 'altell' };
 

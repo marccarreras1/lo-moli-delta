@@ -208,10 +208,11 @@ function ProposalsSection() {
       {project.plantaCompleta && (
         <>
           <Segmented label="Planta alta" id="opt-planta-alta" value={o.plantaAlta} onChange={(x) => setOption('plantaAlta', x)}
-            options={[{ value: 'altell', label: 'Altell (actual)' }, { value: 'completa', label: 'Planta completa (propuesta)' }, ...(project.plantaPasarela ? [{ value: 'pasarela' as const, label: 'Hueco y pasarela (propuesta)' }] : []), ...(project.plantaCentral ? [{ value: 'central' as const, label: 'Escalera central (propuesta)' }] : [])]} />
+            options={[{ value: 'altell', label: 'Altell (actual)' }, { value: 'completa', label: 'Planta completa (propuesta)' }, ...(project.plantaPasarela ? [{ value: 'pasarela' as const, label: 'Hueco y pasarela (propuesta)' }] : []), ...(project.plantaCentral ? [{ value: 'central' as const, label: 'Escalera central (propuesta)' }] : []), ...(project.plantaCaracol ? [{ value: 'caracol' as const, label: 'Vinoteca y caracol (R11)' }] : [])]} />
           {o.plantaAlta === 'completa' && <p className="hint">{project.plantaCompleta.note}</p>}
           {o.plantaAlta === 'pasarela' && project.plantaPasarela && <p className="hint">{project.plantaPasarela.note}</p>}
           {o.plantaAlta === 'central' && project.plantaCentral && <p className="hint">{project.plantaCentral.note}</p>}
+          {o.plantaAlta === 'caracol' && project.plantaCaracol && <p className="hint">{project.plantaCaracol.note}</p>}
         </>
       )}
       {project.escalonComedor && (

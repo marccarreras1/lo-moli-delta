@@ -117,7 +117,64 @@ function SlabMesh({ poly, top, thickness, mat }: { poly: Vec2[]; top: number; th
  * Escalera de obra encalada con huella de terracota y canto (propuesta de acabado). Un bloque por
  * peldaño desde el suelo, de la cota de un nivel a la del otro.
  */
+/**
+ * Escalera de caracol: peldaños en abanico de chapa alrededor de un mástil central, con barrotes en el borde exterior y
+ * pasamanos helicoidal. Esquemática: el giro, los peldaños y los apoyos los define el técnico.
+ */
+function CaracolMesh({ st, from, to, mats }: { st: Stair; from: number; to: number; mats: MaterialSet }) {
+  const [ax, ay, bx, by] = st.rect;
+  const cxp = (ax + bx) / 2;
+  const cyp = (ay + by) / 2;
+  const R = Math.min(bx - ax, by - ay) / 2 - 0.02;
+  const n = Math.max(1, st.risers);
+  const rise = (to - from) / n;
+  const steps = st.topFlush ? n - 1 : n;
+  const { inicio, giro } = st.caracol!;
+  const da = ((giro / steps) * Math.PI) / 180;
+  const a0 = (inicio * Math.PI) / 180;
+  const plate = 0.04;
+  const rail = useMemo(() => {
+    const pts: THREE.Vector3[] = [];
+    const k = 48;
+    for (let i = 0; i <= k; i++) {
+      const t = i / k;
+      const a = a0 + da * steps * t;
+      pts.push(new THREE.Vector3(cxp + Math.cos(a) * (R - 0.03), from + rise * (1 + steps * t) + 0.9, cyp + Math.sin(a) * (R - 0.03)));
+    }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.022, 8, false);
+  }, [a0, da, steps, cxp, cyp, R, from, rise]);
+  useEffect(() => () => rail.dispose(), [rail]);
+  return (
+    <group>
+      <mesh position={[cxp, from + (to - from) / 2 + 0.5, cyp]} castShadow material={mats.carpentry}>
+        <cylinderGeometry args={[0.06, 0.06, to - from + 1.0, 16]} />
+      </mesh>
+      {Array.from({ length: steps }, (_, i) => {
+        // sector de la huella i: de a0 + i·da a a0 + (i + 1)·da en planta (x = cos, y = sin); en three, x = sen θ, z = cos θ
+        const p0 = a0 + da * i;
+        const p1 = a0 + da * (i + 1);
+        const lo = Math.min(p0, p1);
+        const len = Math.abs(p1 - p0);
+        const top = from + rise * (i + 1);
+        const am = (p0 + p1) / 2;
+        return (
+          <group key={i}>
+            <mesh position={[cxp, top - plate / 2, cyp]} castShadow receiveShadow material={mats.carpentry}>
+              <cylinderGeometry args={[R, R, plate, 12, 1, false, Math.PI / 2 - lo - len, len]} />
+            </mesh>
+            <mesh position={[cxp + Math.cos(am) * (R - 0.03), top + 0.45, cyp + Math.sin(am) * (R - 0.03)]} castShadow material={mats.carpentry}>
+              <cylinderGeometry args={[0.012, 0.012, 0.9, 6]} />
+            </mesh>
+          </group>
+        );
+      })}
+      <mesh geometry={rail} material={mats.carpentry} castShadow />
+    </group>
+  );
+}
+
 function StairMesh({ st, from, to, mats }: { st: Stair; from: number; to: number; mats: MaterialSet }) {
+  if (st.caracol) return <CaracolMesh st={st} from={from} to={to} mats={mats} />;
   const [ax, ay, bx, by] = st.rect;
   const n = Math.max(1, st.risers);
   const rise = (to - from) / n;

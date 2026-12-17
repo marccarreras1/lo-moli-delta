@@ -473,6 +473,8 @@ export function planSvg(layout: Layout, o: PlanOptions): string {
       }
       if (f.type === 'ducha') {
         out.push(`<line x1="${n4(fp[0][0])}" y1="${n4(fp[0][1])}" x2="${n4(fp[2][0])}" y2="${n4(fp[2][1])}" stroke-width="0.008" pointer-events="none"/><line x1="${n4(fp[1][0])}" y1="${n4(fp[1][1])}" x2="${n4(fp[3][0])}" y2="${n4(fp[3][1])}" stroke-width="0.008" pointer-events="none"/>`);
+        // la zona húmeda de dos duchas enfrentadas (≥ 1,6 m); una ducha sencilla solo lleva la cruz
+        if (f.w >= 1.6) {
         // dos rociadores enfrentados (paredes ±x), celosía hacia la zona seca (−z) con acceso central de 0,90 m,
         // vidrio fijo por la cara húmeda y cortina en carril propio
         const r = (f.rot * Math.PI) / 180;
@@ -497,9 +499,25 @@ export function planSvg(layout: Layout, o: PlanOptions): string {
           const lq = P(0, 0.12);
           out.push(`<text x="${n4(lq[0])}" y="${n4(lq[1])}" font-size="0.1" fill="#687066" stroke="none" text-anchor="middle" pointer-events="none">2 duchas enfrentadas</text>`);
         }
+        }
       }
       if (f.type === 'banera') {
         out.push(`<polygon points="${pts(furnitureFootprint({ ...f, w: f.w - 0.14, d: f.d - 0.14 }))}" fill="none" stroke-width="0.01"/>`);
+      }
+      if (f.type === 'vinoteca') {
+        // botelleros: rayado a lo largo del mueble, como en el plano R11
+        const r = (f.rot * Math.PI) / 180;
+        const u: Vec2 = [Math.cos(r), Math.sin(r)];
+        const v: Vec2 = [-Math.sin(r), Math.cos(r)];
+        const n = Math.max(2, Math.round(f.w / 0.2));
+        const ls: string[] = [];
+        for (let i = 1; i < n; i++) {
+          const t = -f.w / 2 + (i * f.w) / n;
+          const a: Vec2 = [f.x + u[0] * t - v[0] * (f.d / 2 - 0.04), f.y + u[1] * t - v[1] * (f.d / 2 - 0.04)];
+          const b: Vec2 = [f.x + u[0] * t + v[0] * (f.d / 2 - 0.04), f.y + u[1] * t + v[1] * (f.d / 2 - 0.04)];
+          ls.push(`<line x1="${n4(a[0])}" y1="${n4(a[1])}" x2="${n4(b[0])}" y2="${n4(b[1])}"/>`);
+        }
+        out.push(`<g stroke="#2f3430" stroke-width="0.02" pointer-events="none">${ls.join('')}</g>`);
       }
       if (f.type === 'isla') {
         out.push(`<polygon points="${pts(furnitureFootprint({ ...f, w: f.w - 0.08, d: f.d - 0.08 }))}" fill="none" stroke-width="0.008"/>`);
@@ -572,6 +590,39 @@ export function planSvg(layout: Layout, o: PlanOptions): string {
     const [ax, ay, bx, by] = st.rect;
     const box: Vec2[] = [[ax, ay], [bx, ay], [bx, by], [ax, by]];
     const stc = STATUS_STYLE[st.status];
+    if (st.caracol) {
+      // caracol: círculo con los peldaños en abanico, mástil y flecha de subida por el arco
+      const c: Vec2 = [(ax + bx) / 2, (ay + by) / 2];
+      const R = Math.min(bx - ax, by - ay) / 2;
+      const steps = st.topFlush ? st.risers - 1 : st.risers;
+      const a0 = (st.caracol.inicio * Math.PI) / 180;
+      const da = (st.caracol.giro * Math.PI) / 180 / steps;
+      const at = (a: number, r: number): Vec2 => [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r];
+      if (st.fromLevel === level?.id) {
+        out.push(`<circle cx="${n4(c[0])}" cy="${n4(c[1])}" r="${n4(R)}" fill="#fefdfb" stroke="#2f3430" stroke-width="0.014"/>`);
+        const lines: string[] = [];
+        for (let i = 0; i <= Math.min(steps, Math.ceil((2 * Math.PI) / Math.abs(da))); i++) {
+          const [p0, p1] = [at(a0 + da * i, 0.07), at(a0 + da * i, R)];
+          lines.push(`<line x1="${n4(p0[0])}" y1="${n4(p0[1])}" x2="${n4(p1[0])}" y2="${n4(p1[1])}"/>`);
+        }
+        out.push(`<g stroke="#7d8277" stroke-width="0.008">${lines.join('')}</g><circle cx="${n4(c[0])}" cy="${n4(c[1])}" r="0.07" fill="#2f3430"/>`);
+        const ra = R * 0.62;
+        const aEnd = a0 + da * Math.min(steps, Math.floor((1.85 * Math.PI) / Math.abs(da)));
+        const s0 = at(a0 + da * 0.5, ra);
+        const s1 = at(aEnd, ra);
+        const large = Math.abs(aEnd - a0 - da * 0.5) > Math.PI ? 1 : 0;
+        const sweep = da > 0 ? 1 : 0;
+        const tg: Vec2 = [-Math.sin(aEnd) * Math.sign(da), Math.cos(aEnd) * Math.sign(da)];
+        const nr: Vec2 = [Math.cos(aEnd), Math.sin(aEnd)];
+        out.push(`<path d="M ${n4(s0[0])} ${n4(s0[1])} A ${n4(ra)} ${n4(ra)} 0 ${large} ${sweep} ${n4(s1[0])} ${n4(s1[1])}" fill="none" stroke="${stc.color}" stroke-width="0.02"/><circle cx="${n4(s0[0])}" cy="${n4(s0[1])}" r="0.05" fill="${stc.color}"/><path d="M ${n4(s1[0] - tg[0] * 0.18 + nr[0] * 0.1)} ${n4(s1[1] - tg[1] * 0.18 + nr[1] * 0.1)} L ${n4(s1[0])} ${n4(s1[1])} L ${n4(s1[0] - tg[0] * 0.18 - nr[0] * 0.1)} ${n4(s1[1] - tg[1] * 0.18 - nr[1] * 0.1)}" fill="none" stroke="${stc.color}" stroke-width="0.02"/>`);
+        out.push(`<text x="${n4(c[0])}" y="${n4(c[1] - R * 0.25)}" font-size="0.15" fill="${stc.color}" text-anchor="middle">sube (caracol)</text>`);
+      } else if (st.toLevel === level?.id) {
+        const [hx0, hy0, hx1, hy1] = st.huecoLlegada ?? st.rect;
+        out.push(`<clipPath id="clip-${st.id}"><rect x="${n4(hx0)}" y="${n4(hy0)}" width="${n4(hx1 - hx0)}" height="${n4(hy1 - hy0)}"/></clipPath>`);
+        out.push(`<g clip-path="url(#clip-${st.id})"><circle cx="${n4(c[0])}" cy="${n4(c[1])}" r="${n4(R)}" fill="#ecebe5" stroke="#7d8277" stroke-width="0.012" stroke-dasharray="0.1 0.06"/></g><circle cx="${n4(c[0])}" cy="${n4(c[1])}" r="0.07" fill="#7d8277"/><text x="${n4(c[0])}" y="${n4(c[1] - R * 0.45)}" font-size="0.15" fill="#687066" text-anchor="middle">caracol · llega a la pasarela</text>`);
+      }
+      continue;
+    }
     if (st.fromLevel === level?.id) {
       out.push(`<polygon points="${pts(box)}" fill="#fefdfb" stroke="#2f3430" stroke-width="0.014"/>`);
       const alongX = st.up === '+x' || st.up === '-x';
@@ -811,6 +862,10 @@ export function planSvg(layout: Layout, o: PlanOptions): string {
     // escalera: ancho y largo en planta
     for (const st of layout.stairs.filter((x) => x.fromLevel === level?.id)) {
       const [ax, ay, bx, by] = st.rect;
+      if (st.caracol) {
+        out.push(dim([ax, ay], [bx, ay], 0.22, `Ø ${fmtM(bx - ax)}`, st.status));
+        continue;
+      }
       out.push(dim([ax, ay], [bx, ay], 0.22, fmtM(bx - ax), st.status));
       out.push(dim([bx, ay], [bx, by], 0.22, fmtM(by - ay), st.status));
     }

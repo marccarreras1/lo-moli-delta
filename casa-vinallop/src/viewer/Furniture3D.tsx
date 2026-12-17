@@ -150,6 +150,31 @@ function Piece({ f, mats, options }: { f: Furniture; mats: MaterialSet; options:
           <B y={h - 0.035} z={-d / 2 + 0.01} w={w * 0.6} h={0.002} d={0.02} m={mats.blackMetal} />
         </>
       );
+    case 'vinoteca': {
+      // vinoteca de obra (R11): lecho de grava clara, botelleros detrás de una malla metálica y luz indirecta arriba y abajo
+      const cols = Math.max(2, Math.round(w / 0.11));
+      const rows = Math.max(3, Math.floor((h - 0.3) / 0.12));
+      const bottles: ReactNode[] = [];
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if ((r * 7 + c * 3) % 11 === 0) continue;
+        bottles.push(<mesh key={`${r}-${c}`} position={[-w / 2 + (c + 0.5) * (w / cols), 0.2 + r * 0.12 + 0.045, 0]} rotation={[Math.PI / 2, 0, 0]} material={(r + c) % 3 ? mats.blackMetal : mats.clay}>
+          <cylinderGeometry args={[0.037, 0.037, d * 0.75, 8]} />
+        </mesh>);
+      }
+      return (
+        <>
+          <B w={w} h={0.06} d={d} m={mats.gravel} />
+          <B y={0.06} z={-d / 2 + 0.015} w={w} h={h - 0.06} d={0.03} m={mats.wood} />
+          {bottles}
+          {Array.from({ length: Math.round(w / 0.1) + 1 }, (_, i) => <B key={`v${i}`} x={-w / 2 + i * (w / Math.round(w / 0.1))} y={0.06} z={d / 2 - 0.01} w={0.006} h={h - 0.06} d={0.006} m={mats.metal} shadow={false} />)}
+          {Array.from({ length: Math.round((h - 0.06) / 0.1) + 1 }, (_, i) => <B key={`h${i}`} y={0.06 + i * ((h - 0.06) / Math.round((h - 0.06) / 0.1))} z={d / 2 - 0.01} w={w} h={0.006} d={0.006} m={mats.metal} shadow={false} />)}
+          {[-1, 1].map((sx) => <B key={sx} x={(sx * (w - 0.03)) / 2} y={0.06} w={0.03} h={h - 0.06} d={d} m={mats.metal} />)}
+          <B y={h - 0.03} w={w} h={0.03} d={d} m={mats.metal} />
+          <B y={h - 0.05} z={d / 2 - 0.03} w={w - 0.06} h={0.015} d={0.015} m={mats.lampGlow} shadow={false} />
+          <B y={0.07} z={d / 2 - 0.03} w={w - 0.06} h={0.012} d={0.015} m={mats.lampGlow} shadow={false} />
+        </>
+      );
+    }
     case 'armario': return f.open ? <OpenCloset w={w} d={d} h={h} mats={mats} /> : <Wardrobe w={w} d={d} h={h} mats={mats} />;
     case 'sofa':
     case 'sofa-l': return <MasonrySofa w={w} d={d} h={h} mats={mats} cushions={w > 3} />;
