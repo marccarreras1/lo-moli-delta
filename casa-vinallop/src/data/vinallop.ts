@@ -252,7 +252,9 @@ const ec = (x: Partial<Furniture> & Pick<Furniture, 'id' | 'type' | 'label' | 'r
 // opción «Vinoteca y escalera de caracol» (plano R11 de la propiedad, ver PLANTA_CARACOL). Las cotas del plano se toman
 // desde la cara interior del lateral izquierdo (x = 0,30): baño 2,00 · cocina 3,30 · 0,10 · caracol Ø 2,00 · 0,60 · acceso 1,25
 const CR_X_BANO = 2.35; // tabique baño / cocina (baño de 2,00 m libres)
-const CR_Y_BANO = r2(y1 - 3.0 - TP / 2); // 2,48 tabique vinoteca / baño: el baño y el lateral de la cocina terminan a 3 m del frontal B
+// 2,24 tabique vinoteca / baño: la propiedad alarga el lateral de la cocina hasta alinearlo con la isla (cara a y 2,29),
+// el baño crece con él (2,00 × 3,24 m) y la vinoteca se acorta a 1,80 m
+const CR_Y_BANO = 2.24;
 const CR_COC_X0 = r2(CR_X_BANO + TP / 2); // 2,40 cara del tabique del baño
 const CR_COC_X1 = 5.6; // fin del frente de cocina (3,30 m con el tabique)
 const CR_ESC: [number, number, number, number] = [5.7, r2(y1 - 2.0), 7.7, y1]; // caracol de Ø 2,00 contra el frontal B
@@ -391,14 +393,14 @@ const furniture: Furniture[] = [
   ec({ id: 'ec-armario-dorm-3', type: 'armario', label: 'Armario con el tubo de la estufa dentro (dormitorio 3)', roomId: 'dorm-3', x: rx(14.43), y: r2(y0 + 0.4), w: 1.6, d: 0.8, h: 2.4, rot: 0, note: 'Decisión de la propiedad (11/12/2026): el tubo de humos de la estufa del salón sube por dentro de este armario, que llega hasta el techo, y sale por la cubierta. Pendiente: tubo de doble pared aislado, distancias a materiales combustibles según el fabricante, registro para limpieza y paso por el forjado.' }),
   ec({ id: 'ec-escritorio-dorm-3', type: 'mesa', label: 'Escritorio (dormitorio 3)', roomId: 'dorm-3', x: r2(EC_X_DORM3 + TP / 2 + 0.32), y: 2.4, w: 1.2, d: 0.6, h: 0.75, rot: 270, color: '#8d5c3c' }),
   // vinoteca y escalera de caracol (plano R11 de la propiedad, 17/12/2026)
-  cr({ id: 'cr-vinoteca', type: 'vinoteca', label: 'Vinoteca de 2 m', roomId: 'dia', x: r2(x0 + 0.18), y: 1.4, w: 2.0, d: 0.35, h: 2.2, rot: 270,
-    note: 'Plano R11 de la propiedad: vinoteca de 2 m contra el lateral del cuarto técnico, con malla metálica, grava clara y luz indirecta. Fondo (≈0,35 m) y altura (2,20 m) medidos en el dibujo o supuestos; capacidad y climatización por definir.' }),
+  cr({ id: 'cr-vinoteca', type: 'vinoteca', label: 'Vinoteca de 1,80 m', roomId: 'dia', x: r2(x0 + 0.18), y: 1.25, w: 1.8, d: 0.35, h: 2.2, rot: 270,
+    note: 'Plano R11 de la propiedad: vinoteca (2 m en el plano; 1,80 m al alargar el baño, 17/12) contra el lateral del cuarto técnico, con malla metálica, grava clara y luz indirecta. Fondo (≈0,35 m) y altura (2,20 m) medidos en el dibujo o supuestos; capacidad y climatización por definir.' }),
   cr({ id: 'cr-inodoro', type: 'inodoro', label: 'Inodoro', roomId: 'bano', x: r2(x0 + 0.33), y: 3.6, w: 0.38, d: 0.65, h: 0.42, rot: 270 }),
   cr({ id: 'cr-ducha', type: 'ducha', label: 'Ducha', roomId: 'bano', x: r2(x0 + 0.45), y: r2(y1 - 0.45), w: 0.9, d: 0.9, h: 2.0, rot: 0, note: 'Plano R11: ducha de ≈0,90 × 0,90 m en la esquina del lateral y el frontal B.' }),
   cr({ id: 'cr-lavabo', type: 'lavabo', label: 'Lavabo', roomId: 'bano', x: r2(CR_X_BANO - TP / 2 - 0.28), y: 4.2, w: 0.8, d: 0.55, h: 0.85, rot: 90 }),
   cr({ id: 'cr-cocina-lateral', type: 'encimera', label: 'Cocina (lateral, contra el baño)', roomId: 'dia', x: r2(CR_COC_X0 + 0.3), y: r2((CR_Y_BANO + TP / 2 + y1 - 0.6) / 2), w: r2(y1 - 0.6 - CR_Y_BANO - TP / 2), d: 0.6, h: 0.9, rot: 270,
-    modules: [{ kind: 'cajones', w: 0.9 }, { kind: 'placa-horno', w: 0.8, placa: [0.8, 0.5] }, { kind: 'frigorifico', w: 0.7 }],
-    note: 'Plano R11: cocina en L; el lateral, con la nevera y la placa vitrocerámica de 80 × 50 cm (decisión de la propiedad, 17/12), va contra el tabique del baño y termina, como él, a 3 m del frontal B.' }),
+    modules: [{ kind: 'cajones', w: 1.14 }, { kind: 'placa-horno', w: 0.8, placa: [0.8, 0.5] }, { kind: 'frigorifico', w: 0.7 }],
+    note: 'Plano R11: cocina en L; el lateral, con la nevera y la placa vitrocerámica de 80 × 50 cm (decisión de la propiedad, 17/12), va contra el tabique del baño y se alarga hasta alinearse con la isla (2,64 m).' }),
   cr({ id: 'cr-cocina-frente', type: 'encimera', label: 'Frente de cocina', roomId: 'dia', x: r2((CR_COC_X0 + CR_COC_X1) / 2), y: r2(y1 - 0.3), w: r2(CR_COC_X1 - CR_COC_X0), d: 0.6, h: 0.9, rot: 180,
     modules: [{ kind: 'cajones', w: 1.2 }, { kind: 'fregadero', w: 0.7 }, { kind: 'lavavajillas', w: 0.6 }, { kind: 'cajones', w: 0.7 }],
     note: 'Plano R11: frente de cocina de 3,30 m (con el tabique) contra el frontal B, con el fregadero (LV); queda a 0,10 m del caracol. Lavavajillas y cajones propuestos.' }),
@@ -1055,7 +1057,7 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     { ...PS_VENTANA, id: 'ps-ventana-dorm-3-lateral', label: 'Ventana del baño (lateral del algarrobo)', wallId: 'muro-derecho', offset: 1.9, width: 1.0, sill: r2(ALTELL + 1.2), height: 0.8, glazed: 'mate', system: { type: 'abatible', leaves: 2, status: 'propuesto' }, note: 'Sobre la bañera; se aparta de la esquina, donde sube la chimenea.' },
   ],
   rooms: [
-    room('bano', 'pb', 'Baño', rect(x0, r2(CR_Y_BANO + TP / 2), r2(CR_X_BANO - TP / 2), y1), 'propuesto', S.prop, 'Plano R11: baño de 2,00 × 3,00 m junto al frontal B, con inodoro y ducha contra el lateral, lavabo contra el tabique de la cocina y ventana alta.'),
+    room('bano', 'pb', 'Baño', rect(x0, r2(CR_Y_BANO + TP / 2), r2(CR_X_BANO - TP / 2), y1), 'propuesto', S.prop, 'Plano R11: baño de 2,00 × 3,24 m (alargado con el lateral de la cocina, 17/12) junto al frontal B, con inodoro y ducha contra el lateral, lavabo contra el tabique de la cocina y ventana alta.'),
     room('dia', 'pb', 'Vinoteca, cocina, comedor y estar', [[x0, y0], [x1, y0], [x1, y1], [CR_COC_X0, y1], [CR_COC_X0, r2(CR_Y_BANO - TP / 2)], [x0, r2(CR_Y_BANO - TP / 2)]], 'propuesto', S.prop, 'Plano R11: vinoteca, cocina en L con isla, caracol junto al acceso, paso libre bajo el hueco, comedor junto al ventanal y estar con chimenea. Doble altura solo en el hueco del caracol; el resto, con techo de revoltón a 2,50 m.'),
     room('altell', 'altell', 'Suite (altell)', rect(x0, y0, CR_HUECO_0, y1), 'propuesto', S.prop, 'La suite del altell sobre el cuarto técnico, con la terraza; se abre al hueco del caracol con barandilla.'),
     room('dorm-2', 'altell', 'Dormitorio 2', rect(r2(CR_HUECO_1 + TP), y0, r2(CR_X_DORM2 - TP / 2), r2(CR_Y_PASILLO - TP / 2)), 'propuesto', S.prop, 'Dormitorio doble junto al hueco del caracol, con ventana al frontal A.'),
