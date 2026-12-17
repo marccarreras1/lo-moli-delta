@@ -223,4 +223,6 @@ export const CAMBIOS_SEED: CambioEntrada[] = [
     'Indicado por la propiedad: la isla será de 1,80 × 0,90 m (el plano R11 dibujaba ≈1,16 × 0,92 m) y la placa vitrocerámica de 80 × 50 cm, en el lateral de la cocina junto a la nevera. La isla se desplaza para dejar 1,00 m libre hasta el lateral de la cocina; caben tres taburetes y las dos lámparas se separan. Modelo y marca de la placa, por definir.'),
   e('c-2026-12-17-cocina-alineada', '2026-12-17', 'distribucion', 'Opción R11: lateral de la cocina alineado con la isla; baño más grande',
     'Indicado por la propiedad: el lateral de la cocina (2,40 m) se alarga hasta alinearse con la cara de la isla y pasa a 2,64 m. El tabique entre la vinoteca y el baño se desplaza 24 cm hacia el ventanal, el baño pasa de 2,00 × 3,00 m a 2,00 × 3,24 m y la vinoteca, que queda entre ese tabique y el frontal A, se acorta de 2,00 a 1,80 m.'),
+  e('c-2026-12-17-puerta-cocina', '2026-12-17', 'distribucion', 'Opción R11: el hueco de 2,00 m de la cocina es una puerta',
+    'Indicado por la propiedad: el hueco de 2,00 m del frontal A, junto a la cocina, es una puerta y no una ventana. Se dibuja como puerta corredera acristalada de dos hojas sin antepecho, de 2,10 m de altura; sistema, altura y peldaño hasta el exterior, por definir.'),
 ];
