@@ -93,7 +93,8 @@ export function resolveLayout(p0: ProjectData, v: Variant | null): Layout {
   };
   const shown = (f: Furniture) => !f.onlyIf || (Object.entries(f.onlyIf) as [keyof DesignOptions, string | string[]][]).every(([k, v]) => (Array.isArray(v) ? v.includes(options[k] as never) : options[k] === v));
   const furniture = p.furniture.filter(shown).map(applyF);
-  const outdoor = p.outdoor ? { ...p.outdoor, furniture: p.outdoor.furniture.map(applyF) } : undefined;
+  // exterior: también con mobiliario condicionado (p. ej. macetas que acompañan a la puerta de cada opción de planta)
+  const outdoor = p.outdoor ? { ...p.outdoor, furniture: p.outdoor.furniture.filter(shown).map(applyF) } : undefined;
   const roof = p.roofOptions.length ? p.roofOptions.find((r) => r.type === v?.roofType) ?? p.roofOptions[0] : null;
   const xs: number[] = [];
   const ys: number[] = [];
