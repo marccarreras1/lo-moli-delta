@@ -190,15 +190,15 @@ export const PEB_PARTIDAS = (): Partida[] => [
 export const PEB_F202 = { precio: 2400, notas: `Presupuesto ${PEB_REF}, línea 3: recuperación de la fosa séptica actual para convertirla en depósito de agua (2.400 € sin IVA). El presupuesto no detalla vaciado por gestor autorizado, desinfección, prueba de estanqueidad, registro, filtro, rebosadero ni bomba: aclarar el alcance.` };
 /** Extras pactados con el constructor (WhatsApp, finales de octubre de 2026): sin IVA según la propiedad. */
 export const EXTRAS_CODIGO = 'EXT-01';
-/** extras: 26.000 € pactados − 3.000 € de la escalera + 5.000 € de XPS y aislamiento (propiedad, 30/11/2026) */
-export const EXTRAS_IMPORTE = 26000 - 3000 + 5000;
+/** extras: 26.000 € pactados − 3.000 € de la escalera + 5.000 € de XPS y aislamiento (propiedad, 30/11/2026) + 8.000 € de la segunda planta (propiedad, 17/12/2026) */
+export const EXTRAS_IMPORTE = 26000 - 3000 + 5000 + 8000;
 export const EXTRAS_PARTIDAS = (): Partida[] => [{
   id: 'p-ext-01', codigo: EXTRAS_CODIGO,
-  descripcion: 'Extras pactados: derribo de las paredes actuales, cimentación y muros nuevos de bloque en toda la casa, ampliación de 30 cm por el frontal A, caseta del cuarto técnico, porche elevado a 3 cm del suelo de la casa (≈185–200 m²) y XPS y aislamiento (en lugar de la escalera de hormigón)',
+  descripcion: 'Extras pactados: derribo de las paredes actuales, cimentación y muros nuevos de bloque en toda la casa, ampliación de 30 cm por el frontal A, caseta del cuarto técnico, porche elevado a 3 cm del suelo de la casa (≈185–200 m²), XPS y aislamiento (en lugar de la escalera de hormigón) y segunda planta',
   capitulo: CAP.estructura, fase: FASE_PAC,
   cantidad: 1, unidad: 'PA', precio: EXTRAS_IMPORTE,
   proveedor: PAC_PROVEEDOR, referencia: 'Acuerdo por WhatsApp', contratado: EXTRAS_IMPORTE, extras: DESVIACION_CIMENTACION.importe, real: null, pagos: [],
-  notas: 'Pactado por mensaje con el constructor: «Pactats 26.000 euros extres». Cambio de la propiedad (30/11/2026): se quita la escalera de hormigón (3.000 €) y se añaden 5.000 € de XPS y aislamiento → 28.000 €. Según su último mensaje quedan 28.000 € de lo pactado + 26.000 € de extras = 54.000 €, todo sin IVA (indicado por la propiedad). Pendiente de aclarar: si los 4.000 € que el constructor añadió al porche al pasar la solera a 6 m están dentro de los 26.000 €; si el muro nuevo lleva pilares y zuncho intermedio; quién calcula el cimiento de 30 × 40 cm. Sustituye a la escalera y al porche del PEB26-0001 (PEB-04 a PEB-07), a la caseta F2-01 y a la solera SOL-01.',
+  notas: 'Pactado por mensaje con el constructor: «Pactats 26.000 euros extres». Cambio de la propiedad (30/11/2026): se quita la escalera de hormigón (3.000 €) y se añaden 5.000 € de XPS y aislamiento → 28.000 €. Ampliación de la propiedad (17/12/2026): +8.000 € para hacer una segunda planta → 36.000 €. Según su último mensaje quedan 28.000 € de lo pactado + 26.000 € de extras = 54.000 €, todo sin IVA (indicado por la propiedad). Pendiente de aclarar: si los 4.000 € que el constructor añadió al porche al pasar la solera a 6 m están dentro de los 26.000 €; si el muro nuevo lleva pilares y zuncho intermedio; quién calcula el cimiento de 30 × 40 cm. Sustituye a la escalera y al porche del PEB26-0001 (PEB-04 a PEB-07), a la caseta F2-01 y a la solera SOL-01.',
   origenPrecio: 'Acuerdo con el constructor por mensaje (sin IVA)', fechaPrecio: '2026-10-29',
   condicion: 'contratado', impuesto: 0, base: null,
 }];
@@ -770,6 +770,11 @@ export const CAMBIO_ESCALERA_XPS: Cargo = {
 };
 
 /** Cuenta con el constructor (debe): lo pactado según sus mensajes; los pagos son el haber. Sin IVA (indicado por la propiedad). */
+export const SEGUNDA_PLANTA: Cargo = {
+  id: 'cargo-segunda-planta', fecha: '2026-12-17', concepto: 'Ampliación de los extras: segunda planta (+8.000 €)', importe: 8000, proveedor: PAC_PROVEEDOR,
+  nota: 'Indicado por la propiedad (17/12/2026): se añaden 8.000 € para hacer una segunda planta; los extras pasan de 28.000 a 36.000 €. IVA sin indicar (el resto de los extras va sin IVA). Pendiente de aclarar con el constructor qué incluye: forjado completo (en el visor, opción de planta alta completa con escalera central), escalera, tabiques y huecos de la planta alta, y quién calcula el forjado.',
+};
+
 export const CARGOS_CONSTRUCTOR = (): Cargo[] => [
   {
     id: 'cargo-pactado', fecha: '2026-10-29', concepto: 'Trabajos pactados (presupuesto PAC26-0052 y ampliaciones)', importe: 37500, proveedor: PAC_PROVEEDOR,
@@ -781,6 +786,7 @@ export const CARGOS_CONSTRUCTOR = (): Cargo[] => [
   },
   { ...DESVIACION_CIMENTACION },
   { ...CAMBIO_ESCALERA_XPS },
+  { ...SEGUNDA_PLANTA },
 ];
 
 export const AVISO_FASES = 'Secuencia propuesta de planificación, no un calendario de obra aprobado; la secuencia y las fechas las fija el técnico. La sustitución de muros portantes o la retirada de cubierta no son trabajos simples sin secuencia técnica.';

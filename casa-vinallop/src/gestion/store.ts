@@ -5,7 +5,7 @@
  * colaboración multiusuario). Se guarda con retardo tras cada cambio y al ocultar la página.
  */
 import { create } from 'zustand';
-import { ADDED_PARTIDAS, CARGOS_CONSTRUCTOR, EXTRAS_PARTIDAS, MOTIVO_RECRECIDO, OFERTA_PEB5, PEB5_DOCUMENTO, PEB5_PARTIDAS, sustituir, ADDED_TAREAS, DECISION_FOSA, DECISION_PUERTA_FINCA, DEP_CODIGO, DEMOLICION_PAGADA, DEP_DOCUMENTO, TAREA_LED_VIGAS, ENTREGAS_CUENTA, PAGO_DEMOLICION, FASE1_FIN, FASE2, FASE2_PARTIDAS, FASE_2, FASE_PAC, OFERTA_PEB, PEB_DOCUMENTO, PEB_F202, PEB_FECHA, PEB_PARTIDAS, PEB_PROVEEDOR, PEB_PROVEEDOR_ANTES, PEB_REF, PEB_TAREAS, OFERTA_DEPOSITO, SEGUIMIENTO_2026_10_21, SEGUIMIENTO_2026_11_11, SEGUIMIENTO_2026_11_16, SEGUIMIENTO_2026_11_20, SEGUIMIENTO_2026_11_26, SEGUIMIENTO_2026_11_27, SEGUIMIENTO_2026_12_03, SEGUIMIENTO_2026_12_08, SEGUIMIENTO_2026_12_15, SEGUIMIENTO_2026_12_10, DESVIACION_CIMENTACION, EXTRAS_CODIGO, CAMBIO_ESCALERA_XPS, ELE_PARTIDAS, OFERTA_ELE, ELE_DOCUMENTO, SEGUIMIENTO_ALZADO_ID, SEGUIMIENTO_DESCARTADO, SEGUIMIENTO_DRON_ID, seedGestion, TAREAS_FOSA } from './seed';
+import { ADDED_PARTIDAS, CARGOS_CONSTRUCTOR, EXTRAS_PARTIDAS, MOTIVO_RECRECIDO, OFERTA_PEB5, PEB5_DOCUMENTO, PEB5_PARTIDAS, sustituir, ADDED_TAREAS, DECISION_FOSA, DECISION_PUERTA_FINCA, DEP_CODIGO, DEMOLICION_PAGADA, DEP_DOCUMENTO, TAREA_LED_VIGAS, ENTREGAS_CUENTA, PAGO_DEMOLICION, FASE1_FIN, FASE2, FASE2_PARTIDAS, FASE_2, FASE_PAC, OFERTA_PEB, PEB_DOCUMENTO, PEB_F202, PEB_FECHA, PEB_PARTIDAS, PEB_PROVEEDOR, PEB_PROVEEDOR_ANTES, PEB_REF, PEB_TAREAS, OFERTA_DEPOSITO, SEGUIMIENTO_2026_10_21, SEGUIMIENTO_2026_11_11, SEGUIMIENTO_2026_11_16, SEGUIMIENTO_2026_11_20, SEGUIMIENTO_2026_11_26, SEGUIMIENTO_2026_11_27, SEGUIMIENTO_2026_12_03, SEGUIMIENTO_2026_12_08, SEGUIMIENTO_2026_12_15, SEGUIMIENTO_2026_12_10, DESVIACION_CIMENTACION, EXTRAS_CODIGO, CAMBIO_ESCALERA_XPS, SEGUNDA_PLANTA, ELE_PARTIDAS, OFERTA_ELE, ELE_DOCUMENTO, SEGUIMIENTO_ALZADO_ID, SEGUIMIENTO_DESCARTADO, SEGUIMIENTO_DRON_ID, seedGestion, TAREAS_FOSA } from './seed';
 import type {
   Asignacion, Bloqueo, Cargo, Comentario, EntregaCuenta, Decision, Documento, Fase, GestionData, Oferta, Pago, Partida, Presupuesto, Reserva, Seguimiento, Tarea,
 } from './types';
@@ -781,8 +781,24 @@ function migrate42(data: GestionData): GestionData {
   return { ...data, presupuesto: { ...pr, aCuenta: pr.aCuenta.map((x) => (x.id === eb.id ? { ...x, pagado: true, nota: eb.nota } : x)) } };
 }
 
+/** 17/12/2026: +8.000 € en los extras para hacer una segunda planta (propiedad). */
+function migrate43(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-12-17-segunda-planta';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const pr = data.presupuesto;
+  const nueva = EXTRAS_PARTIDAS()[0];
+  const partidas = pr.partidas.map((p) => (p.codigo === EXTRAS_CODIGO && p.precio === 28000 && p.contratado === 28000
+    ? { ...p, descripcion: nueva.descripcion, precio: nueva.precio, contratado: nueva.contratado, notas: nueva.notas } : p));
+  const cargos = [...(pr.cargos ?? [])];
+  if (!cargos.some((x) => x.id === SEGUNDA_PLANTA.id)) cargos.push({ ...SEGUNDA_PLANTA });
+  return { ...data, presupuesto: { ...pr, partidas, cargos } };
+}
+
 /** migraciones en orden: cada una solo se aplica una vez (se anota en MIGRATIONS_KEY) */
-const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35, migrate36, migrate37, migrate38, migrate39, migrate40, migrate41, migrate42];
+const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35, migrate36, migrate37, migrate38, migrate39, migrate40, migrate41, migrate42, migrate43];
 
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };

@@ -68,7 +68,7 @@ describe('partidas sin valorar', () => {
     // (16 líneas, 43.700; sus 3 primeras son las fosas ya registradas); la caseta F2-01 va dentro de los extras;
     // y la acometida eléctrica del presupuesto 056/026 (8.643)
     expect(r.previsto.n).toBe(33);
-    expect(r.previsto.base).toBe(37900 + 2500 + 2000 + 3500 + 2282 + (13900 - 7200) + 28000 + 43700 + 8643);
+    expect(r.previsto.base).toBe(37900 + 2500 + 2000 + 3500 + 2282 + (13900 - 7200) + 36000 + 43700 + 8643);
     // revisado = previsto + la desviación de 2.000 € de la cimentación (EXT-01)
     expect(r.revisado.base).toBe(r.previsto.base + 2000);
     // no seleccionadas: las 3 del PAC y las 6 sustituidas por los extras (escalera y porche del PEB, caseta y solera)
@@ -83,7 +83,7 @@ describe('partidas sin valorar', () => {
     expect(r.reserva.disponible).toBeNull();
     // solo los extras pactados por mensaje (26.000) están contratados; no se inventan más obligaciones
     expect(r.obligaciones.n).toBe(1);
-    expect(r.obligaciones.base).toBe(28000 + 2000); // extras (sin escalera, con XPS) + desviación de la cimentación
+    expect(r.obligaciones.base).toBe(36000 + 2000); // extras (sin escalera, con XPS y la segunda planta) + desviación de la cimentación
     expect(r.pagado).toBe(1500);
   });
   it('no suma previsto, contratado y real como gastos distintos', () => {
