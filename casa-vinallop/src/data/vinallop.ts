@@ -1007,7 +1007,7 @@ const PLANTA_CENTRAL: NonNullable<ProjectData['plantaCentral']> = {
  * Planta conceptual: el técnico debe definir el giro, los peldaños, la altura libre bajo la pasarela, apoyos y anclajes.
  */
 const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
-  note: 'Plano R11 de la propiedad (17/12/2026): vinoteca de 2 m, baño de 2,00 × 3,00 m, cocina en L con isla, escalera de caracol de Ø 2,00 m y pasarela de acero de 1,00 m junto a la pared del acceso, comedor junto al ventanal y estar con chimenea. El acceso pasa a 8,00 m del lateral izquierdo (antes 9,50 m). Arriba, suite y baño con dos dormitorios unidos por la pasarela (distribución de la opción de hueco y pasarela; el R11 no la dibuja). Planta conceptual, sin cálculo: el técnico define el caracol.',
+  note: 'Plano R11 de la propiedad (17/12/2026): vinoteca de 2 m, baño de 2,00 × 3,00 m, cocina en L con isla, escalera de caracol de Ø 2,00 m y pasarela de acero de 1,00 m junto a la pared del acceso, comedor junto al ventanal y estar con chimenea. El acceso pasa a 8,00 m del lateral izquierdo (confirmado por la propiedad el 17/12/2026; antes a 9,80 m). Arriba, suite y baño con dos dormitorios unidos por la pasarela (distribución de la opción de hueco y pasarela; el R11 no la dibuja). Planta conceptual, sin cálculo: el técnico define el caracol.',
   quitar: [...PLANTA_PASARELA.quitar, 'estufa', 'chimenea-obra', 'sofa-b', 'banco-recibidor', 'colgadores-recibidor', 'barandilla-escalera', 'isla-boceto', 'x-ducha', 'x-cocina-1', 'x-cocina-2'],
   walls: [
     { ...PS_TAB_PB, id: 'tab-cr-bano', a: [CR_X_BANO, r2(CR_Y_BANO - TP / 2)], b: [CR_X_BANO, y1] },
@@ -1021,8 +1021,8 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     // planta baja
     {
       id: 'puerta-120', label: 'Puerta de entrada (1,25 m, plano R11)', wallId: 'muro-B', kind: 'puerta', offset: onAB(CR_PUERTA_X), width: 1.25, sill: 0, height: 2.1,
-      system: { type: 'abatible', leaves: 1, status: 'propuesto' }, swing: { hinge: 'inicio', dir: -1 }, entrance: true, status: 'propuesto', sourceId: S.prop,
-      note: 'Plano R11: acceso de 1,25 m a 8,00 m del extremo izquierdo (tomado desde la cara interior del lateral: de 8,30 a 9,55 m). En la casa base la puerta de 1,20 m está a 9,80 m (cadena de cotas del boceto). Hay que confirmar en obra si el hueco ya está abierto y desde dónde se miden los 8,00 m. La solera de la entrada empieza en 9,60 m: con la puerta aquí habría que alargarla.',
+      system: { type: 'abatible', leaves: 1, status: 'propuesto' }, swing: { hinge: 'inicio', dir: -1 }, entrance: true, status: 'confirmado', sourceId: S.prop,
+      note: 'Plano R11, confirmado por la propiedad (17/12/2026): acceso de 1,25 m a 8,00 m del extremo izquierdo. Se mide desde la cara interior del lateral (de 8,30 a 9,55 m); si los 8,00 m se cuentan desde la cara exterior, la puerta se corre 0,30 m hacia la vinoteca. En la casa base la puerta de 1,20 m estaba a 9,80 m (cadena de cotas del boceto). Falta comprobar en obra si ya hay un hueco abierto en el frontal B. La solera de la entrada empieza en 9,60 m: con la puerta aquí habría que alargarla.',
     },
     { ...PS_PUERTA, id: 'cr-puerta-bano', swing: { hinge: 'fin', dir: 1 }, label: 'Puerta del baño', wallId: 'tab-cr-vinoteca', offset: 1.1, width: 0.8, note: 'Plano R11: puerta en el tabique de la vinoteca, junto a la cocina.' },
     { ...PS_VENTANA, id: 'cr-ventana-bano', label: 'Ventana alta del baño (frontal B)', wallId: 'muro-B', offset: onAB(1.55), width: 0.7, sill: 1.6, height: 0.6, glazed: 'mate', system: { type: 'abatible', leaves: 1, status: 'propuesto' }, note: 'Plano R11: ventana pequeña del baño en el frontal B. Altura y antepecho propuestos.' },
