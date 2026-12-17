@@ -797,8 +797,22 @@ function migrate43(data: GestionData): GestionData {
   return { ...data, presupuesto: { ...pr, partidas, cargos } };
 }
 
+/** 17/12/2026: la segunda planta incluye toda la planta de arriba, sin la escalera (propiedad). */
+function migrate44(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-12-17-segunda-planta-alcance';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const pr = data.presupuesto;
+  const nueva = EXTRAS_PARTIDAS()[0];
+  const partidas = pr.partidas.map((p) => (p.codigo === EXTRAS_CODIGO && p.contratado === nueva.contratado ? { ...p, notas: nueva.notas } : p));
+  const cargos = (pr.cargos ?? []).map((c) => (c.id === SEGUNDA_PLANTA.id ? { ...c, nota: SEGUNDA_PLANTA.nota } : c));
+  return { ...data, presupuesto: { ...pr, partidas, cargos } };
+}
+
 /** migraciones en orden: cada una solo se aplica una vez (se anota en MIGRATIONS_KEY) */
-const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35, migrate36, migrate37, migrate38, migrate39, migrate40, migrate41, migrate42, migrate43];
+const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35, migrate36, migrate37, migrate38, migrate39, migrate40, migrate41, migrate42, migrate43, migrate44];
 
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };

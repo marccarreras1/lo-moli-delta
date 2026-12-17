@@ -198,7 +198,7 @@ export const EXTRAS_PARTIDAS = (): Partida[] => [{
   capitulo: CAP.estructura, fase: FASE_PAC,
   cantidad: 1, unidad: 'PA', precio: EXTRAS_IMPORTE,
   proveedor: PAC_PROVEEDOR, referencia: 'Acuerdo por WhatsApp', contratado: EXTRAS_IMPORTE, extras: DESVIACION_CIMENTACION.importe, real: null, pagos: [],
-  notas: 'Pactado por mensaje con el constructor: «Pactats 26.000 euros extres». Cambio de la propiedad (30/11/2026): se quita la escalera de hormigón (3.000 €) y se añaden 5.000 € de XPS y aislamiento → 28.000 €. Ampliación de la propiedad (17/12/2026): +8.000 € para hacer una segunda planta → 36.000 €. Según su último mensaje quedan 28.000 € de lo pactado + 26.000 € de extras = 54.000 €, todo sin IVA (indicado por la propiedad). Pendiente de aclarar: si los 4.000 € que el constructor añadió al porche al pasar la solera a 6 m están dentro de los 26.000 €; si el muro nuevo lleva pilares y zuncho intermedio; quién calcula el cimiento de 30 × 40 cm. Sustituye a la escalera y al porche del PEB26-0001 (PEB-04 a PEB-07), a la caseta F2-01 y a la solera SOL-01.',
+  notas: 'Pactado por mensaje con el constructor: «Pactats 26.000 euros extres». Cambio de la propiedad (30/11/2026): se quita la escalera de hormigón (3.000 €) y se añaden 5.000 € de XPS y aislamiento → 28.000 €. Ampliación de la propiedad (17/12/2026): +8.000 € para hacer una segunda planta, toda la planta de arriba sin la escalera → 36.000 €. Según su último mensaje quedan 28.000 € de lo pactado + 26.000 € de extras = 54.000 €, todo sin IVA (indicado por la propiedad). Pendiente de aclarar: si los 4.000 € que el constructor añadió al porche al pasar la solera a 6 m están dentro de los 26.000 €; si el muro nuevo lleva pilares y zuncho intermedio; quién calcula el cimiento de 30 × 40 cm. Sustituye a la escalera y al porche del PEB26-0001 (PEB-04 a PEB-07), a la caseta F2-01 y a la solera SOL-01.',
   origenPrecio: 'Acuerdo con el constructor por mensaje (sin IVA)', fechaPrecio: '2026-10-29',
   condicion: 'contratado', impuesto: 0, base: null,
 }];
@@ -772,7 +772,7 @@ export const CAMBIO_ESCALERA_XPS: Cargo = {
 /** Cuenta con el constructor (debe): lo pactado según sus mensajes; los pagos son el haber. Sin IVA (indicado por la propiedad). */
 export const SEGUNDA_PLANTA: Cargo = {
   id: 'cargo-segunda-planta', fecha: '2026-12-17', concepto: 'Ampliación de los extras: segunda planta (+8.000 €)', importe: 8000, proveedor: PAC_PROVEEDOR,
-  nota: 'Indicado por la propiedad (17/12/2026): se añaden 8.000 € para hacer una segunda planta; los extras pasan de 28.000 a 36.000 €. IVA sin indicar (el resto de los extras va sin IVA). Pendiente de aclarar con el constructor qué incluye: forjado completo (en el visor, opción de planta alta completa con escalera central), escalera, tabiques y huecos de la planta alta, y quién calcula el forjado.',
+  nota: 'Indicado por la propiedad (17/12/2026): se añaden 8.000 € para hacer una segunda planta; los extras pasan de 28.000 a 36.000 €. Incluye toda la planta de arriba, sin la escalera (propiedad, 17/12/2026); en el visor, opción de planta alta completa con escalera central. La escalera queda fuera de todos los presupuestos: pendiente de decidir y valorar. IVA sin indicar (el resto de los extras va sin IVA). Pendiente: quién calcula el forjado.',
 };
 
 export const CARGOS_CONSTRUCTOR = (): Cargo[] => [
