@@ -6,7 +6,7 @@
  * de situación de la fachada y escala gráfica.
  *
  * Unidades en metros: x a lo largo de la fachada (de izquierda a derecha según se mira) e y = −altura.
- * El SVG exportado sale a escala 1:50 (20 mm por metro).
+ * El SVG exportado sale a escala 1:50 (20 mm por metro) salvo que se pida otra (`escala`).
  */
 import type { Layout, Opening, Vec2, Wall } from '../data/types';
 import { FINISHES } from '../data/acabados';
@@ -92,7 +92,8 @@ export function openingCodes(layout: Layout): Map<string, string> {
 
 const SYSTEM_LABEL: Record<string, string> = { abatible: 'Abatible', corredera: 'Corredera', plegable: 'Plegable', fijo: 'Fijo' };
 
-export function elevationSvg(layout: Layout, f: FacadeId, o: { showDims?: boolean; showLabels?: boolean; forExport?: boolean; variantName?: string; finishes?: Partial<Record<string, string>> } = {}): string {
+export function elevationSvg(layout: Layout, f: FacadeId, o: { showDims?: boolean; showLabels?: boolean; forExport?: boolean; variantName?: string; finishes?: Partial<Record<string, string>>; escala?: number } = {}): string {
+  const esc1 = o.escala ?? 50; // 1:escala → 1000/escala mm por metro
   const { minX, minY, maxX, maxY } = layout.bounds;
   const u = along(layout, f);
   const front = f === 'A' || f === 'B';
@@ -152,7 +153,7 @@ export function elevationSvg(layout: Layout, f: FacadeId, o: { showDims?: boolea
   const sheetH = -yTop + titleY + 0.55 + bottomBlock + 0.4;
   const vb = { x: 0, y: yTop, w: sheetW, h: sheetH };
   const out: string[] = [];
-  const size = o.forExport ? `width="${n4(vb.w * 20)}mm" height="${n4(vb.h * 20)}mm"` : 'width="100%" height="100%"';
+  const size = o.forExport ? `width="${n4((vb.w * 1000) / esc1)}mm" height="${n4((vb.h * 1000) / esc1)}mm"` : 'width="100%" height="100%"';
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n4(vb.x)} ${n4(vb.y)} ${n4(vb.w)} ${n4(vb.h)}" ${size} font-family="'Helvetica Neue', Arial, system-ui, sans-serif" preserveAspectRatio="xMidYMid meet" data-units="m" data-facade="${f}">`);
   out.push(`<title>${esc(`${layout.name} · alzado ${meta.label}`)}</title>`);
   out.push(`<style>.tnum{font-variant-numeric:tabular-nums}text{fill:${INK}}</style>`);
@@ -493,7 +494,7 @@ export function elevationSvg(layout: Layout, f: FacadeId, o: { showDims?: boolea
 
   // ---------------------------------------------------------------- título del dibujo
   const tx0 = X(u0);
-  out.push(`<g class="drawing-title"><circle cx="${n4(tx0 + 0.25)}" cy="${n4(titleY - 0.1)}" r="0.25" fill="none" stroke="${INK}" stroke-width="0.02"/><text x="${n4(tx0 + 0.25)}" y="${n4(titleY - 0.04)}" font-size="0.17" font-weight="700" text-anchor="middle">${meta.short.replace('.', '')}</text><text x="${n4(tx0 + 0.65)}" y="${n4(titleY - 0.03)}" font-size="0.3" font-weight="700" letter-spacing="0.01">ALZADO ${esc(meta.label.toUpperCase())}</text><line x1="${n4(tx0 + 0.65)}" y1="${n4(titleY + 0.07)}" x2="${n4(tx0 + 0.65 + 0.2 * (8 + meta.label.length))}" y2="${n4(titleY + 0.07)}" stroke="${INK}" stroke-width="0.02"/><text x="${n4(tx0 + 0.65)}" y="${n4(titleY + 0.27)}" font-size="0.13" fill="${GREY}">Visto desde el exterior · ${o.forExport ? 'escala 1:50' : 'escala gráfica en el cajetín'}</text></g>`);
+  out.push(`<g class="drawing-title"><circle cx="${n4(tx0 + 0.25)}" cy="${n4(titleY - 0.1)}" r="0.25" fill="none" stroke="${INK}" stroke-width="0.02"/><text x="${n4(tx0 + 0.25)}" y="${n4(titleY - 0.04)}" font-size="0.17" font-weight="700" text-anchor="middle">${meta.short.replace('.', '')}</text><text x="${n4(tx0 + 0.65)}" y="${n4(titleY - 0.03)}" font-size="0.3" font-weight="700" letter-spacing="0.01">ALZADO ${esc(meta.label.toUpperCase())}</text><line x1="${n4(tx0 + 0.65)}" y1="${n4(titleY + 0.07)}" x2="${n4(tx0 + 0.65 + 0.2 * (8 + meta.label.length))}" y2="${n4(titleY + 0.07)}" stroke="${INK}" stroke-width="0.02"/><text x="${n4(tx0 + 0.65)}" y="${n4(titleY + 0.27)}" font-size="0.13" fill="${GREY}">Visto desde el exterior · ${o.forExport ? `escala 1:${esc1}` : 'escala gráfica en el cajetín'}</text></g>`);
 
   // ---------------------------------------------------------------- cuadro de carpinterías y cajetín
   const by = titleY + 0.65;
@@ -578,7 +579,7 @@ export function elevationSvg(layout: Layout, f: FacadeId, o: { showDims?: boolea
   const bar = [0, 1, 2, 3, 4, 5];
   for (let i = 0; i < bar.length - 1; i++) cb.push(`<rect x="${n4(dx0 + bar[i] * 0.42)}" y="${n4(sy + 0.05)}" width="0.42" height="0.07" fill="${i % 2 ? '#ffffff' : INK}" stroke="${INK}" stroke-width="0.008"/>`);
   for (const v of [0, 1, 5]) cb.push(`<text x="${n4(dx0 + v * 0.42)}" y="${n4(sy + 0.25)}" font-size="0.085" text-anchor="middle">${v}${v === 5 ? ' m' : ''}</text>`);
-  cb.push(`<text x="${n4(dx0)}" y="${n4(sy - 0.01)}" font-size="0.085" fill="${GREY}">ESCALA ${o.forExport ? '1:50' : 'GRÁFICA'}</text>`);
+  cb.push(`<text x="${n4(dx0)}" y="${n4(sy - 0.01)}" font-size="0.085" fill="${GREY}">ESCALA ${o.forExport ? `1:${esc1}` : 'GRÁFICA'}</text>`);
   const date = new Date().toLocaleDateString('es-ES');
   cb.push(`<text x="${n4(dx0 + 2.6)}" y="${n4(sy - 0.01)}" font-size="0.085" fill="${GREY}">FECHA</text><text x="${n4(dx0 + 2.6)}" y="${n4(sy + 0.15)}" font-size="0.12" class="tnum">${date}</text>`);
   cb.push(`<text x="${n4(bx1 - 0.15)}" y="${n4(sy - 0.01)}" font-size="0.085" fill="${GREY}" text-anchor="end">PLANO</text><text x="${n4(bx1 - 0.15)}" y="${n4(sy + 0.24)}" font-size="0.26" font-weight="700" text-anchor="end">${meta.sheet}</text>`);
