@@ -233,4 +233,6 @@ export const CAMBIOS_SEED: CambioEntrada[] = [
     'Indicado por la propiedad: se quita también la ventana de encima de la pasarela, de modo que arriba no queda ninguna ventana en el frontal B. La abertura de 0,70 m del baño de la planta baja se trata como puerta (de cristal, 0,70 × 2,10 m) y no como ventana: en planos y alzados aparece como puerta, con su peldaño exterior.'),
   e('c-2026-12-18-sin-ventana-hueco', '2026-12-18', 'distribucion', 'Opción R11: se elimina la ventana alta del hueco del caracol (V-05)',
     'Indicado por la propiedad sobre los planos A3 del 18/12: se elimina la V-05, la ventana alta fija de 1,20 × 1,60 m del frontal A sobre el hueco de la escalera de caracol. Los códigos de carpintería de los alzados se renumeran.'),
+  e('c-2026-12-18-ventana-suite', '2026-12-18', 'distribucion', 'Opción R11: la ventana de la suite se alinea con la puerta de la cocina',
+    'Indicado por la propiedad: la ventana de 2,25 m de la suite (frontal A) arranca en el borde izquierdo de la puerta de 2,00 m de la cocina (P-03), visto desde fuera, y sigue hacia el cuarto técnico: queda por encima de la puerta y la sobrepasa 25 cm.'),
 ];

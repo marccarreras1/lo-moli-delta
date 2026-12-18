@@ -1037,6 +1037,12 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     { ...ALT_TAB, id: 'tab-ps-dorm-3', a: [CR_X_BANO_ALTO, y0], b: [CR_X_BANO_ALTO, r2(CR_Y_PASILLO - TP / 2)] },
   ],
   openings: [
+    // planta alta: la obertura de la suite arranca en el borde de la puerta de la cocina (propiedad, 18/12)
+    {
+      id: 'obertura-225-altell', label: 'Obertura de 2,25 m (suite)', wallId: 'muro-A', kind: 'cristalera', offset: onAB(r2(3.3 + 2.0 - 2.25)), width: 2.25, sill: r2(ALTELL + 1.1), height: 1.3,
+      system: null, status: 'propuesto', sourceId: S.prop,
+      note: 'Indicado por la propiedad (18/12): la ventana de la suite empieza en el borde de la puerta de 2,00 m de la cocina del lado de la escalera (visto desde fuera, el borde izquierdo de P-03) y sigue 2,25 m hacia el cuarto técnico. Antepecho de 1,10 m y altura de 1,30 m, como antes.',
+    },
     // planta baja
     {
       id: 'puerta-120', label: 'Puerta de entrada (1,25 m, plano R11)', wallId: 'muro-B', kind: 'puerta', offset: onAB(CR_PUERTA_X), width: 1.25, sill: 0, height: 2.1,
