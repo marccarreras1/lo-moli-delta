@@ -43,10 +43,19 @@ export function cameraPresets(layout: Layout): CameraPreset[] {
       return sw ? [sw.zone] : [];
     }),
   ];
-  /** distancia al obstáculo más próximo (muestreando sus bordes); -1 si cae dentro */
+  /** distancia al obstáculo más próximo (muestreando sus bordes); -1 si cae dentro.
+   *  Solo importa hasta CAP m (la puntuación la satura en 1,5 m y el umbral es ≤ 0,5 m), así que
+   *  se saltan los obstáculos cuya caja ya queda más lejos: mismo resultado, mucho más rápido. */
+  const CAP = 1.5;
+  const boxes = obstacles.map((poly) => bbox(poly));
   const clearance = (p: [number, number]) => {
     let best = Infinity;
-    for (const poly of obstacles) {
+    for (let k = 0; k < obstacles.length; k++) {
+      const bb = boxes[k];
+      const ddx = Math.max(bb.minX - p[0], 0, p[0] - bb.maxX);
+      const ddy = Math.max(bb.minY - p[1], 0, p[1] - bb.maxY);
+      if (Math.hypot(ddx, ddy) >= Math.min(best, CAP)) continue;
+      const poly = obstacles[k];
       if (pointInPolygon(p, poly)) return -1;
       for (let i = 0; i < poly.length; i++) {
         const [ax, ay] = poly[i];

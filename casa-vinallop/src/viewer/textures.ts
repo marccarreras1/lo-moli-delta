@@ -32,7 +32,8 @@ function canvas(px: number) {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
   c.width = c.height = px;
-  const ctx = c.getContext('2d');
+  // se lee y reescribe varias veces (grano, nubes, normales): así el navegador lo deja en memoria
+  const ctx = c.getContext('2d', { willReadFrequently: true });
   return ctx ? { c, ctx } : null;
 }
 
@@ -74,25 +75,36 @@ function toTex(c: HTMLCanvasElement, color: boolean, size: number) {
 function smoothNoise(ctx: CanvasRenderingContext2D, px: number, r: () => number, cells: number, amp: number, alpha = 1) {
   const g: number[] = [];
   for (let i = 0; i < (cells + 1) * (cells + 1); i++) g.push(r());
-  const at = (x: number, y: number) => g[(y % cells) * (cells + 1) + (x % cells)];
   const img = ctx.getImageData(0, 0, px, px);
-  for (let y = 0; y < px; y++)
+  const data = img.data;
+  // el índice de celda y el suavizado solo dependen de x (o de y): se precalculan una vez
+  const i0 = new Int32Array(px);
+  const s = new Float64Array(px);
+  for (let k = 0; k < px; k++) {
+    const f = (k / px) * cells;
+    const c0 = Math.floor(f);
+    const t = f - c0;
+    i0[k] = c0;
+    s[k] = t * t * (3 - 2 * t);
+  }
+  for (let y = 0; y < px; y++) {
+    const y0 = i0[y];
+    const sy = s[y];
+    const r0 = (y0 % cells) * (cells + 1);
+    const r1 = ((y0 + 1) % cells) * (cells + 1);
     for (let x = 0; x < px; x++) {
-      const fx = (x / px) * cells;
-      const fy = (y / px) * cells;
-      const x0 = Math.floor(fx);
-      const y0 = Math.floor(fy);
-      const tx = fx - x0;
-      const ty = fy - y0;
-      const sx = tx * tx * (3 - 2 * tx);
-      const sy = ty * ty * (3 - 2 * ty);
-      const v = (at(x0, y0) * (1 - sx) + at(x0 + 1, y0) * sx) * (1 - sy) + (at(x0, y0 + 1) * (1 - sx) + at(x0 + 1, y0 + 1) * sx) * sy;
+      const x0 = i0[x];
+      const sx = s[x];
+      const a = x0 % cells;
+      const b = (x0 + 1) % cells;
+      const v = (g[r0 + a] * (1 - sx) + g[r0 + b] * sx) * (1 - sy) + (g[r1 + a] * (1 - sx) + g[r1 + b] * sx) * sy;
       const d = (v - 0.5) * amp * alpha;
       const i = (y * px + x) * 4;
-      img.data[i] += d;
-      img.data[i + 1] += d;
-      img.data[i + 2] += d;
+      data[i] += d;
+      data[i + 1] += d;
+      data[i + 2] += d;
     }
+  }
   ctx.putImageData(img, 0, 0);
 }
 
