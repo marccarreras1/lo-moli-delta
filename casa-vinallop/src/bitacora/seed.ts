@@ -231,4 +231,6 @@ export const CAMBIOS_SEED: CambioEntrada[] = [
     'Indicado por la propiedad: la ventana alta del baño de la planta baja (frontal B) pasa a ser, como la del baño de arriba, una puerta de cristal de 0,70 m de ancho (2,10 m de alto, propuesta). El suelo interior está a +0,36: hace falta un peldaño o una solera por fuera. Sistema, vidrio (transparente o mate) y peldaño, por definir.'),
   e('c-2026-12-18-sin-ventana-pasarela', '2026-12-18', 'distribucion', 'Opción R11: fuera la ventana de la pasarela; la del baño de abajo, como puerta',
     'Indicado por la propiedad: se quita también la ventana de encima de la pasarela, de modo que arriba no queda ninguna ventana en el frontal B. La abertura de 0,70 m del baño de la planta baja se trata como puerta (de cristal, 0,70 × 2,10 m) y no como ventana: en planos y alzados aparece como puerta, con su peldaño exterior.'),
+  e('c-2026-12-18-sin-ventana-hueco', '2026-12-18', 'distribucion', 'Opción R11: se elimina la ventana alta del hueco del caracol (V-05)',
+    'Indicado por la propiedad sobre los planos A3 del 18/12: se elimina la V-05, la ventana alta fija de 1,20 × 1,60 m del frontal A sobre el hueco de la escalera de caracol. Los códigos de carpintería de los alzados se renumeran.'),
 ];
