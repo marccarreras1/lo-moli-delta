@@ -441,6 +441,7 @@ const traces: Trace[] = [
  */
 const CT_FONDO = r2(2.66 + 0.2); // 2,66 por dentro + bloque de 20 exterior (el otro bloque es el lateral de la casa)
 const CT_X0 = r2(-CT_FONDO);
+const CT_PUERTA_Y = r2(0.3 + 0.85 + 0.45); // centro de la puerta del cuarto técnico (lado del frontal A, propiedad 18/12)
 
 // ---------- entorno referido a la casa nueva ----------
 /**
@@ -593,7 +594,7 @@ const LIGHTING: LightingPlan = {
     ...BALIZAS.map((c, i) => lp(`bal-camino-${i + 1}`, 'Baliza del camino', 'Camino', 'baliza-camino', c, 0.05, 3)),
     // cadena de lluvia y cuarto técnico
     lp('rasante-cadena', 'Foco rasante a la cadena de tejas', 'Fachada de la entrada', 'rasante', [r2(CT_X0 + 0.2), r2(W + 0.35)], 0.05, 5, { aim: r2(PB_EL + ALTELL - 0.05) }),
-    lp('estanca-cuarto', 'Luz estanca con sensor sobre la puerta del cuarto técnico', 'Cuarto técnico', 'estanca', [r2(CT_X0 - 0.05), r2(W - 0.3 - 0.85 - 0.45)], 2.35, 10),
+    lp('estanca-cuarto', 'Luz estanca con sensor sobre la puerta del cuarto técnico', 'Cuarto técnico', 'estanca', [r2(CT_X0 - 0.05), CT_PUERTA_Y], 2.35, 10),
   ],
   // circuitos propuestos (25/10/2026): uno por escena; los LED de 24 V, con su fuente y un canal regulable KNX por zona
   circuits: [
@@ -656,8 +657,9 @@ const outdoor: Outdoor = {
   annexes: [
     {
       id: 'cuarto-tecnico', label: 'Cuarto técnico y lavadero', rect: [CT_X0, 0, 0, W], height: r2(PB_EL + ALTELL - 0.05), wall: 0.3,
-      // puerta en el lateral exterior (propiedad, 22/10/2026), a 0,85 m de la esquina del frontal B por dentro
-      door: { side: 'x0', at: r2(W - 0.3 - 0.85 - 0.45), width: 0.9, height: 2.1 }, status: 'confirmado',
+      // puerta en el lateral exterior (propiedad, 22/10/2026); la propiedad (18/12) la pasa a la izquierda del alzado
+      // lateral izquierdo, es decir, junto a la esquina del frontal A, también a 0,85 m de la esquina por dentro
+      door: { side: 'x0', at: CT_PUERTA_Y, width: 0.9, height: 2.1 }, status: 'confirmado',
       terrace: { parapet: 1.0, label: 'Terraza del altell', status: 'propuesto' },
       hatches: [{
         id: 'registro-fosa-pluviales', label: 'Registro del aljibe de pluviales (fosa recuperada)', c: [-0.55, 0.85], size: 0.6, status: 'propuesto',
@@ -1060,7 +1062,7 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     { ...PS_VENTANA, id: 'ps-ventana-dorm-2', label: 'Ventana del dormitorio 2 (frontal A)', wallId: 'muro-A', offset: onAB(8.6), width: 1.4, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' } },
     { ...PS_VENTANA, id: 'ps-ventana-dorm-3', label: 'Ventana del dormitorio 3 (frontal A)', wallId: 'muro-A', offset: onAB(11.6), width: 1.4, sill: r2(ALTELL + 0.9), height: 1.2, system: { type: 'abatible', leaves: 2, status: 'propuesto' } },
     { ...PS_VENTANA, id: 'ps-ventana-bano', label: 'Balconera de cristal del baño (planta alta, frontal A)', wallId: 'muro-A', offset: onAB(14.2), width: 0.7, sill: ALTELL, height: 2.1, glazed: 'transparente', system: { type: 'abatible', leaves: 1, status: 'propuesto' }, note: 'La propiedad (18/12): la ventana del baño de arriba pasa a ser una puerta de cristal de 70 cm. Sin balcón detrás, necesita barandilla o vidrio de protección por fuera; altura, sistema y protección, por definir.' },
-    { ...PS_VENTANA, id: 'ps-ventana-dorm-3-lateral', label: 'Ventana del baño (lateral del algarrobo)', wallId: 'muro-derecho', offset: 1.9, width: 1.0, sill: r2(ALTELL + 1.2), height: 0.8, glazed: 'mate', system: { type: 'abatible', leaves: 2, status: 'propuesto' }, note: 'Sobre la bañera; se aparta de la esquina, donde sube la chimenea.' },
+    // sin ventana en el lateral derecho (alzado del algarrobo) (propiedad, 18/12)
   ],
   rooms: [
     room('bano', 'pb', 'Baño', rect(x0, r2(CR_Y_BANO + TP / 2), r2(CR_X_BANO - TP / 2), y1), 'propuesto', S.prop, 'Plano R11: baño de 2,00 × 3,24 m (alargado con el lateral de la cocina, 17/12) junto al frontal B, con inodoro y ducha contra el lateral, lavabo contra el tabique de la cocina y ventana alta.'),

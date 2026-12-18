@@ -235,4 +235,8 @@ export const CAMBIOS_SEED: CambioEntrada[] = [
     'Indicado por la propiedad sobre los planos A3 del 18/12: se elimina la V-05, la ventana alta fija de 1,20 × 1,60 m del frontal A sobre el hueco de la escalera de caracol. Los códigos de carpintería de los alzados se renumeran.'),
   e('c-2026-12-18-ventana-suite', '2026-12-18', 'distribucion', 'Opción R11: la ventana de la suite se alinea con la puerta de la cocina',
     'Indicado por la propiedad: la ventana de 2,25 m de la suite (frontal A) arranca en el borde izquierdo de la puerta de 2,00 m de la cocina (P-03), visto desde fuera, y sigue hacia el cuarto técnico: queda por encima de la puerta y la sobrepasa 25 cm.'),
+  e('c-2026-12-18-sin-ventana-lateral', '2026-12-18', 'distribucion', 'Opción R11: sin ventana en el lateral derecho',
+    'Indicado por la propiedad: se elimina la ventana del baño de arriba en el lateral derecho (la del algarrobo, sobre la bañera). El alzado lateral derecho queda ciego; el baño conserva la puerta de cristal de 70 cm al frontal A.'),
+  e('c-2026-12-18-puerta-cuarto-tecnico', '2026-12-18', 'distribucion', 'La puerta del cuarto técnico pasa al lado del frontal A',
+    'Indicado por la propiedad: en el alzado lateral izquierdo, la puerta del cuarto de máquinas va a la izquierda. Se mueve al otro extremo del lateral, junto a la esquina del frontal A, a 0,85 m de la esquina por dentro, como antes desde el frontal B. Medida y ancho (0,90 × 2,10 m), sin cambios; la luz estanca se mueve con ella.'),
 ];
