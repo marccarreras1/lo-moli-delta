@@ -239,4 +239,6 @@ export const CAMBIOS_SEED: CambioEntrada[] = [
     'Indicado por la propiedad: se elimina la ventana del baño de arriba en el lateral derecho (la del algarrobo, sobre la bañera). El alzado lateral derecho queda ciego; el baño conserva la puerta de cristal de 70 cm al frontal A.'),
   e('c-2026-12-18-puerta-cuarto-tecnico', '2026-12-18', 'distribucion', 'La puerta del cuarto técnico pasa al lado del frontal A',
     'Indicado por la propiedad: en el alzado lateral izquierdo, la puerta del cuarto de máquinas va a la izquierda. Se mueve al otro extremo del lateral, junto a la esquina del frontal A, a 0,85 m de la esquina por dentro, como antes desde el frontal B. Medida y ancho (0,90 × 2,10 m), sin cambios; la luz estanca se mueve con ella.'),
+  e('c-2026-12-18-mesa-trabajo', '2026-12-18', 'instalaciones', 'Mesa de trabajo en el cuarto técnico',
+    'La propiedad elige para el cuarto de máquinas el sistema de mesa de trabajo HBM Premium de 8 piezas en negro mate. Se coloca contra el lateral exterior, en el rincón del frontal B, lejos de la puerta, con las medidas generales de las fichas de distribuidores (227,6 × 45,8 × 193,9 cm), pendientes de confirmar en la del fabricante. Sin precio ni compra registrados.'),
 ];

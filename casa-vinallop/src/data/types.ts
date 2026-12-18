@@ -218,7 +218,7 @@ export type FurnitureType =
   | 'cama' | 'mesita' | 'armario' | 'sofa' | 'mesa' | 'silla' | 'mesa-centro'
   | 'butaca' | 'alfombra' | 'encimera' | 'nevera' | 'inodoro' | 'lavabo' | 'ducha' | 'banera' | 'banco'
   | 'sofa-l' | 'isla' | 'estufa' | 'chimenea-obra' | 'mesa-redonda'
-  | 'taburete' | 'mesa-exterior' | 'silla-exterior' | 'maceta' | 'farola' | 'aplique' | 'jarron' | 'balda' | 'vinoteca';
+  | 'taburete' | 'mesa-exterior' | 'silla-exterior' | 'maceta' | 'farola' | 'aplique' | 'jarron' | 'balda' | 'vinoteca' | 'banco-trabajo';
 
 /** Módulo de una cocina lineal (de izquierda a derecha según el eje del mueble). */
 export interface KitchenModule {

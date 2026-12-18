@@ -150,6 +150,17 @@ function Piece({ f, mats, options }: { f: Furniture; mats: MaterialSet; options:
           <B y={h - 0.035} z={-d / 2 + 0.01} w={w * 0.6} h={0.002} d={0.02} m={mats.blackMetal} />
         </>
       );
+    case 'banco-trabajo': {
+      // banco de taller modular: armarios bajos con encimera a ≈0,87 m y paneles perforados hasta arriba, contra el muro
+      const enc = Math.min(0.87, h);
+      return (
+        <>
+          <B y={0.08} w={w} h={enc - 0.11} d={d} m={mats.blackMetal} />
+          <B y={enc - 0.03} w={w + 0.01} h={0.03} d={d + 0.01} m={mats.wood} />
+          <B y={enc} z={-d / 2 + 0.01} w={w} h={h - enc} d={0.02} m={mats.blackMetal} />
+        </>
+      );
+    }
     case 'vinoteca': {
       // vinoteca de obra (R11): lecho de grava clara, botelleros detrás de una malla metálica y luz indirecta arriba y abajo
       const cols = Math.max(2, Math.round(w / 0.11));
