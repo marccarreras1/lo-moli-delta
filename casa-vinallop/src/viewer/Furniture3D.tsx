@@ -9,7 +9,7 @@
 import { leafMaterial } from './Trees';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CubeCamera, RoundedBox } from '@react-three/drei';
-import { type ReactNode, useEffect, useMemo } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import type { DesignOptions, Furniture, KitchenModule } from '../data/types';
 import type { MaterialSet } from './materials';
@@ -929,11 +929,17 @@ function OutdoorChair({ w, d, mats }: { w: number; d: number; mats: MaterialSet 
 
 /**
  * Espejo con reflejo plausible de la propia estancia: una captura de entorno (cubemap) tomada
- * desde delante del espejo unas pocas veces al cargar, no en cada fotograma.
+ * desde delante del espejo UNA sola vez, poco después de cargar (cada captura dibuja la escena entera
+ * seis veces: con 6 capturas por espejo, los espejos frenaban el arranque del visor).
  */
 function MirrorPane({ y, z, w, h, base }: { y: number; z: number; w: number; h: number; base: THREE.MeshStandardMaterial }) {
+  const [listo, setListo] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setListo(true), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
   return (
-    <CubeCamera position={[0, y, z + 0.6]} resolution={256} frames={6} near={0.05} far={20}>
+    <CubeCamera position={[0, y, z + 0.6]} resolution={256} frames={listo ? 1 : 0} near={0.05} far={20}>
       {(texture) => (
         <mesh position={[0, 0, -0.6]}>
           <planeGeometry args={[w, h]} />
