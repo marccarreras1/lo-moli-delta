@@ -136,7 +136,10 @@ export const baseVariant = (): Variant => ({
   furnitureOverrides: {},
 });
 
-const emptyDesign = (): ProjectDesign => ({ base: baseVariant(), variants: [], activeId: BASE_ID });
+// propiedad (19/12/2026): renders y visor 3D arrancan en la versión de dos plantas (vinoteca y caracol, R11);
+// baseVariant() sigue siendo la casa de referencia de las pruebas
+const appBase = (): Variant => { const b = baseVariant(); b.options = { ...b.options, plantaAlta: 'caracol' }; return b; };
+const emptyDesign = (): ProjectDesign => ({ base: appBase(), variants: [], activeId: BASE_ID });
 
 interface Store {
   tab: ViewTab;
@@ -371,6 +374,12 @@ function load() {
     // propiedad (28/10/2026): el techo, todo plano a 6 m; se abandona la zona de comedor bajada
     for (const d of Object.values(designs)) d.base.options.alturaComedor = 'alta';
     try { window.localStorage.setItem(`${KEY}/migraciones`, JSON.stringify([...done, 'techo-plano-6m'])); } catch { /* sin almacenamiento */ }
+  }
+  if (!done.includes('planta-caracol')) {
+    // propiedad (19/12/2026): la opción base guardada pasa a la versión de dos plantas (vinoteca y caracol, R11)
+    for (const d of Object.values(designs)) d.base.options.plantaAlta = 'caracol';
+    const now = Array.isArray(read('migraciones')) ? (read('migraciones') as unknown[]).filter((x): x is string => typeof x === 'string') : done;
+    try { window.localStorage.setItem(`${KEY}/migraciones`, JSON.stringify([...new Set([...now, 'planta-caracol'])])); } catch { /* sin almacenamiento */ }
   }
   return {
     visual: cleanVisual(read('visual')),
