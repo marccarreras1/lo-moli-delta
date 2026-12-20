@@ -346,13 +346,18 @@ export const ELE_FECHA = '2026-10-30';
 /** importe negociado con el electricista (propiedad, 20/12/2026), sin IVA; la oferta 056/026 era de 8.643 € */
 export const ELE_NEGOCIADO = 5989;
 export const ELE_DOCUMENTO = { id: 'doc-ele-056-026', titulo: `Presupuesto ${ELE_REF} · acometida eléctrica`, referencia: `${ELE_PROVEEDOR} · documento Word de la propiedad`, fecha: ELE_FECHA, nota: 'Oferta de 8.643 €; la propiedad la negocia por 5.989 € (20/12/2026), sin pagos registrados. El documento indica «IVA 21 % no incluido»; según la propiedad, todo va sin IVA.' };
+/** Primera factura del electricista según la propiedad (20/12/2026). Solo los importes; NIF, direcciones y cuenta bancaria no se guardan. */
+export const ELE_FACTURA_1 = {
+  id: 'doc-ele-fact-021-026', titulo: 'Factura 021/026 · electricista (primera factura de la acometida)', referencia: `${ELE_PROVEEDOR} · documento Word de la propiedad`, fecha: '2026-11-09',
+  nota: 'Indicada por la propiedad (20/12/2026) como la primera factura de la acometida eléctrica (ELE-01). Base 3.365 € + IVA 21 % (706,65 €) = 4.071,65 €; aquí cuenta la base, sin IVA, como el resto de la obra. No cuadra con lo pactado: el 60 % de 5.989 € son 3.593,40 € (228,40 € más que la base facturada); la factura es del 09/11/2026, anterior a la negociación; va a nombre de una empresa de Sabadell y el concepto es «mantenimiento eléctrico en la nave» de Sabadell, no la obra. Revisar con el gestor y con el electricista. Pago sin registrar.',
+};
 export const ELE_PARTIDAS = (): Partida[] => [{
   id: 'p-acometida-electrica', codigo: ELE_CODIGO,
   descripcion: 'Acometida eléctrica desde la entrada de la finca (armario del contador) hasta el cuadro general de la casa: tubo de 63 mm enterrado en zanja con cinta de señalización, cable fase y neutro de 25 mm² libre de halógenos (hasta 120 m, para 8 kW), poste galvanizado de 4" con tubo de 40 mm desde el punto de conexión aérea, tierra del neutro en la caja, caja CPM monofásica, puerta metálica homologada, cuadro de 16 módulos con protección contra sobretensiones permanentes y transitorias y diferencial 2P 40 A/30 mA, comprobación y legalización',
   capitulo: CAP.electricidad, fase: FASE_PAC,
   cantidad: 1, unidad: 'PA', precio: ELE_NEGOCIADO,
   proveedor: ELE_PROVEEDOR, referencia: ELE_REF, contratado: ELE_NEGOCIADO, extras: null, real: null, pagos: [],
-  notas: 'No incluye: la zanja (la acometida va «a través de rassa»: ¿es la de ZAN-01?), la caseta de obra del contador ni la colocación del poste (las hace la constructora), la instalación interior de la casa ni nada que no esté descrito. Presupuesto negociado por la propiedad (20/12/2026): 5.989 € sin IVA, en lugar de los 8.643 € de la oferta (−2.654 €). La propiedad confirma (20/12/2026) que se mantiene todo igual que en el documento: mismo alcance y misma forma de pago, 60 % al aceptar (3.593,40 €) y 40 % al final de la obra (2.395,60 €). A aclarar con el electricista: caída de tensión con 25 mm² en 120 m a 8 kW, conductor de protección de la derivación y toma de tierra de la casa.',
+  notas: 'No incluye: la zanja (la acometida va «a través de rassa»: ¿es la de ZAN-01?), la caseta de obra del contador ni la colocación del poste (las hace la constructora), la instalación interior de la casa ni nada que no esté descrito. Presupuesto negociado por la propiedad (20/12/2026): 5.989 € sin IVA, en lugar de los 8.643 € de la oferta (−2.654 €). La propiedad confirma (20/12/2026) que se mantiene todo igual que en el documento: mismo alcance y misma forma de pago, 60 % al aceptar (3.593,40 €) y 40 % al final de la obra (2.395,60 €). Primera factura (021/026, 09/11/2026): base 3.365 € + IVA, a nombre de una empresa y con otro concepto; no cuadra con el 60 % (3.593,40 €): ver el documento. Pago sin registrar. A aclarar con el electricista: caída de tensión con 25 mm² en 120 m a 8 kW, conductor de protección de la derivación y toma de tierra de la casa.',
   origenPrecio: `Presupuesto ${ELE_REF} negociado con el electricista (sin IVA)`, fechaPrecio: '2026-12-20',
   condicion: 'contratado', impuesto: 0, base: null,
 }];
@@ -801,7 +806,7 @@ export function seedGestion(): GestionData {
       capitulos: capitulos(),
       partidas: partidas().map(sustituir),
       ofertas: ofertas(),
-      documentos: [{ id: 'doc-pac26-0052', titulo: `Presupuesto ${PAC_REF}`, referencia: `${PAC_PROVEEDOR} · documento en papel con nota manuscrita`, fecha: PAC_FECHA, nota: 'Oferta recibida, no aceptada ni pagada.' }, { ...DEP_DOCUMENTO }, { ...PEB_DOCUMENTO }, { ...PEB5_DOCUMENTO }, { ...ELE_DOCUMENTO }],
+      documentos: [{ id: 'doc-pac26-0052', titulo: `Presupuesto ${PAC_REF}`, referencia: `${PAC_PROVEEDOR} · documento en papel con nota manuscrita`, fecha: PAC_FECHA, nota: 'Oferta recibida, no aceptada ni pagada.' }, { ...DEP_DOCUMENTO }, { ...PEB_DOCUMENTO }, { ...PEB5_DOCUMENTO }, { ...ELE_DOCUMENTO }, { ...ELE_FACTURA_1 }],
       reserva: { importe: null, nota: '', asignaciones: [] },
       aCuenta: ENTREGAS_CUENTA(),
       cargos: CARGOS_CONSTRUCTOR(),
