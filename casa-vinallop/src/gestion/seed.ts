@@ -352,7 +352,7 @@ export const ELE_PARTIDAS = (): Partida[] => [{
   capitulo: CAP.electricidad, fase: FASE_PAC,
   cantidad: 1, unidad: 'PA', precio: ELE_NEGOCIADO,
   proveedor: ELE_PROVEEDOR, referencia: ELE_REF, contratado: ELE_NEGOCIADO, extras: null, real: null, pagos: [],
-  notas: 'No incluye: la zanja (la acometida va «a través de rassa»: ¿es la de ZAN-01?), la caseta de obra del contador ni la colocación del poste (las hace la constructora), la instalación interior de la casa ni nada que no esté descrito. Presupuesto negociado por la propiedad (20/12/2026): 5.989 € sin IVA, en lugar de los 8.643 € de la oferta (−2.654 €). Falta confirmar si el alcance es el mismo y si se mantiene la forma de pago del documento (60 % al aceptar y 40 % al final de la obra: serían 3.593,40 € y 2.395,60 €). A aclarar con el electricista: caída de tensión con 25 mm² en 120 m a 8 kW, conductor de protección de la derivación y toma de tierra de la casa.',
+  notas: 'No incluye: la zanja (la acometida va «a través de rassa»: ¿es la de ZAN-01?), la caseta de obra del contador ni la colocación del poste (las hace la constructora), la instalación interior de la casa ni nada que no esté descrito. Presupuesto negociado por la propiedad (20/12/2026): 5.989 € sin IVA, en lugar de los 8.643 € de la oferta (−2.654 €). La propiedad confirma (20/12/2026) que se mantiene todo igual que en el documento: mismo alcance y misma forma de pago, 60 % al aceptar (3.593,40 €) y 40 % al final de la obra (2.395,60 €). A aclarar con el electricista: caída de tensión con 25 mm² en 120 m a 8 kW, conductor de protección de la derivación y toma de tierra de la casa.',
   origenPrecio: `Presupuesto ${ELE_REF} negociado con el electricista (sin IVA)`, fechaPrecio: '2026-12-20',
   condicion: 'contratado', impuesto: 0, base: null,
 }];
@@ -370,9 +370,9 @@ export const OFERTA_ELE = (): Oferta => ({
   impuestoPct: 0,
   estado: 'aceptada',
   documentos: [`Presupuesto ${ELE_REF} (${ELE_PROVEEDOR}, 30/10/2026)`],
-  notas: 'Total del documento: 8.643,00 € (dice «IVA 21 % no incluido»). Negociado por la propiedad en 5.989 € sin IVA (20/12/2026): la partida ELE-01 ya lleva el importe negociado. Sin pagos registrados.',
+  notas: 'Total del documento: 8.643,00 € (dice «IVA 21 % no incluido»). Negociado por la propiedad en 5.989 € sin IVA (20/12/2026), con el mismo alcance y la misma forma de pago: 60 % al aceptar (3.593,40 €) y 40 % al final de la obra (2.395,60 €). La partida ELE-01 ya lleva el importe negociado. Sin pagos registrados.',
   totalesImpresos: null,
-  condiciones: 'No incluye ningún trabajo ni material no descrito. Forma de pago: 60 % a la aceptación del presupuesto y 40 % al final de la obra. La caseta de obra del contador y la colocación del poste corren a cargo de la constructora.',
+  condiciones: 'No incluye ningún trabajo ni material no descrito. Forma de pago: 60 % a la aceptación del presupuesto y 40 % al final de la obra (con el importe negociado de 5.989 €: 3.593,40 € y 2.395,60 €). La caseta de obra del contador y la colocación del poste corren a cargo de la constructora.',
   avisos: [
     'Con 25 mm² en 120 m y 8 kW (≈35 A) la caída de tensión sale ≈2,6 %; para una derivación individual de un solo usuario el REBT (ITC-BT-15) pide ≤1,5 %: pedir el cálculo al electricista (puede hacer falta 50 mm² o menos potencia).',
     'Solo cita fase y neutro: confirmar el conductor de protección de la derivación y quién hace la toma de tierra de la casa.',
