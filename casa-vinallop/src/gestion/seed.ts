@@ -343,16 +343,18 @@ export const ELE_CODIGO = 'ELE-01';
 export const ELE_REF = '056/026';
 export const ELE_PROVEEDOR = 'Montsià Elèctric (Xavier Armesto Vendrell)';
 export const ELE_FECHA = '2026-10-30';
-export const ELE_DOCUMENTO = { id: 'doc-ele-056-026', titulo: `Presupuesto ${ELE_REF} · acometida eléctrica`, referencia: `${ELE_PROVEEDOR} · documento Word de la propiedad`, fecha: ELE_FECHA, nota: 'Oferta recibida, no aceptada ni pagada. El documento indica «IVA 21 % no incluido»; según la propiedad, todo va sin IVA.' };
+/** importe negociado con el electricista (propiedad, 20/12/2026), sin IVA; la oferta 056/026 era de 8.643 € */
+export const ELE_NEGOCIADO = 5989;
+export const ELE_DOCUMENTO = { id: 'doc-ele-056-026', titulo: `Presupuesto ${ELE_REF} · acometida eléctrica`, referencia: `${ELE_PROVEEDOR} · documento Word de la propiedad`, fecha: ELE_FECHA, nota: 'Oferta de 8.643 €; la propiedad la negocia por 5.989 € (20/12/2026), sin pagos registrados. El documento indica «IVA 21 % no incluido»; según la propiedad, todo va sin IVA.' };
 export const ELE_PARTIDAS = (): Partida[] => [{
   id: 'p-acometida-electrica', codigo: ELE_CODIGO,
   descripcion: 'Acometida eléctrica desde la entrada de la finca (armario del contador) hasta el cuadro general de la casa: tubo de 63 mm enterrado en zanja con cinta de señalización, cable fase y neutro de 25 mm² libre de halógenos (hasta 120 m, para 8 kW), poste galvanizado de 4" con tubo de 40 mm desde el punto de conexión aérea, tierra del neutro en la caja, caja CPM monofásica, puerta metálica homologada, cuadro de 16 módulos con protección contra sobretensiones permanentes y transitorias y diferencial 2P 40 A/30 mA, comprobación y legalización',
   capitulo: CAP.electricidad, fase: FASE_PAC,
-  cantidad: 1, unidad: 'PA', precio: 8643,
-  proveedor: ELE_PROVEEDOR, referencia: ELE_REF, contratado: null, extras: null, real: null, pagos: [],
-  notas: 'No incluye: la zanja (la acometida va «a través de rassa»: ¿es la de ZAN-01?), la caseta de obra del contador ni la colocación del poste (las hace la constructora), la instalación interior de la casa ni nada que no esté descrito. Pago: 60 % al aceptar (5.185,80 €) y 40 % al final de la obra (3.457,20 €). A aclarar con el electricista: caída de tensión con 25 mm² en 120 m a 8 kW, conductor de protección de la derivación y toma de tierra de la casa.',
-  origenPrecio: `Presupuesto ${ELE_REF} (importe sin IVA)`, fechaPrecio: ELE_FECHA,
-  condicion: 'oferta recibida', impuesto: 0, base: null,
+  cantidad: 1, unidad: 'PA', precio: ELE_NEGOCIADO,
+  proveedor: ELE_PROVEEDOR, referencia: ELE_REF, contratado: ELE_NEGOCIADO, extras: null, real: null, pagos: [],
+  notas: 'No incluye: la zanja (la acometida va «a través de rassa»: ¿es la de ZAN-01?), la caseta de obra del contador ni la colocación del poste (las hace la constructora), la instalación interior de la casa ni nada que no esté descrito. Presupuesto negociado por la propiedad (20/12/2026): 5.989 € sin IVA, en lugar de los 8.643 € de la oferta (−2.654 €). Falta confirmar si el alcance es el mismo y si se mantiene la forma de pago del documento (60 % al aceptar y 40 % al final de la obra: serían 3.593,40 € y 2.395,60 €). A aclarar con el electricista: caída de tensión con 25 mm² en 120 m a 8 kW, conductor de protección de la derivación y toma de tierra de la casa.',
+  origenPrecio: `Presupuesto ${ELE_REF} negociado con el electricista (sin IVA)`, fechaPrecio: '2026-12-20',
+  condicion: 'contratado', impuesto: 0, base: null,
 }];
 export const OFERTA_ELE = (): Oferta => ({
   id: 'o-ele-056-026',
@@ -366,9 +368,9 @@ export const OFERTA_ELE = (): Oferta => ({
   ajuste: null,
   ajusteNota: '',
   impuestoPct: 0,
-  estado: 'recibida',
+  estado: 'aceptada',
   documentos: [`Presupuesto ${ELE_REF} (${ELE_PROVEEDOR}, 30/10/2026)`],
-  notas: 'Oferta recibida: no aceptada ni pagada. Total presupuestado 8.643,00 € (el documento dice «IVA 21 % no incluido»).',
+  notas: 'Total del documento: 8.643,00 € (dice «IVA 21 % no incluido»). Negociado por la propiedad en 5.989 € sin IVA (20/12/2026): la partida ELE-01 ya lleva el importe negociado. Sin pagos registrados.',
   totalesImpresos: null,
   condiciones: 'No incluye ningún trabajo ni material no descrito. Forma de pago: 60 % a la aceptación del presupuesto y 40 % al final de la obra. La caseta de obra del contador y la colocación del poste corren a cargo de la constructora.',
   avisos: [

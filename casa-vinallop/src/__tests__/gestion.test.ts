@@ -66,9 +66,9 @@ describe('partidas sin valorar', () => {
     // (+2.000 recrecido hasta 6 m, 3.500 zanja) y el depósito de agua potable (2.282); las 3 no seleccionadas son referencia
     // y la fase 2: el PEB26-0001 sin la escalera ni el porche (13.900 − 7.200), los extras pactados (26.000) y el PEB26-0005
     // (16 líneas, 43.700; sus 3 primeras son las fosas ya registradas); la caseta F2-01 va dentro de los extras;
-    // y la acometida eléctrica del presupuesto 056/026 (8.643)
+    // y la acometida eléctrica del presupuesto 056/026, negociada en 5.989
     expect(r.previsto.n).toBe(33);
-    expect(r.previsto.base).toBe(37900 + 2500 + 2000 + 3500 + 2282 + (13900 - 7200) + 36000 + 43700 + 8643);
+    expect(r.previsto.base).toBe(37900 + 2500 + 2000 + 3500 + 2282 + (13900 - 7200) + 36000 + 43700 + 5989);
     // revisado = previsto + la desviación de 2.000 € de la cimentación (EXT-01)
     expect(r.revisado.base).toBe(r.previsto.base + 2000);
     // no seleccionadas: las 3 del PAC y las 6 sustituidas por los extras (escalera y porche del PEB, caseta y solera)
@@ -81,9 +81,9 @@ describe('partidas sin valorar', () => {
     expect([o.descuento, o.trasDescuento, o.ajuste, o.base, o.impuestos, o.total]).toEqual([3790, 34110, -1110, 33000, 0, 33000]);
     expect(r.capitulosSinValorar.length).toBeGreaterThan(0);
     expect(r.reserva.disponible).toBeNull();
-    // solo los extras pactados por mensaje (26.000) están contratados; no se inventan más obligaciones
-    expect(r.obligaciones.n).toBe(1);
-    expect(r.obligaciones.base).toBe(36000 + 2000); // extras (sin escalera, con XPS y la segunda planta) + desviación de la cimentación
+    // contratados: los extras pactados por mensaje y la acometida eléctrica negociada (5.989); no se inventan más obligaciones
+    expect(r.obligaciones.n).toBe(2);
+    expect(r.obligaciones.base).toBe(36000 + 2000 + 5989); // extras (sin escalera, con XPS y la segunda planta) + desviación de la cimentación + acometida
     expect(r.pagado).toBe(1500);
   });
   it('no suma previsto, contratado y real como gastos distintos', () => {
@@ -214,11 +214,12 @@ describe('seguimiento de obra (fotos del 21/10, 11/11 y 16/11/2026)', () => {
 
 describe('acometida eléctrica (presupuesto 056/026)', () => {
   const g = seedGestion();
-  it('partida y oferta de 8.643 € sin IVA, recibida, sin pagos y sin datos bancarios', () => {
+  it('negociada en 5.989 € sin IVA (oferta de 8.643 €), contratada, sin pagos y sin datos bancarios', () => {
     const p = g.presupuesto.partidas.find((x) => x.codigo === 'ELE-01')!;
-    expect([p.precio, p.impuesto, p.condicion, p.pagos.length]).toEqual([8643, 0, 'oferta recibida', 0]);
+    expect([p.precio, p.impuesto, p.condicion, p.pagos.length]).toEqual([5989, 0, 'contratado', 0]);
+    expect(p.contratado).toBe(5989);
     const o = g.presupuesto.ofertas.find((x) => x.id === 'o-ele-056-026')!;
-    expect([o.estado, o.impuestoPct, o.partidas]).toEqual(['recibida', 0, ['ELE-01']]);
+    expect([o.estado, o.impuestoPct, o.partidas]).toEqual(['aceptada', 0, ['ELE-01']]);
     expect(JSON.stringify(g)).not.toMatch(/2100 0140|46\.669/);
   });
 });
