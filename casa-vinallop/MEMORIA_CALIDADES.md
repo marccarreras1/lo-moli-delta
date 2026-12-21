@@ -1,6 +1,6 @@
 # Lo Molí · Memoria de materiales y calidades
 
-Estado a 03/12/2026. Recoge lo que se ve en obra (fotos de la propiedad), lo que dicen los presupuestos y lo que ha decidido la propiedad.
+Estado a 03/12/2026; productos de obra actualizados el 21/12/2026. Recoge lo que se ve en obra (fotos de la propiedad), lo que dicen los presupuestos y lo que ha decidido la propiedad.
 No es un proyecto técnico: las soluciones estructurales, de aislamiento y de impermeabilización las tiene que validar el técnico.
 Importes sin IVA (pagos desde el extranjero).
 
@@ -34,7 +34,7 @@ Importes sin IVA (pagos desde el extranjero).
 | Elemento | Calidad | Estado |
 |---|---|---|
 | Cimentación | Zapata corrida de hormigón armado de ≈30 × 40 cm en todo el perímetro (EXT-01, +2.000 € de desviación) | En obra, hecha. Pendiente: quién la ha calculado y si llevaba hormigón de limpieza |
-| Muros de carga | Bloque de hormigón de 20 cm | En obra |
+| Muros de carga | Bloque de hormigón de 20 cm, tomado con mortero M7,5 (ABP) | En obra |
 | Pilares | Pilares armados (4 barras + estribos) dentro de los huecos del bloque, rellenos de hormigón, en esquinas y cada ≈2–3 m | En obra |
 | Cinturón | Zuncho perimetral de hormigón armado en la coronación (PAC-04) | Presupuestado |
 | Zuncho del ventanal | 40 × 70 cm con triple armado, conectado al cinturón (PAC-03); para la abertura de 7 m (9 m como variante) | Presupuestado. Pendiente de cálculo |
@@ -61,6 +61,7 @@ Importes sin IVA (pagos desde el extranjero).
 | Canto de solera | XPS de 40 mm vertical en el perímetro | En obra (caseta) |
 | Lámina bajo solera | Polietileno sobre encachado de grava, subiendo 15–20 cm por el muro | Pendiente: no se ve en las fotos de la caseta |
 | Malla de la solera | Mallazo sobre separadores de 2–3 cm, para que quede dentro del hormigón | En la caseta, apoyada sobre el XPS sin separadores: pedirlos en la casa |
+| Zócalo de los muros | Placas de XPS pegadas en la base de los muros, por dentro y por fuera, con adhesivo de Ecolanic | En obra (21/12/2026). Pendiente: grosor, hasta qué cota llega y protección frente al sol |
 | Base de los muros | Impermeabilizar la cara interior del bloque en la franja que toca el relleno; mortero hidrófugo en la primera hilada | Pendiente (el constructor dijo que no hacía falta) |
 | Muros interiores | Trasdosado con lana de roca en los muros perimetrales (PEB26-0005, 6.500 €) | Presupuestado. Pendiente: grosor y tipo |
 | Fachada | Monocapa exterior con malla, impermeable (PEB26-0005); recomendado que sea transpirable | Presupuestado |
@@ -120,8 +121,11 @@ Materiales colocados en obra, con su referencia, qué son, sus características 
 | **ChovAFOAM 300 M40** · BMI · Asfaltos Chova | Aislante térmico de poliestireno extruido (XPS) en placas rígidas | 40 mm de grosor; placas de 1250 × 600 mm (paquetes de 9 placas = 6,75 m²); λ 0,034 W/mK; R 1,15 m²K/W; resistencia a compresión 300 kPa; norma EN 13164; certificado AENOR | Bajo la solera y en el canto perimetral de la solera de la caseta; previsto para la solera de la casa |
 | **Supermul** · BMI · Chova | Imprimación bituminosa: emulsión de betún en agua que prepara la superficie y hace de puente de adherencia antes de soldar una lámina asfáltica | Sin disolventes; bidones de 25 kg; norma UNE 104231; consumo ≈300–500 g/m²; **no es apto para quedar a la intemperie**: necesita una lámina o membrana encima | Suelo y peto de la terraza de la caseta (terraza del altell) |
 | Puerta metálica galvanizada | Puerta de chapa de acero galvanizado | — | Cuarto técnico |
+| **Mortero M7,5** · ABP | Mortero seco de cemento Portland para albañilería: muros de ladrillo, bloque o piedra natural y revestimientos tradicionales | Sacos de 25 kg; M7,5 = 7,5 N/mm² de resistencia a compresión (según el saco); marcado CE | Acopiado en obra el 21/12/2026, junto al bloque: para levantar los muros de bloque de la casa |
+| **Globalfix Porcelánico Flexible blanco** · Ecolanic | Adhesivo cementoso mejorado, con deslizamiento reducido y tiempo abierto ampliado, para colocar cerámica y porcelánico en suelos y paredes, interior y exterior | Sacos de 25 kg; norma EN 12004:2008+A1:2012; 1 saco con 5,5 l de agua; consumo 3–4 kg/m²; reacción al fuego clase A1 (según el saco) | En obra el 21/12/2026, junto al zócalo de XPS de los muros: confirmar con el constructor para qué lo usa |
+| **… Fix «Pega todo»** · Ecolanic | Adhesivo flexible para pegar casi cualquier material (hormigón, cartón yeso, paneles de corcho y de poliestireno…), en interior y exterior, fachadas y piscinas | Sacos de 25 kg; marcado CE. El nombre completo no se lee en la foto | En obra el 21/12/2026, junto al anterior; probablemente para pegar las placas de XPS en la base de los muros (confirmar) |
 
-Pendiente: qué lámina o membrana irá encima del Supermul en la terraza.
+Pendiente: qué lámina o membrana irá encima del Supermul en la terraza. Pedir la ficha técnica de los dos adhesivos de Ecolanic y confirmar que sirven para pegar XPS (poliestireno extruido) y que el XPS no queda al sol mucho tiempo.
 
 ---
 
