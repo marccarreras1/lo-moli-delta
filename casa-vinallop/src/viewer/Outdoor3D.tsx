@@ -347,7 +347,9 @@ function Annex({ a, mats }: { a: NonNullable<Outdoor['annexes']>[number]; mats: 
       {B((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0 - 0.02, y1 - y0 - 0.02, 0.02, 0, mats.concrete)}
       {pieces}
       {/* tapas de registro en el suelo (aljibe) */}
-      {(a.hatches ?? []).map((h) => (
+      {(a.hatches ?? []).map((h) => h.round ? (
+        <mesh key={h.id} position={[h.c[0], 0.08, h.c[1]]} material={mats.blackMetal} castShadow><cylinderGeometry args={[h.size / 2, h.size / 2, 0.16, 20]} /></mesh>
+      ) : (
         <group key={h.id}>
           {B(h.c[0], h.c[1], h.size + 0.08, h.size + 0.08, 0.012, 0.02, mats.metal)}
           {B(h.c[0], h.c[1], h.size, h.size, 0.016, 0.02, mats.blackMetal)}

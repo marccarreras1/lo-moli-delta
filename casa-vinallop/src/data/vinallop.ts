@@ -446,6 +446,8 @@ const CT_X0 = r2(-CT_FONDO);
 const CT_PUERTA_Y = r2(0.2 + 0.52 + 0.45);
 /** umbral de la puerta del cuarto técnico a 0,40 m sobre el terreno (medido en obra, propiedad 21/12) */
 const CT_PUERTA_UMBRAL = 0.4;
+/** desagüe de la fosa: a 1,12 m de la puerta del cuarto técnico (propiedad, 21/12), hacia dentro y alineado con ella */
+const CT_DESAGUE: Vec2 = [r2(CT_X0 + 0.2 + 1.12), CT_PUERTA_Y];
 
 // ---------- entorno referido a la casa nueva ----------
 /**
@@ -669,6 +671,9 @@ const outdoor: Outdoor = {
       hatches: [{
         id: 'registro-fosa-pluviales', label: 'Registro del aljibe de pluviales (fosa recuperada)', c: [-0.55, 0.85], size: 0.6, status: 'propuesto',
         note: 'Propuesta (propiedad, 14/10/2026): recuperar la fosa séptica que hay bajo el baño actual como aljibe de agua de lluvia para riego y jardín, con el acceso fuera de la vivienda, en el cuarto técnico: tapa de registro estanca de ≈60 × 60 cm junto al lateral de la casa, con la bomba sumergible, el filtro y la salida al riego por goteo en el propio cuarto. Posición, medidas, capacidad y estado de la fosa SIN COMPROBAR: hay que localizarla, vaciarla con gestor autorizado, limpiarla, desinfectarla y probar la estanqueidad; anular la entrada de aguas negras; prever filtro en la bajante, rebosadero al terreno y rejilla antimosquitos. El suelo de la casa sobre la fosa necesita losa calculada por el técnico. Agua no potable.',
+      }, {
+        id: 'desague-fosa', label: 'Desagüe de la fosa (medido en obra)', short: 'desagüe fosa', c: CT_DESAGUE, size: 0.11, round: true, status: 'confirmado',
+        note: 'Medido por la propiedad (21/12/2026): el desagüe de la fosa está a 1,12 m de la puerta del cuarto técnico. Se dibuja hacia dentro desde la cara del bloque del lateral, alineado con el centro de la puerta (dirección supuesta: confirmar). Diámetro dibujado de 110 mm, sin medir. Sirve para situar la fosa recuperada como aljibe: el registro de pluviales (propuesto) está dibujado a ≈1 m de aquí, junto al lateral de la casa, y sigue SIN COMPROBAR.',
       }],
       note: 'Medidas de la propiedad (19/11/2026): 2,66 × 5,43 m por dentro del bloque de 20 y ≈2,46 × 5,23 m libres quitando ≈10 cm por muro de acabado; mismo ancho que la casa (5,83 m por fuera) y 2,86 m de fondo desde la fachada lateral (antes 2,50 × 5,22 m); con la cubierta 5 cm por debajo del suelo del altell para que la terraza quede enrasada con él (con el interior elevado 0,36 m, ≈3,11 m de alto), con acceso por el exterior. Colocado en el lateral izquierdo (el derecho lo ocupan el algarrobo y el comedor): posición a confirmar. Interior ≈2,46 × 5,23 m libres para lavadora, termo o aerotermia, cuadro eléctrico y almacén. Puerta exterior de 0,90 m en el lateral exterior, a 0,85 m de la esquina del lado de la entrada (propiedad, 22/10/2026), abriendo hacia fuera; antes estaba en la cara de la entrada. Deja libre la pared corta del frontal B para las bicis y la esquina para la cadena de lluvia.',
     },

@@ -132,6 +132,11 @@ function outdoorSvg(layout: Layout, od: NonNullable<Layout['outdoor']>, labels: 
     }
     for (const h of an.hatches ?? []) {
       const hs = h.size / 2;
+      if (h.round) {
+        g.push(`<circle cx="${n4(h.c[0])}" cy="${n4(h.c[1])}" r="${n4(hs)}" fill="#3b3f3c" stroke="#2f5d6b" stroke-width="0.015" data-hatch="${esc(h.id)}"/>`);
+        if (labels) g.push(`<text x="${n4(h.c[0])}" y="${n4(h.c[1] + hs + 0.14)}" font-size="0.1" text-anchor="middle" fill="#2f5d6b">${esc(h.short ?? h.label)}</text>`);
+        continue;
+      }
       g.push(`<rect x="${n4(h.c[0] - hs)}" y="${n4(h.c[1] - hs)}" width="${n4(h.size)}" height="${n4(h.size)}" fill="#e3edf1" stroke="#2f5d6b" stroke-width="0.02" data-hatch="${esc(h.id)}"/>`);
       g.push(`<path d="M ${n4(h.c[0] - hs)} ${n4(h.c[1] - hs)} L ${n4(h.c[0] + hs)} ${n4(h.c[1] + hs)} M ${n4(h.c[0] + hs)} ${n4(h.c[1] - hs)} L ${n4(h.c[0] - hs)} ${n4(h.c[1] + hs)}" stroke="#2f5d6b" stroke-width="0.012"/>`);
       if (labels) {

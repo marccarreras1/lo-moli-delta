@@ -399,7 +399,8 @@ export interface Outdoor {
     /** cubierta transitable: peto perimetral (no contra la casa) con un hueco opcional en la cara x0 (llegada de los escalones) */
     terrace?: { parapet: number; gap?: [number, number]; label: string; status: DataStatus };
     /** tapas de registro en el suelo interior (p. ej. acceso a un aljibe o fosa) */
-    hatches?: { id: string; label: string; c: Vec2; size: number; status: DataStatus; note: string }[];
+    /** tapas de registro (cuadradas) o desagües (round: tubo redondo; short: rótulo corto en planta) */
+    hatches?: { id: string; label: string; c: Vec2; size: number; status: DataStatus; note: string; round?: boolean; short?: string }[];
     status: DataStatus;
     note: string;
   }[];
