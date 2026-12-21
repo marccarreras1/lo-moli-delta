@@ -660,6 +660,24 @@ export const SEGUIMIENTO_2026_12_15 = (): Seguimiento[] => [
     'Muros nuevos y derribo de las paredes actuales (EXT-01). Igual que el 03/12: tapar la coronación de los muros si llueve hasta que se haga el cinturón.', ['127-muros-bloque-caseta', '126-interior-muro-nuevo', '131-caseta-muro-nuevo', '120-olivo-muros-nuevos-2', '130-recinto-relleno-muro-viejo']),
 ];
 
+/** Seguimiento con las fotos de la obra del 21/12/2026 (propiedad: «Situación actual»). */
+export const SEGUIMIENTO_FECHA_1221 = '2026-12-21';
+const seg21 = (n: number, partida: string, estado: Seguimiento['estado'], texto: string, motivo: string, fotos: string[]): Seguimiento => ({
+  id: `seg-${SEGUIMIENTO_FECHA_1221}-${String(n).padStart(2, '0')}`, fecha: SEGUIMIENTO_FECHA_1221, texto, partida, motivo, estado, fotos: fotos.map((f) => `obra-${f}`),
+});
+export const SEGUIMIENTO_2026_12_21 = (): Seguimiento[] => [
+  seg21(1, EXTRAS_CODIGO, 'en curso', 'Muros de bloque de la casa: la esquina del extremo de la caseta ya está a altura completa y el resto sigue a media altura, con las esperas de pilar asomando y andamio montado.',
+    'Muros nuevos (EXT-01). Igual que el 15/12: tapar la coronación de los muros si llueve hasta que se hormigone el cinturón, y comprobar que las esperas quedan aplomadas y con el recubrimiento previsto antes de encofrar los pilares.', ['147-muros-altos-xps', '135-interior-muros-altos', '136-interior-hacia-cuarto', '137-interior-esperas', '134-esquina-espera-pilar', '141-andamio-xps-exterior']),
+  seg21(2, EXTRAS_CODIGO, 'en curso', 'Zócalo de placas de XPS pegado en la base de los muros, por dentro y por fuera, con adhesivo en sacos (Ecolanic).',
+    'El XPS aguanta la humedad del terreno, pero se degrada al sol: no dejarlo mucho tiempo expuesto y protegerlo (o cubrirlo) antes del relleno y la solera. Comprobar con el constructor hasta qué cota llega y cómo se remata contra la solera exterior y la canaleta.', ['133-interior-escombro-xps', '141-andamio-xps-exterior', '147-muros-altos-xps', '139-adhesivo-xps']),
+  seg21(3, EXTRAS_CODIGO, 'a comprobar', 'El interior de la casa sigue lleno de piedra, tierra y escombro (bloque roto, restos de hormigón), sin nivelar.',
+    'Si este relleno queda bajo la solera interior, conviene compactarlo por tongadas y poner encima una capa de grava limpia o zahorra y la lámina antes del aislamiento y el hormigón; los trozos huecos de bloque dejan vacíos que asientan. Preguntar al constructor qué se retira y qué se queda.', ['133-interior-escombro-xps', '134-esquina-espera-pilar', '136-interior-hacia-cuarto', '138-interior-algarrobo']),
+  seg21(4, EXTRAS_CODIGO, 'a comprobar', 'Murete perimetral de la solera en L terminado y relleno con escombro cerámico (teja, azulejo, ladrillo); el relleno sigue llegando hasta el tronco del algarrobo y del olivo, sin alcorque.',
+    'Sigue pendiente lo anotado el 15/12: retirar el relleno del círculo del alcorque (algarrobo Ø 3,10 m, olivo Ø 2,00 m) hasta el suelo original y separarlo con un bordillo antes de hormigonar; y bajo la solera, relleno compactado con capa de grava o zahorra encima. Hay ramas cortadas del algarrobo amontonadas delante del murete (la poda no tiene partida en el presupuesto): confirmar qué se ha cortado, porque el algarrobo da la sombra del porche, y retirar los restos.', ['142-murete-y-muro', '143-algarrobo-relleno-ceramica', '144-olivo-relleno-ceramica', '145-murete-esquina-olivo', '146-poda-algarrobo']),
+  seg21(5, EXTRAS_CODIGO, 'en curso', 'Acopio en obra de mortero M7,5 en sacos, bloque y piedra junto a los olivos.',
+    'Material de los muros (EXT-01). Mantener los sacos tapados y sobre palé por la lluvia.', ['140-mortero-m75', '132-acopio-piedra-bloque']),
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -709,7 +727,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08(), ...SEGUIMIENTO_2026_12_10(), ...SEGUIMIENTO_2026_12_15()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08(), ...SEGUIMIENTO_2026_12_10(), ...SEGUIMIENTO_2026_12_15(), ...SEGUIMIENTO_2026_12_21()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',

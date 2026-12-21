@@ -15,7 +15,8 @@
   "obra-1127": "Situación de la obra (27/11/2026)",
   "obra-1203": "Situación de la obra (03/12/2026)",
   "obra-1208": "Situación de la obra (08/12/2026)",
-  "obra-1215": "Situación de la obra (15/12/2026)"
+  "obra-1215": "Situación de la obra (15/12/2026)",
+  "obra-1221": "Situación de la obra (21/12/2026)"
  },
  "refs": {
   "01": {
@@ -1410,6 +1411,134 @@
    "h": 1350,
    "grupo": "obra-1215",
    "titulo": "Fachada de la caseta y muro nuevo de bloque a su lado"
+  },
+  {
+   "id": "obra-132-acopio-piedra-bloque",
+   "src": "referencias/obra-132-acopio-piedra-bloque.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1221",
+   "titulo": "Acopio de piedra, bloque y materiales junto a los olivos; al fondo, muros de la casa"
+  },
+  {
+   "id": "obra-133-interior-escombro-xps",
+   "src": "referencias/obra-133-interior-escombro-xps.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Interior lleno de piedra y escombro; arranque del muro forrado con placas de XPS"
+  },
+  {
+   "id": "obra-134-esquina-espera-pilar",
+   "src": "referencias/obra-134-esquina-espera-pilar.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Esquina con espera de pilar (armadura vertical) y relleno de piedra en el interior"
+  },
+  {
+   "id": "obra-135-interior-muros-altos",
+   "src": "referencias/obra-135-interior-muros-altos.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1221",
+   "titulo": "Interior de la casa hacia el extremo de muros a altura completa; XPS en la base de los muros"
+  },
+  {
+   "id": "obra-136-interior-hacia-cuarto",
+   "src": "referencias/obra-136-interior-hacia-cuarto.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Interior desde la otra punta: relleno de tierra y piedra, muros a media altura y testero alto al fondo"
+  },
+  {
+   "id": "obra-137-interior-esperas",
+   "src": "referencias/obra-137-interior-esperas.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Interior con esperas de pilar asomando sobre el muro y relleno pendiente de nivelar"
+  },
+  {
+   "id": "obra-138-interior-algarrobo",
+   "src": "referencias/obra-138-interior-algarrobo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Interior hacia el algarrobo: relleno de escombro, muros de bloque y zócalo de XPS"
+  },
+  {
+   "id": "obra-139-adhesivo-xps",
+   "src": "referencias/obra-139-adhesivo-xps.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1221",
+   "titulo": "Sacos de adhesivo (Ecolanic) para pegar las placas de XPS"
+  },
+  {
+   "id": "obra-140-mortero-m75",
+   "src": "referencias/obra-140-mortero-m75.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Acopio de mortero M7,5 en sacos de 25 kg"
+  },
+  {
+   "id": "obra-141-andamio-xps-exterior",
+   "src": "referencias/obra-141-andamio-xps-exterior.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Muro desde el andamio: hiladas de bloque sobre el zócalo de XPS por fuera"
+  },
+  {
+   "id": "obra-142-murete-y-muro",
+   "src": "referencias/obra-142-murete-y-muro.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Murete perimetral de la solera terminado y muro de la casa levantándose detrás"
+  },
+  {
+   "id": "obra-143-algarrobo-relleno-ceramica",
+   "src": "referencias/obra-143-algarrobo-relleno-ceramica.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1221",
+   "titulo": "Relleno de escombro cerámico y azulejo contra el tronco del algarrobo"
+  },
+  {
+   "id": "obra-144-olivo-relleno-ceramica",
+   "src": "referencias/obra-144-olivo-relleno-ceramica.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1221",
+   "titulo": "Relleno de escombro hasta el tronco del olivo; muro con zócalo de XPS al fondo"
+  },
+  {
+   "id": "obra-145-murete-esquina-olivo",
+   "src": "referencias/obra-145-murete-esquina-olivo.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1221",
+   "titulo": "Esquina del murete perimetral de bloque con el relleno dentro y el olivo"
+  },
+  {
+   "id": "obra-146-poda-algarrobo",
+   "src": "referencias/obra-146-poda-algarrobo.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1221",
+   "titulo": "Ramas de la poda del algarrobo delante del murete"
+  },
+  {
+   "id": "obra-147-muros-altos-xps",
+   "src": "referencias/obra-147-muros-altos-xps.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1221",
+   "titulo": "Muros a altura completa en la esquina y zócalo de XPS en primer plano"
   }
  ]
 }

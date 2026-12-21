@@ -51,6 +51,7 @@ GRUPOS = {
     'obra-1203': 'Situación de la obra (03/12/2026)',
     'obra-1208': 'Situación de la obra (08/12/2026)',
     'obra-1215': 'Situación de la obra (15/12/2026)',
+    'obra-1221': 'Situación de la obra (21/12/2026)',
 }
 
 # fotos sueltas: md5 del original (12 primeros caracteres) → (id, grupo, título)
@@ -222,6 +223,22 @@ FOTOS = {
     '6f06ddde8157': ('obra-129-muro-relleno-olivar', 'obra-1215', 'Muro de bloque a media altura, relleno de piedra y el olivar detrás'),
     '8bb4c9c16e1c': ('obra-130-recinto-relleno-muro-viejo', 'obra-1215', 'Relleno de tierra y piedra entre el murete con zuncho y el muro nuevo; tramo de muro viejo encalado en pie al fondo'),
     '83dc9fcf880b': ('obra-131-caseta-muro-nuevo', 'obra-1215', 'Fachada de la caseta y muro nuevo de bloque a su lado'),
+    '9040c41b1718': ('obra-132-acopio-piedra-bloque', 'obra-1221', 'Acopio de piedra, bloque y materiales junto a los olivos; al fondo, muros de la casa'),
+    '3cd99b97b12c': ('obra-133-interior-escombro-xps', 'obra-1221', 'Interior lleno de piedra y escombro; arranque del muro forrado con placas de XPS'),
+    '8fa921aeb504': ('obra-134-esquina-espera-pilar', 'obra-1221', 'Esquina con espera de pilar (armadura vertical) y relleno de piedra en el interior'),
+    '37f17eed249a': ('obra-135-interior-muros-altos', 'obra-1221', 'Interior de la casa hacia el extremo de muros a altura completa; XPS en la base de los muros'),
+    'f4ded91ddaf2': ('obra-136-interior-hacia-cuarto', 'obra-1221', 'Interior desde la otra punta: relleno de tierra y piedra, muros a media altura y testero alto al fondo'),
+    '69c1ed69c214': ('obra-137-interior-esperas', 'obra-1221', 'Interior con esperas de pilar asomando sobre el muro y relleno pendiente de nivelar'),
+    '0991b5ec60f6': ('obra-138-interior-algarrobo', 'obra-1221', 'Interior hacia el algarrobo: relleno de escombro, muros de bloque y zócalo de XPS'),
+    '4ac548b05142': ('obra-139-adhesivo-xps', 'obra-1221', 'Sacos de adhesivo (Ecolanic) para pegar las placas de XPS'),
+    '7184f38780a4': ('obra-140-mortero-m75', 'obra-1221', 'Acopio de mortero M7,5 en sacos de 25 kg'),
+    'da0b167c79ae': ('obra-141-andamio-xps-exterior', 'obra-1221', 'Muro desde el andamio: hiladas de bloque sobre el zócalo de XPS por fuera'),
+    'bcf2e0f470a8': ('obra-142-murete-y-muro', 'obra-1221', 'Murete perimetral de la solera terminado y muro de la casa levantándose detrás'),
+    'b745a9b7dd42': ('obra-143-algarrobo-relleno-ceramica', 'obra-1221', 'Relleno de escombro cerámico y azulejo contra el tronco del algarrobo'),
+    'c712a58e58ee': ('obra-144-olivo-relleno-ceramica', 'obra-1221', 'Relleno de escombro hasta el tronco del olivo; muro con zócalo de XPS al fondo'),
+    '498218ad02bd': ('obra-145-murete-esquina-olivo', 'obra-1221', 'Esquina del murete perimetral de bloque con el relleno dentro y el olivo'),
+    'ad20edbb3c07': ('obra-146-poda-algarrobo', 'obra-1221', 'Ramas de la poda del algarrobo delante del murete'),
+    'b5fe8a366aa6': ('obra-147-muros-altos-xps', 'obra-1221', 'Muros a altura completa en la esquina y zócalo de XPS en primer plano'),
 }
 
 
