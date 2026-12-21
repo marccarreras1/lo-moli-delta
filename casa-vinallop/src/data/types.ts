@@ -394,7 +394,8 @@ export interface Outdoor {
     height: number;
     wall: number;
     /** puerta exterior: fachada ('y0' | 'y1' | 'x0' | 'x1'), centro sobre esa fachada y medidas */
-    door: { side: 'y0' | 'y1' | 'x0' | 'x1'; at: number; width: number; height: number };
+    /** sill: altura del umbral sobre el terreno (0 si se omite) */
+    door: { side: 'y0' | 'y1' | 'x0' | 'x1'; at: number; width: number; height: number; sill?: number };
     /** cubierta transitable: peto perimetral (no contra la casa) con un hueco opcional en la cara x0 (llegada de los escalones) */
     terrace?: { parapet: number; gap?: [number, number]; label: string; status: DataStatus };
     /** tapas de registro en el suelo interior (p. ej. acceso a un aljibe o fosa) */

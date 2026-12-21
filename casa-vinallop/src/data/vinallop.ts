@@ -259,7 +259,8 @@ const CR_COC_X0 = r2(CR_X_BANO + TP / 2); // 2,40 cara del tabique del baño
 const CR_COC_X1 = 5.6; // fin del frente de cocina (3,30 m con el tabique)
 const CR_ESC: [number, number, number, number] = [5.7, r2(y1 - 2.0), 7.7, y1]; // caracol de Ø 2,00 contra el frontal B
 const CR_EJE: Vec2 = [r2((CR_ESC[0] + CR_ESC[2]) / 2), r2((CR_ESC[1] + CR_ESC[3]) / 2)];
-const CR_PUERTA_X = 8.3; // acceso: 8,00 m desde la cara interior del lateral izquierdo
+const CR_PUERTA_X = 8.2; // acceso: 8,00 m desde el bloque del lateral izquierdo (cara del bloque en x = 0,20), medido en obra (propiedad, 21/12)
+const CR_PUERTA_ANCHO = 0.9; // hueco de 0,90 m medido en obra (propiedad, 21/12; el R11 dibujaba 1,25 m)
 const CR_HUECO_0 = CR_ESC[0]; // 5,70 borde de la suite
 const CR_HUECO_1 = CR_ESC[2]; // 7,70 borde de los dormitorios (2,00 m entre bordes)
 const CR_Y_PASARELA = CR_EJE[1]; // 4,53 pasarela de 1,00 m junto al frontal B
@@ -441,7 +442,10 @@ const traces: Trace[] = [
  */
 const CT_FONDO = r2(2.66 + 0.2); // 2,66 por dentro + bloque de 20 exterior (el otro bloque es el lateral de la casa)
 const CT_X0 = r2(-CT_FONDO);
-const CT_PUERTA_Y = r2(0.3 + 0.85 + 0.45); // centro de la puerta del cuarto técnico (lado del frontal A, propiedad 18/12)
+/** puerta del cuarto técnico: 0,90 m a 0,52 m del muro del frontal A, contados desde el bloque (y = 0,20), medido en obra (propiedad, 21/12) */
+const CT_PUERTA_Y = r2(0.2 + 0.52 + 0.45);
+/** umbral de la puerta del cuarto técnico a 0,40 m sobre el terreno (medido en obra, propiedad 21/12) */
+const CT_PUERTA_UMBRAL = 0.4;
 
 // ---------- entorno referido a la casa nueva ----------
 /**
@@ -658,8 +662,9 @@ const outdoor: Outdoor = {
     {
       id: 'cuarto-tecnico', label: 'Cuarto técnico y lavadero', rect: [CT_X0, 0, 0, W], height: r2(PB_EL + ALTELL - 0.05), wall: 0.3,
       // puerta en el lateral exterior (propiedad, 22/10/2026); la propiedad (18/12) la pasa a la izquierda del alzado
-      // lateral izquierdo, es decir, junto a la esquina del frontal A, también a 0,85 m de la esquina por dentro
-      door: { side: 'x0', at: CT_PUERTA_Y, width: 0.9, height: 2.1 }, status: 'confirmado',
+      // lateral izquierdo, es decir, junto a la esquina del frontal A; medida en obra (21/12): 0,90 m de ancho, a 0,52 m del muro
+      // del frontal A y con el umbral 0,40 m por encima del terreno
+      door: { side: 'x0', at: CT_PUERTA_Y, width: 0.9, height: 2.1, sill: CT_PUERTA_UMBRAL }, status: 'confirmado',
       terrace: { parapet: 1.0, label: 'Terraza del altell', status: 'propuesto' },
       hatches: [{
         id: 'registro-fosa-pluviales', label: 'Registro del aljibe de pluviales (fosa recuperada)', c: [-0.55, 0.85], size: 0.6, status: 'propuesto',
@@ -699,8 +704,8 @@ const outdoor: Outdoor = {
     ...[r2(X_PUERTA - 0.5), r2(X_PUERTA + 1.2 + 0.5)].map((x, i) => f({ id: `maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: ['altell', 'completa', 'pasarela', 'central'] }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada; se puede quitar.' })),
     ...[r2(X_PUERTA - 0.3), r2(X_PUERTA + 1.2 + 0.3)].map((x, i) => f({ id: `aplique-entrada-${i + 1}`, onlyIf: { plantaAlta: ['altell', 'completa', 'pasarela', 'central'] }, type: 'aplique', label: 'Aplique exterior (propuesta)', roomId: 'exterior', x, y: r2(W + 0.07), w: 0.14, d: 0.14, h: 2.25, rot: 0, status: 'propuesto', note: 'Luz cálida a ambos lados de la entrada (propuesta; ubicación y modelo por decidir).' })),
     // con el acceso a 8 m del plano R11, las tinajas y los apliques acompañan a esa puerta (de 8,30 a 9,55 m)
-    ...[r2(CR_PUERTA_X - 0.5), r2(CR_PUERTA_X + 1.25 + 0.5)].map((x, i) => f({ id: `cr-maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada a 8 m (plano R11); se puede quitar.' })),
-    ...[r2(CR_PUERTA_X - 0.3), r2(CR_PUERTA_X + 1.25 + 0.3)].map((x, i) => f({ id: `cr-aplique-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'aplique', label: 'Aplique exterior (propuesta)', roomId: 'exterior', x, y: r2(W + 0.07), w: 0.14, d: 0.14, h: 2.25, rot: 0, status: 'propuesto', note: 'Luz cálida a ambos lados de la entrada a 8 m (propuesta; ubicación y modelo por decidir).' })),
+    ...[r2(CR_PUERTA_X - 0.5), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 0.5)].map((x, i) => f({ id: `cr-maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada a 8 m (plano R11); se puede quitar.' })),
+    ...[r2(CR_PUERTA_X - 0.3), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 0.3)].map((x, i) => f({ id: `cr-aplique-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'aplique', label: 'Aplique exterior (propuesta)', roomId: 'exterior', x, y: r2(W + 0.07), w: 0.14, d: 0.14, h: 2.25, rot: 0, status: 'propuesto', note: 'Luz cálida a ambos lados de la entrada a 8 m (propuesta; ubicación y modelo por decidir).' })),
     // mesa de trabajo del cuarto técnico (propiedad, 18/12): HBM Premium de 8 piezas, negro mate; 227,6 × 45,8 × 193,9 cm
     // según las fichas de distribuidores; contra el lateral exterior, en el rincón del frontal B, lejos de la puerta
     f({
@@ -1054,9 +1059,9 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     },
     // planta baja
     {
-      id: 'puerta-120', label: 'Puerta de entrada (1,25 m, plano R11)', wallId: 'muro-B', kind: 'puerta', offset: onAB(CR_PUERTA_X), width: 1.25, sill: 0, height: 2.1,
+      id: 'puerta-120', label: 'Puerta de entrada (0,90 m, medida en obra)', wallId: 'muro-B', kind: 'puerta', offset: onAB(CR_PUERTA_X), width: CR_PUERTA_ANCHO, sill: 0, height: 2.1,
       system: { type: 'abatible', leaves: 1, status: 'propuesto' }, swing: { hinge: 'inicio', dir: -1 }, entrance: true, status: 'confirmado', sourceId: S.prop,
-      note: 'Plano R11, confirmado por la propiedad (17/12/2026): acceso de 1,25 m a 8,00 m del extremo izquierdo. Se mide desde la cara interior del lateral (de 8,30 a 9,55 m); si los 8,00 m se cuentan desde la cara exterior, la puerta se corre 0,30 m hacia la vinoteca. En la casa base la puerta de 1,20 m estaba a 9,80 m (cadena de cotas del boceto). Falta comprobar en obra si ya hay un hueco abierto en el frontal B. La solera de la entrada empieza en 9,60 m: con la puerta aquí habría que alargarla.',
+      note: 'Medida en obra por la propiedad (21/12/2026): hueco de 0,90 m a 8,00 m del lateral izquierdo y a 7,25 m del lateral derecho, contados desde el bloque (sin acabado), es decir de 8,20 a 9,10 m en el modelo. El plano R11 (17/12/2026) dibujaba 1,25 m a 8,00 m. Ojo: 8,00 + 0,90 + 7,25 = 16,15 m de largo interior medido, 22 cm más que el modelo (15,93 m entre bloques): pendiente de aclarar dónde están. La solera de la entrada empieza en 9,60 m: con la puerta aquí habría que alargarla.',
     },
     { ...PS_PUERTA, id: 'cr-puerta-bano', swing: { hinge: 'fin', dir: 1 }, label: 'Puerta del baño', wallId: 'tab-cr-vinoteca', offset: 1.1, width: 0.8, note: 'Plano R11: puerta en el tabique de la vinoteca, junto a la cocina.' },
     { ...PS_VENTANA, kind: 'puerta', swing: { hinge: 'fin', dir: -1 }, id: 'cr-ventana-bano', label: 'Puerta de cristal del baño (planta baja, frontal B)', wallId: 'muro-B', offset: onAB(1.55), width: 0.7, sill: 0, height: 2.1, glazed: 'transparente', system: { type: 'abatible', leaves: 1, status: 'propuesto' }, note: 'Plano R11: ventana pequeña del baño en el frontal B. La propiedad (18/12) la cambia por una puerta de cristal de 70 cm, como la del baño de arriba; altura, sistema y peldaño exterior, por definir.' },

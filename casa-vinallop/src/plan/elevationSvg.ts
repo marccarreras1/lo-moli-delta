@@ -368,9 +368,10 @@ export function elevationSvg(layout: Layout, f: FacadeId, o: { showDims?: boolea
     const doorFacade = d.side === 'y1' ? 'B' : d.side === 'y0' ? 'A' : d.side === 'x0' ? 'izquierdo' : 'derecho';
     if (doorFacade === f) {
       const dc = X(front ? u([d.at, 0]) : u([0, d.at]));
-      g.push(`<rect x="${n4(dc - d.width / 2)}" y="${n4(-d.height)}" width="${n4(d.width)}" height="${n4(d.height)}" fill="#ffffff" stroke="${INK}" stroke-width="${LW.opening}"/>`);
-      g.push(`<rect x="${n4(dc - d.width / 2 + 0.12)}" y="-0.45" width="${n4(d.width - 0.24)}" height="0.25" fill="url(#louver-${f})" stroke="${GREY}" stroke-width="${LW.fine}"/>`);
-      g.push(`<rect x="${n4(dc + d.width / 2 - 0.12)}" y="-1.12" width="0.03" height="0.16" fill="${INK}"/>`);
+      const ds = d.sill ?? 0;
+      g.push(`<rect x="${n4(dc - d.width / 2)}" y="${n4(-(ds + d.height))}" width="${n4(d.width)}" height="${n4(d.height)}" fill="#ffffff" stroke="${INK}" stroke-width="${LW.opening}"/>`);
+      g.push(`<rect x="${n4(dc - d.width / 2 + 0.12)}" y="${n4(-(ds + 0.45))}" width="${n4(d.width - 0.24)}" height="0.25" fill="url(#louver-${f})" stroke="${GREY}" stroke-width="${LW.fine}"/>`);
+      g.push(`<rect x="${n4(dc + d.width / 2 - 0.12)}" y="${n4(-(ds + 1.12))}" width="0.03" height="0.16" fill="${INK}"/>`);
     }
     g.push('</g>');
   }

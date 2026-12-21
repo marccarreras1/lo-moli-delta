@@ -316,6 +316,7 @@ function Annex({ a, mats }: { a: NonNullable<Outdoor['annexes']>[number]; mats: 
     <mesh position={[cx, y + h / 2, cz]} material={m} castShadow receiveShadow><boxGeometry args={[w, h, d]} /></mesh>
   );
   const d = a.door;
+  const ds = d.sill ?? 0;
   // muros: el lado pegado a la casa (x1 = 0) es el lateral existente
   const pieces: ReactElement[] = [];
   const along = (side: 'y0' | 'y1' | 'x0', key: string) => {
@@ -331,13 +332,14 @@ function Annex({ a, mats }: { a: NonNullable<Outdoor['annexes']>[number]; mats: 
     if (d.side === side) {
       seg(s0, d.at - d.width / 2, wallH);
       seg(d.at + d.width / 2, s1, wallH);
-      seg(d.at - d.width / 2, d.at + d.width / 2, wallH - d.height, d.height, 'dintel');
+      seg(d.at - d.width / 2, d.at + d.width / 2, wallH - ds - d.height, ds + d.height, 'dintel');
+      if (ds > 0) seg(d.at - d.width / 2, d.at + d.width / 2, ds, 0, 'umbral');
     } else seg(s0, s1, wallH);
   };
   along('y0', 'a');
   along('y1', 'b');
   along('x0', 'c');
-  const doorPos: [number, number, number] = d.side === 'y1' ? [d.at, d.height / 2, y1 - t / 2] : d.side === 'y0' ? [d.at, d.height / 2, y0 + t / 2] : [x0 + t / 2, d.height / 2, d.at];
+  const doorPos: [number, number, number] = d.side === 'y1' ? [d.at, ds + d.height / 2, y1 - t / 2] : d.side === 'y0' ? [d.at, ds + d.height / 2, y0 + t / 2] : [x0 + t / 2, ds + d.height / 2, d.at];
   const doorRot = d.side === 'x0' || d.side === 'x1' ? Math.PI / 2 : 0;
   return (
     <group>
