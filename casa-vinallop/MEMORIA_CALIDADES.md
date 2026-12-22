@@ -96,7 +96,7 @@ Importes sin IVA (pagos desde el extranjero).
 | Solera del frontal A | 6 m de fondo, hormigón con microcemento exterior antideslizante (PEB26-0005, 180–200 m²); alcorque de Ø 2 m en el olivo grande | Decidido / presupuestado |
 | Porche | Pilares de obra encalados de 40 × 40, vigas de madera y cañizo, 3,40 m de fondo | Decidido (sin presupuesto propio) |
 | Escalera de la solera | 2 m de ancho, centrada, con tira LED bajo cada canto | Decidido (añadido, sin precio) |
-| Solera de la entrada | ≈2 m de fondo, con banco de obra | Decidido |
+| Solera de la entrada | ≈2 m de fondo, sin banco de obra (quitado el 22/12/2026) | Decidido |
 | Jardín | Jardín seco (xerojardinería) y paseos de losas | Propuesto |
 
 ## 9. Instalaciones
@@ -106,7 +106,7 @@ Importes sin IVA (pagos desde el extranjero).
 | Acometida eléctrica | 120 m de cable de 25 mm² libre de halógenos en tubo de 63 mm, CPM monofásica, poste, cuadro con sobretensiones, legalización; 8 kW (056/026, 8.643 €) | Presupuestado, no aceptado. Pendiente: sección (puede hacer falta 50 mm²) y toma de tierra |
 | Electricidad interior | 38 enchufes, 30 puntos de luz, 20 interruptores, cuadro con tierra (PEB26-0005) | Presupuestado |
 | Domótica y seguridad | KNX y Ajax | Decidido. Pendiente: presupuesto |
-| Iluminación | LED 24 V, 2700 K y CRI ≥ 90 en las vigas; 13 focos de suelo EfectoLED ref. 6181 (inox, IP67, IK10, GU10) | Decidido |
+| Iluminación | LED 24 V, 2700 K y CRI ≥ 90 en las vigas; 14 focos de suelo EfectoLED ref. 6181 (inox, IP67, IK10, GU10): 3 en el algarrobo, 4 en el frontal A y 7 en la fachada de la entrada, a 0,30 m de la fachada, los de la puerta a 0,40 m del hueco y el resto cada 2,12 m (22/12/2026; antes 13) | Decidido |
 | Agua | Fría y caliente, desagües y bomba de presión (PEB26-0005); depósito enterrado DE12000 de 12.000 l (PN20260783, 2.282 €) | Presupuestado |
 | Saneamiento | Fosa séptica nueva; la fosa antigua se recupera como aljibe de pluviales | Presupuestado (PEB26-0001) |
 | Clima y ACS | Aerotermia (≈8.000 € estimados) | Pendiente: presupuesto. Si se pone suelo radiante, condiciona el XPS |
