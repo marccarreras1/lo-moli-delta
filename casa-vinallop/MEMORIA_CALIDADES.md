@@ -36,7 +36,7 @@ Importes sin IVA (pagos desde el extranjero).
 |---|---|---|
 | Cimentación | Zapata corrida de hormigón armado de ≈30 × 40 cm en todo el perímetro (EXT-01, +2.000 € de desviación) | En obra, hecha. Pendiente: quién la ha calculado y si llevaba hormigón de limpieza |
 | Muros de carga | Bloque de hormigón de 20 cm, tomado con mortero M7,5 (ABP) | En obra |
-| Pilares | Pilares armados (4 barras + estribos) dentro de los huecos del bloque, rellenos de hormigón, en esquinas y cada ≈2–3 m | En obra |
+| Pilares | Pilares armados dentro de los huecos del bloque cada 5 bloques (≈2 m con bloque de 40 cm) y en las esquinas, rellenos de mortero con hierro (propiedad, 22/12/2026; antes se anotó hormigón y 4 barras + estribos) | En obra. Pendiente: confirmar el armado y si las jambas del ventanal de 7 m llevan un pilar mayor (ver predimensionado) |
 | Cinturón | Zuncho perimetral de hormigón armado en la coronación (PAC-04) | Presupuestado |
 | Zuncho del ventanal | 40 × 70 cm con triple armado, conectado al cinturón (PAC-03); para la abertura de 7 m (9 m como variante) | Presupuestado. Pendiente de cálculo |
 | Cubierta de la casa | Vigas de hormigón y **revoltón cerámico terracota visto** (volta) con relleno superior (PAC-06) | Presupuestado. **Confirmar que no se hace con bovedilla plana como en la caseta** |
