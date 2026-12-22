@@ -549,17 +549,18 @@ const CONTORNO_SUELO: Vec2[] = [
   ...[0.6, 3.63, 7.15, 15.73].map((x) => [x, -0.4] as Vec2),
 ];
 /**
- * fachada de la entrada (frontal B), alineados a 0,30 m de la fachada y con el mismo paso (propiedad, 22/12/2026): el primero a
- * 0,75 m de la esquina del algarrobo, los dos de la puerta a 0,10 m de cada lado del hueco (1,10 m sin luz delante de la puerta),
- * tres tramos iguales entre la esquina y la puerta y el mismo paso hacia el cuarto técnico. En obra: 0,75 · 2,93 · 5,12 · 7,30
- * desde la esquina, puerta, 8,40 · 10,58 · 12,76 (con los 7,40 m de pared medidos; en el modelo la pared mide 7,23 m). El de 14,94 se
- * quita: caería delante de la puerta de cristal del baño.
+ * fachada de la entrada (frontal B), alineados a 0,30 m de la fachada, a 2,12 m entre sí (propiedad, 22/12/2026). Hacia el
+ * algarrobo, cuatro desde la esquina: el primero a 0,75 m (propiedad). Hacia el cuarto técnico, tres desde la puerta, el primero
+ * a 0,40 m del hueco (el siguiente caería delante de la puerta de cristal del baño). En obra, desde la esquina del algarrobo, con los
+ * 7,40 m de pared medidos: 0,75 · 2,87 · 4,99 · 7,11, puerta (7,40–8,30), 8,70 · 10,82 · 12,94. El de 7,11 queda a 0,29 m de la
+ * puerta, no a 0,40 (no caben las tres condiciones). En el modelo la pared mide 7,23 m y ese foco queda a 0,12 m del hueco.
  */
-const ENTRADA_PASO = (L - 0.75 - (CR_PUERTA_X + CR_PUERTA_ANCHO + 0.1)) / 3;
+const ENTRADA_PUERTA = 0.4; // distancia de los focos al borde del hueco de la puerta, lado del cuarto técnico (propiedad, 22/12/2026)
+const ENTRADA_PASO = 2.12; // distancia entre focos (propiedad, 22/12/2026)
 const ENTRADA_SUELO: Vec2[] = [
   ...[0, 1, 2, 3].map((k) => r2(L - 0.75 - k * ENTRADA_PASO)),
   // hacia el cuarto técnico, tres: el cuarto caería delante de la puerta de cristal del baño (de 1,55 a 2,25 m)
-  ...[0, 1, 2].map((k) => r2(CR_PUERTA_X - 0.1 - k * ENTRADA_PASO)),
+  ...[0, 1, 2].map((k) => r2(CR_PUERTA_X - ENTRADA_PUERTA - k * ENTRADA_PASO)),
 ].map((x) => [x, r2(W + 0.3)] as Vec2);
 const lp = (id: string, label: string, zone: string, kind: LightPoint['kind'], c: Vec2, z: number, watts: number, extra: Partial<LightPoint> = {}): LightPoint => ({ id, label, zone, kind, c, z: r2(z), watts, ...extra });
 const ALT_EL = r2(PB_EL + ALTELL);
@@ -712,7 +713,7 @@ const outdoor: Outdoor = {
     ...[r2(X_PUERTA - 0.5), r2(X_PUERTA + 1.2 + 0.5)].map((x, i) => f({ id: `maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: ['altell', 'completa', 'pasarela', 'central'] }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada; se puede quitar.' })),
     ...[r2(X_PUERTA - 0.3), r2(X_PUERTA + 1.2 + 0.3)].map((x, i) => f({ id: `aplique-entrada-${i + 1}`, onlyIf: { plantaAlta: ['altell', 'completa', 'pasarela', 'central'] }, type: 'aplique', label: 'Aplique exterior (propuesta)', roomId: 'exterior', x, y: r2(W + 0.07), w: 0.14, d: 0.14, h: 2.25, rot: 0, status: 'propuesto', note: 'Luz cálida a ambos lados de la entrada (propuesta; ubicación y modelo por decidir).' })),
     // con el acceso a 8 m del plano R11, las tinajas y los apliques acompañan a esa puerta (de 8,30 a 9,55 m)
-    ...[r2(CR_PUERTA_X - 0.8), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 0.8)].map((x, i) => f({ id: `cr-maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada a 8 m (plano R11); se puede quitar.' })),
+    ...[r2(CR_PUERTA_X - 1.1), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 1.1)].map((x, i) => f({ id: `cr-maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada a 8 m (plano R11); se puede quitar.' })),
     ...[r2(CR_PUERTA_X - 0.3), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 0.3)].map((x, i) => f({ id: `cr-aplique-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'aplique', label: 'Aplique exterior (propuesta)', roomId: 'exterior', x, y: r2(W + 0.07), w: 0.14, d: 0.14, h: 2.25, rot: 0, status: 'propuesto', note: 'Luz cálida a ambos lados de la entrada a 8 m (propuesta; ubicación y modelo por decidir).' })),
     // mesa de trabajo del cuarto técnico (propiedad, 18/12): HBM Premium de 8 piezas, negro mate; 227,6 × 45,8 × 193,9 cm
     // según las fichas de distribuidores; contra el lateral exterior, en el rincón del frontal B, lejos de la puerta
