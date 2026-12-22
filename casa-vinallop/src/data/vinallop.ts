@@ -542,22 +542,25 @@ const FOCO_SUELO = 'EfectoLED ref. 6181, inox, GU10';
 const ALGARROBO_SUELO: Vec2[] = [0.9, 2.6, 4.3].map((y) => [r2(L + 0.3), y] as Vec2);
 /**
  * contorno de la casa sobre la solera, cada ≈3 m (propiedad): a 0,40 m del frontal A (el de 6,65 m se corre a 7,15 m para salir
- * de debajo del sofá del porche; sin focos delante de la cristalera de 7 m), y en la solera de la entrada, delante del banco
- * hasta la esquina. El lateral del algarrobo lleva sus 3 focos pegados a la fachada.
+ * de debajo del sofá del porche; sin focos delante de la cristalera de 7 m). Los de la fachada de la entrada van aparte. El lateral del algarrobo lleva sus 3 focos pegados a la fachada.
  */
 const CONTORNO_SUELO: Vec2[] = [
   // los dos que caían delante de la cristalera de 7 m se quitan (propiedad, 11/11/2026)
   ...[0.6, 3.63, 7.15, 15.73].map((x) => [x, -0.4] as Vec2),
-  // entrada: el foco que quedaba delante del banco pasa a su lateral izquierdo, pegado a la fachada, entre la tinaja y el banco
-  // (propiedad, 11/11/2026; el banco se acorta 0,35 m por ese lado); el otro sigue pasado el extremo derecho del banco
-  [r2(X_PUERTA + 2.18), r2(W + 0.3)],
-  [15.9, r2(W + 0.75)],
 ];
 /**
- * frontal B a la izquierda de la puerta de entrada, sin solera (propiedad, 11/11/2026): empotrados en el borde de grava,
- * a 0,30 m de la fachada, cada ≈2,5–2,8 m; libres del paseo de la puerta del baño y de la tinaja de la entrada.
+ * fachada de la entrada (frontal B), alineados a 0,30 m de la fachada y con el mismo paso (propiedad, 22/12/2026): el primero a
+ * 0,75 m de la esquina del algarrobo, los dos de la puerta a 0,10 m de cada lado del hueco (1,10 m sin luz delante de la puerta),
+ * tres tramos iguales entre la esquina y la puerta y el mismo paso hacia el cuarto técnico. En obra: 0,75 · 2,93 · 5,12 · 7,30
+ * desde la esquina, puerta, 8,40 · 10,58 · 12,76 (con los 7,40 m de pared medidos; en el modelo la pared mide 7,23 m). El de 14,94 se
+ * quita: caería delante de la puerta de cristal del baño.
  */
-const CONTORNO_GRAVA: Vec2[] = [0.7, 3.4, 6.2, 8.75].map((x) => [x, r2(W + 0.3)] as Vec2);
+const ENTRADA_PASO = (L - 0.75 - (CR_PUERTA_X + CR_PUERTA_ANCHO + 0.1)) / 3;
+const ENTRADA_SUELO: Vec2[] = [
+  ...[0, 1, 2, 3].map((k) => r2(L - 0.75 - k * ENTRADA_PASO)),
+  // hacia el cuarto técnico, tres: el cuarto caería delante de la puerta de cristal del baño (de 1,55 a 2,25 m)
+  ...[0, 1, 2].map((k) => r2(CR_PUERTA_X - 0.1 - k * ENTRADA_PASO)),
+].map((x) => [x, r2(W + 0.3)] as Vec2);
 const lp = (id: string, label: string, zone: string, kind: LightPoint['kind'], c: Vec2, z: number, watts: number, extra: Partial<LightPoint> = {}): LightPoint => ({ id, label, zone, kind, c, z: r2(z), watts, ...extra });
 const ALT_EL = r2(PB_EL + ALTELL);
 const LIGHTING: LightingPlan = {
@@ -593,7 +596,7 @@ const LIGHTING: LightingPlan = {
     }),
     // y por el contorno de la casa, cada ≈3 m sobre la solera, bañando la fachada
     ...CONTORNO_SUELO.map((c, i) => lp(`suelo-contorno-${i + 1}`, `Foco empotrable de suelo (${FOCO_SUELO})`, 'Contorno de la casa', 'empotrable-suelo', c, SOL_TOP, 5, { aim: 4.0 })),
-    ...CONTORNO_GRAVA.map((c, i) => lp(`suelo-grava-${i + 1}`, `Foco empotrable de suelo en la grava (${FOCO_SUELO})`, 'Contorno de la casa', 'empotrable-suelo', c, 0, 5, { aim: 4.0 })),
+    ...ENTRADA_SUELO.map((c, i) => lp(`suelo-entrada-${i + 1}`, `Foco empotrable de suelo, fachada de la entrada (${FOCO_SUELO})`, 'Contorno de la casa', 'empotrable-suelo', c, c[0] >= CR_PUERTA_X - 0.2 ? SOL_TOP : 0, 5, { aim: 4.0 })),
     ...SITE_REFORMA.trees.filter((t) => t.id === 'olivo-cristalera').map((t) => lp(`pin-${t.id}`, 'Foco de pincho al olivo', 'Olivos', 'pincho-arbol', [r2(t.c[0] - 0.7), r2(t.c[1] - 0.5)], 0.23, 5, { aim: (t.h ?? 5) * 0.7 })),
     ...OLIVOS_LUZ.map((c, i) => lp(`pin-olivo-${i + 1}`, 'Foco de pincho al olivo', 'Olivos', 'pincho-arbol', [r2(c[0] - 0.8), r2(c[1] - 0.4)], 0.05, 5, { aim: 3.2 })),
     // camino y entrada
@@ -630,7 +633,7 @@ const outdoor: Outdoor = {
     },
     {
       id: 'solera-sol-invierno', label: 'Solera de la entrada (sol de invierno)', rect: SOL_INV, joints: 2.2, top: SOL_TOP, status: 'confirmado',
-      note: 'Indicación de la propiedad: a la derecha de la puerta de entrada, mirando la fachada, una pequeña zona de solera con un banco de obra pegado a la pared para tomar el sol en la época de frío. El frontal B mira al sur-suroeste: en invierno recibe sol casi todo el día y el muro de 0,60 m guarda calor. Alargada el 17/12/2026 (propiedad) hasta el acceso a 8 m del plano R11: empieza en 8,10 m y sirve a las dos posiciones de la puerta. De cemento claro, como la solera en L, delante de la puerta de entrada (un solo escalón de 0,18 m hasta el interior), unida al paseo y continua con el tramo del algarrobo (propiedad: «la solera delantera la juntaría con la del algarrobo»). Decidida (propiedad, 11/11/2026): ≈2 m de fondo, desde el algarrobo hasta la puerta de entrada (antes se proponían 2,40 m); medida aproximada.',
+      note: 'Indicación de la propiedad: a la derecha de la puerta de entrada, mirando la fachada, una pequeña zona de solera para tomar el sol en la época de frío (el banco de obra pegado a la pared se quita, propiedad 22/12/2026). El frontal B mira al sur-suroeste: en invierno recibe sol casi todo el día y el muro de 0,60 m guarda calor. Alargada el 17/12/2026 (propiedad) hasta el acceso a 8 m del plano R11: empieza en 8,10 m y sirve a las dos posiciones de la puerta. De cemento claro, como la solera en L, delante de la puerta de entrada (un solo escalón de 0,18 m hasta el interior), unida al paseo y continua con el tramo del algarrobo (propiedad: «la solera delantera la juntaría con la del algarrobo»). Decidida (propiedad, 11/11/2026): ≈2 m de fondo, desde el algarrobo hasta la puerta de entrada (antes se proponían 2,40 m); medida aproximada.',
     },
     // escalera de la cristalera: peldaños intermedios entre la solera y el terreno (con 0,18 m, uno: dos contrahuellas de 0,09 m)
     ...(() => {
@@ -709,7 +712,7 @@ const outdoor: Outdoor = {
     ...[r2(X_PUERTA - 0.5), r2(X_PUERTA + 1.2 + 0.5)].map((x, i) => f({ id: `maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: ['altell', 'completa', 'pasarela', 'central'] }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada; se puede quitar.' })),
     ...[r2(X_PUERTA - 0.3), r2(X_PUERTA + 1.2 + 0.3)].map((x, i) => f({ id: `aplique-entrada-${i + 1}`, onlyIf: { plantaAlta: ['altell', 'completa', 'pasarela', 'central'] }, type: 'aplique', label: 'Aplique exterior (propuesta)', roomId: 'exterior', x, y: r2(W + 0.07), w: 0.14, d: 0.14, h: 2.25, rot: 0, status: 'propuesto', note: 'Luz cálida a ambos lados de la entrada (propuesta; ubicación y modelo por decidir).' })),
     // con el acceso a 8 m del plano R11, las tinajas y los apliques acompañan a esa puerta (de 8,30 a 9,55 m)
-    ...[r2(CR_PUERTA_X - 0.5), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 0.5)].map((x, i) => f({ id: `cr-maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada a 8 m (plano R11); se puede quitar.' })),
+    ...[r2(CR_PUERTA_X - 0.8), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 0.8)].map((x, i) => f({ id: `cr-maceta-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'maceta', label: 'Tinaja de barro con olivo (decoración propuesta)', roomId: 'exterior', x, y: r2(W + 0.45), w: 0.62, d: 0.62, h: 1.55, rot: 0, status: 'propuesto', note: 'Decoración propuesta junto a la puerta de entrada a 8 m (plano R11); se puede quitar.' })),
     ...[r2(CR_PUERTA_X - 0.3), r2(CR_PUERTA_X + CR_PUERTA_ANCHO + 0.3)].map((x, i) => f({ id: `cr-aplique-entrada-${i + 1}`, onlyIf: { plantaAlta: 'caracol' }, type: 'aplique', label: 'Aplique exterior (propuesta)', roomId: 'exterior', x, y: r2(W + 0.07), w: 0.14, d: 0.14, h: 2.25, rot: 0, status: 'propuesto', note: 'Luz cálida a ambos lados de la entrada a 8 m (propuesta; ubicación y modelo por decidir).' })),
     // mesa de trabajo del cuarto técnico (propiedad, 18/12): HBM Premium de 8 piezas, negro mate; 227,6 × 45,8 × 193,9 cm
     // según las fichas de distribuidores; contra el lateral exterior, en el rincón del frontal B, lejos de la puerta
@@ -718,9 +721,7 @@ const outdoor: Outdoor = {
       x: r2(CT_X0 + 0.3 + 0.229), y: r2(W - 0.3 - 0.05 - 1.138), w: 2.28, d: 0.46, h: 1.94, rot: 90, status: 'propuesto', color: '#1d1d1b',
       note: 'Elegida por la propiedad (18/12): sistema de taller HBM Premium de 8 piezas en negro mate (hbm-machines.com). Medidas generales según las fichas de distribuidores (no se pudo abrir la página del fabricante): 227,6 cm de ancho × 45,8 cm de fondo × 193,9 cm de alto; banco de trabajo de ≈87 cm de alto; armarios bajos de puertas y de cajones y paneles perforados encima. Comprobar las medidas en la ficha antes de comprar. Contra el lateral exterior del cuarto, en el rincón del frontal B, con 5 cm de holgura a la esquina: deja ≈1,80 m de paso libre y no choca con la puerta, que está en el otro extremo del lateral. Sin precio ni compra registrados.',
     }),
-    // banco de obra contra el frontal B en la solera del sol de invierno (propiedad)
-    f({ id: 'banco-sol', type: 'banco', label: 'Banco de obra al sol (frontal B)', roomId: 'exterior', x: r2((X_PUERTA + 2.35 + 15.6) / 2), y: r2(W + 0.23), w: r2(15.6 - X_PUERTA - 2.35), d: 0.46, h: 0.45, rot: 0, status: 'propuesto',
-      note: 'Banco corrido de obra encalado, pegado a la fachada de la entrada, con asiento de 0,45 m de fondo y alto y remate de piedra o terracota; para tomar el sol de invierno (indicación de la propiedad). Deja libre la tinaja junto a la puerta y, entre ambos, el foco empotrado de suelo (el banco se acorta 0,35 m por ese lado, propiedad 11/11/2026).' }),
+    // sin banco de obra en la fachada de la entrada (propiedad, 22/12/2026)
     // propuesta de mobiliario (02/11/2026): rincón de estar en el porche, delante del muro ciego del baño y la escalera
     f({ id: 'sofa-porche', type: 'sofa', label: 'Sofá de obra con colchonetas de exterior (propuesta)', roomId: 'exterior', x: 5.6, y: -0.48, w: 2.6, d: 0.8, h: 0.75, rot: 180, status: 'propuesto', note: 'Propuesta de mobiliario (02/11/2026): pieza orientativa, se puede quitar o mover. Banco-sofá de obra encalado contra la fachada, a la sombra del porche.' }),
     f({ id: 'mesa-baja-porche', type: 'mesa-centro', label: 'Mesa baja de exterior (propuesta)', roomId: 'exterior', x: 5.6, y: -1.5, w: 1.0, d: 0.6, h: 0.4, rot: 0, status: 'propuesto', color: '#8d5c3c', note: 'Propuesta de mobiliario (02/11/2026): pieza orientativa, se puede quitar o mover.' }),

@@ -606,10 +606,8 @@ describe('Casa Vinallop · vistas, propuestas y mobiliario', () => {
     expect(sol.top).toBe(0.18);
     expect(layout.levels.find((l) => l.id === 'pb')!.elevation - sol.top!).toBeCloseTo(0.18, 5);
     expect(o.pavements.filter((p) => p.id.startsWith('solera')).every((p) => p.top === 0.18)).toBe(true);
-    const banco = o.furniture.find((f) => f.id === 'banco-sol')!;
-    expect(banco.y - banco.d / 2).toBeCloseTo(layout.bounds.maxY, 5);
-    expect(banco.x - banco.w / 2).toBeGreaterThanOrEqual(pe.offset + 0.15 + pe.width);
-    expect(banco.x + banco.w / 2).toBeLessThanOrEqual(sol.rect[2]);
+    // sin banco de obra en la fachada de la entrada (propiedad, 22/12/2026)
+    expect(o.furniture.some((f) => f.id === 'banco-sol')).toBe(false);
     // el porche cubre toda la solera del frontal A, hasta el dormitorio
     const por = o.porches![0];
     expect(por.rect[0]).toBe(layout.bounds.minX);
