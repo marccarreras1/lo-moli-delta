@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AVISO, APP_VERSION, detectExport, exportGlb, exportJson, exportPng, exportSvg, exportBathSvg, exportElevationsSvg, exportSheetSet, exportPlansPdf, type ExportMode } from './export/export';
+import { AVISO, APP_VERSION, detectExport, exportGlb, exportJson, exportPng, exportSvg, exportBathSvg, exportElevationsSvg, exportSheetSet, exportPlansPdf, exportPlansA3Pdf, type ExportMode } from './export/export';
 import { useRefs } from './refs/db';
 import { useModel } from './state/derived';
 import { BASE_ID, SECTIONS, serializeConfig, useStore, variantLabel, type ViewTab } from './state/store';
@@ -14,6 +14,7 @@ import { ControlPanel } from './ui/ControlPanel';
 import { ConfirmButton } from './ui/controls';
 import { Icon } from './ui/icons';
 import { InfoDialog } from './ui/InfoDialog';
+import { FotoOverlay } from './ui/FotoOverlay';
 import { PhotoPanel } from './ui/PhotoPanel';
 import { SolPanel } from './ui/SolPanel';
 import { useSolar } from './model/solar';
@@ -81,6 +82,8 @@ export default function App() {
   const [viewerKey, setViewerKey] = useState(0);
   const [fitNonce, setFitNonce] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
+  // pantalla completa «propia» para los navegadores que no la permiten en un elemento (iPhone): ocupa toda la ventana
+  const [pseudoFs, setPseudoFs] = useState(false);
   const viewportRef = useRef<HTMLElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
   const loadRefs = useRefs((s) => s.load);
@@ -157,6 +160,9 @@ export default function App() {
       } else if (kind === 'glb') {
         setToast({ text: 'Preparando el modelo 3D…' });
         await exportGlb(project.name, variant.name);
+      } else if (kind === 'pdf-a3') {
+        setToast({ text: 'Preparando los planos A3…' });
+        await exportPlansA3Pdf(layout, variantLabel(variant), variant.finishes);
       } else if (kind === 'pdf') {
         setToast({ text: 'Preparando el PDF de planos…' });
         await exportPlansPdf(layout, variant.name, variant.finishes);
@@ -165,16 +171,25 @@ export default function App() {
       else if (kind === 'juego') await exportSheetSet(layout, variant.name, variant.finishes);
       else if (kind === 'svg') await exportSvg(layout, { showDims: true, showAreas: true, showFurniture: visual.showFurniture, showLabels: true, issues, openFractions: {}, levelId: visual.levelId }, variant.name);
       else await exportJson(serializeConfig(useStore.getState()), project.name, variant.name);
-      setToast({ text: kind.startsWith('png') ? 'Imagen exportada.' : kind === 'glb' ? 'Modelo 3D exportado (GLB dentro de un ZIP).' : kind === 'pdf' ? 'Planos exportados en PDF.' : kind === 'alzados' ? 'Alzados exportados (cuatro SVG en un ZIP).' : kind === 'juego' ? 'Juego de planos exportado (plantas y alzados en SVG, en un ZIP).' : kind === 'svg' || kind === 'bano' ? 'Plano exportado.' : 'Configuración exportada.' });
+      setToast({ text: kind.startsWith('png') ? 'Imagen exportada.' : kind === 'glb' ? 'Modelo 3D exportado (GLB dentro de un ZIP).' : kind === 'pdf' || kind === 'pdf-a3' ? 'Planos exportados en PDF.' : kind === 'alzados' ? 'Alzados exportados (cuatro SVG en un ZIP).' : kind === 'juego' ? 'Juego de planos exportado (plantas y alzados en SVG, en un ZIP).' : kind === 'svg' || kind === 'bano' ? 'Plano exportado.' : 'Configuración exportada.' });
     } catch (e) {
       setToast({ text: e instanceof Error ? e.message : 'No se pudo exportar.', error: true });
     }
   };
 
   const toggleFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void viewportRef.current?.requestFullscreen?.().catch(() => setToast({ text: 'El navegador no permite la pantalla completa.', error: true }));
+    if (pseudoFs) { setPseudoFs(false); return; }
+    if (document.fullscreenElement) { void document.exitFullscreen(); return; }
+    const el = viewportRef.current;
+    if (el?.requestFullscreen && document.fullscreenEnabled !== false) void el.requestFullscreen().catch(() => setPseudoFs(true));
+    else setPseudoFs(true);
   };
+  useEffect(() => {
+    if (!pseudoFs) return;
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setPseudoFs(false); };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [pseudoFs]);
 
   const panel = <ControlPanel onOpenInfo={() => setDialog('info')} onOpenRefs={() => setDialog('refs')} />;
   // sin visor 3D solo hay plano: la ayuda es la del plano, nunca la de navegación 3D
@@ -183,7 +198,7 @@ export default function App() {
   const views = project.views ?? [];
 
   return (
-    <div className={`app tab-${tab} sec-${visual.section}${mobile ? ' is-mobile' : ''}${tablet ? ' is-tablet' : ''}${presenting ? ' presenting' : ''}${mandos !== 'normal' ? ` ui-${mandos}` : ''}`}>
+    <div className={`app tab-${tab} sec-${visual.section}${mobile ? ' is-mobile' : ''}${tablet ? ' is-tablet' : ''}${presenting ? ' presenting' : ''}${mandos !== 'normal' ? ` ui-${mandos}` : ''}${pseudoFs ? ' pseudo-fs' : ''}`}>
       <header className="topbar">
         <div className="brand">
           <img className="brand-logo" src={logoSrc ?? logoLoMoli} alt="Lo Molí · Delta" />
@@ -235,6 +250,7 @@ export default function App() {
                     <hr />
                   </>
                 )}
+                <button type="button" role="menuitem" onClick={() => { setMenu(null); setVisual('section', 'referencias'); }} data-action="ver-renders">Ver los renders</button>
                 <button type="button" role="menuitem" onClick={() => { setMenu(null); setDialog('refs'); }}>Referencias ({refsCount})</button>
                 <button type="button" role="menuitem" onClick={() => { setMenu(null); setDialog('info'); }}>Medidas y documentación</button>
                 <button type="button" role="menuitem" onClick={() => { setMenu(null); importRef.current?.click(); }} data-action="import-json">Importar configuración…</button>
@@ -372,6 +388,7 @@ export default function App() {
                 </div>
               </div>
               <div className="overlay-tr" role="toolbar" aria-label="Encuadre">
+                {mobile && <button type="button" className={`tool${fullscreen || pseudoFs ? ' active' : ''}`} onClick={toggleFullscreen} aria-label={fullscreen || pseudoFs ? 'Salir de pantalla completa' : 'Pantalla completa'} title="Pantalla completa" data-action="fullscreen"><Icon name={fullscreen || pseudoFs ? 'exitFullscreen' : 'fullscreen'} /></button>}
                 {mobile && threeVisible && (
                   <button type="button" className="tool ui-cycle" onClick={() => setVisual('mandos', mandos === 'normal' ? 'compactos' : 'ocultos')}
                     aria-label={mandos === 'normal' ? 'Mandos compactos' : 'Ocultar los mandos'} title={mandos === 'normal' ? 'Mandos compactos' : 'Ocultar los mandos'} data-action="mandos">
@@ -380,14 +397,14 @@ export default function App() {
                 )}
                 {tab !== 'interior' && <button type="button" className="tool" onClick={() => (planVisible && tab === 'plantas' ? setFitNonce((n) => n + 1) : useStore.getState().requestCamera('encajar'))} aria-label="Encajar toda la casa" title="Encajar toda la casa" data-action="fit"><Icon name="fit" /></button>}
                 {threeVisible && ready && tab === 'exterior' && <button type="button" className="tool tool-text" onClick={() => useStore.getState().requestCamera('cenital')} title="Vista cenital (desde arriba) y vuelta a la vista inclinada" data-action="cenital">Cenital</button>}
-                {threeVisible && ready && <button type="button" className="tool" onClick={() => useStore.getState().requestCamera('zoom:1.4')} aria-label="Acercar" title="Acercar (también con la rueda o pellizcando)" data-action="zoom-in"><Icon name="plus" /></button>}
-                {threeVisible && ready && <button type="button" className="tool" onClick={() => useStore.getState().requestCamera('zoom:0.714')} aria-label="Alejar" title="Alejar" data-action="zoom-out"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden><path d="M4 10h12" /></svg></button>}
+                {threeVisible && ready && !mobile && <button type="button" className="tool" onClick={() => useStore.getState().requestCamera('zoom:1.4')} aria-label="Acercar" title="Acercar (también con la rueda o pellizcando)" data-action="zoom-in"><Icon name="plus" /></button>}
+                {threeVisible && ready && !mobile && <button type="button" className="tool" onClick={() => useStore.getState().requestCamera('zoom:0.714')} aria-label="Alejar" title="Alejar" data-action="zoom-out"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden><path d="M4 10h12" /></svg></button>}
                 <button type="button" className="tool" onClick={() => { useStore.getState().resetView(); setFitNonce((n) => n + 1); }} aria-label="Restablecer vista" title="Restablecer vista (no borra cambios)" data-action="reset-view"><Icon name="reset" /></button>
                 {threeVisible && ready && !mobile && <button type="button" className={`tool tool-text${compare ? ' active' : ''}`} onClick={() => setCompare((c) => (c ? null : 'q:ventanal'))} aria-pressed={!!compare} title="Comparar variantes en dos vistas sincronizadas" data-action="compare">A|B</button>}
                 {threeVisible && ready && <button type="button" className={`tool tool-text${tape.on ? ' active' : ''}`} onClick={tape.toggle} aria-pressed={tape.on} title="Cinta métrica: dos clics sobre el modelo" data-action="tape">Medir</button>}
                 {threeVisible && ready && tab !== 'plantas' && <button type="button" className={`tool tool-text${solActive ? ' active' : ''}`} onClick={() => useSolar.getState().set({ active: !solActive, ...(solActive ? {} : { ahora: true }) })} aria-pressed={solActive} title="Sol real: el del momento en que miras, o el día y la hora que elijas" data-action="sol">Sol</button>}
                 {threeVisible && ready && tab !== 'plantas' && <button type="button" className={`tool${photo ? ' active' : ''}`} onClick={() => setPhoto((p) => !p)} aria-label="Modo fotografía" title="Modo fotografía (trazado de rayos)" data-action="photo-mode"><Icon name="image" /></button>}
-                <button type="button" className="tool" onClick={toggleFullscreen} aria-label={fullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'} title="Pantalla completa"><Icon name={fullscreen ? 'exitFullscreen' : 'fullscreen'} /></button>
+                {!mobile && <button type="button" className="tool" onClick={toggleFullscreen} aria-label={fullscreen || pseudoFs ? 'Salir de pantalla completa' : 'Pantalla completa'} title="Pantalla completa" data-action="fullscreen"><Icon name={fullscreen || pseudoFs ? 'exitFullscreen' : 'fullscreen'} /></button>}
               </div>
               {mandos === 'ocultos' && (
                 <button type="button" className="ui-restore" onClick={() => setVisual('mandos', 'normal')} aria-label="Mostrar los mandos" title="Mostrar los mandos" data-action="mandos-mostrar">
@@ -417,6 +434,7 @@ export default function App() {
               )}
               {tab === 'interior' && threeVisible && !presenting && <WalkPad rooms={layout.rooms.map((r) => ({ id: r.id, name: r.name }))} bottom={bottomInset + 12} />}
               {roomName && <div className="room-toast" role="status">{roomName}</div>}
+              {threeVisible && !tape.on && <FotoOverlay bottom={bottomInset + 16} />}
               {photo && threeVisible && ready && <PhotoPanel projectName={project.name} variantName={variantLabel(variant)} viewLabel={camLabel || viewTitle} onClose={() => setPhoto(false)} />}
               {!visual.helpDismissed && !(mobile && (sheetH > 80 || sideW > 0)) && (
                 <div className="help" style={{ bottom: bottomInset + (mobile ? 12 : 36) }} role="note">
@@ -430,7 +448,7 @@ export default function App() {
         </main>
       </div>
 
-      {mobile && !presenting && visual.section === 'visor' && mandos !== 'ocultos' && <BottomSheet onHeight={setSheetH} onSide={setSideW}>{panel}</BottomSheet>}
+      {mobile && !presenting && !pseudoFs && visual.section === 'visor' && mandos !== 'ocultos' && <BottomSheet onHeight={setSheetH} onSide={setSideW}>{panel}</BottomSheet>}
       {presenting && <Presentation views={views} current={lastPreset} onExit={() => setVisual('presentation', false)} />}
       {dialog === 'info' && <InfoDialog onClose={() => setDialog(null)} />}
       {(dialog === 'refs' || dialog === 'refs-add') && <ReferencesDialog autoPick={dialog === 'refs-add'} onClose={() => setDialog(null)} />}
@@ -463,11 +481,12 @@ function EmptyState({ refsCount, onAdd, onRefs, onTest }: { refsCount: number; o
   );
 }
 
-type ExportKind = 'png' | 'png-alta' | 'glb' | 'pdf' | 'svg' | 'bano' | 'alzados' | 'juego' | 'json';
+type ExportKind = 'png' | 'png-alta' | 'glb' | 'pdf' | 'pdf-a3' | 'svg' | 'bano' | 'alzados' | 'juego' | 'json';
 
 function ExportItems({ threeReady, empty, onExport }: { threeReady: boolean; empty: boolean; onExport: (k: ExportKind) => void }) {
   return (
     <>
+      <button type="button" role="menuitem" disabled={empty} onClick={() => onExport('pdf-a3')} data-action="export-pdf-a3">Planos A3 para imprimir: plantas, cotas y alzados (1:75)</button>
       <button type="button" role="menuitem" disabled={empty} onClick={() => onExport('pdf')} data-action="export-pdf">Planos en PDF: plantas, alzados y baño (1:50)</button>
       <button type="button" role="menuitem" disabled={!threeReady} onClick={() => onExport('png')} data-action="export-png">Imagen PNG de la vista</button>
       <button type="button" role="menuitem" disabled={!threeReady} onClick={() => onExport('png-alta')} data-action="export-png-hq">Imagen de alta resolución (×3)</button>

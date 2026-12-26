@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "fecha": "2026-12-26",
+ "renders": [
+  {
+   "id": "v01-exterior",
+   "src": "./renders/v01-exterior.jpg",
+   "titulo": "Exterior a tres cuartos",
+   "w": 1120,
+   "h": 795,
+   "vista": "v01-exterior",
+   "grupo": "exterior"
+  },
+  {
+   "id": "v02-fachada-delantera",
+   "src": "./renders/v02-fachada-delantera.jpg",
+   "titulo": "Fachada delantera (frontal B)",
+   "w": 1120,
+   "h": 795,
+   "vista": "v02-fachada-delantera",
+   "grupo": "exterior"
+  },
+  {
+   "id": "v02b-fachada-a",
+   "src": "./renders/v02b-fachada-a.jpg",
+   "titulo": "Fachada A y ventanal",
+   "w": 1120,
+   "h": 795,
+   "vista": "v02b-fachada-a",
+   "grupo": "exterior"
+  },
+  {
+   "id": "v03-entrada",
+   "src": "./renders/v03-entrada.jpg",
+   "titulo": "Entrada y puerta de madera",
+   "w": 1120,
+   "h": 795,
+   "vista": "v03-entrada",
+   "grupo": "exterior"
+  },
+  {
+   "id": "v03b-cadena-lluvia",
+   "src": "./renders/v03b-cadena-lluvia.jpg",
+   "titulo": "Cadena de lluvia de tejas (frontal B)",
+   "w": 1120,
+   "h": 795,
+   "vista": "v03b-cadena-lluvia",
+   "grupo": "exterior"
+  },
+  {
+   "id": "v04b-porche-estar",
+   "src": "./renders/v04b-porche-estar.jpg",
+   "titulo": "Porche: rincón de estar (propuesta de mobiliario)",
+   "w": 1120,
+   "h": 795,
+   "vista": "v04b-porche-estar",
+   "grupo": "exterior"
+  },
+  {
+   "id": "v06-desde-comedor",
+   "src": "./renders/v06-desde-comedor.jpg",
+   "titulo": "La casa desde el comedor exterior",
+   "w": 1120,
+   "h": 795,
+   "vista": "v06-desde-comedor",
+   "grupo": "exterior"
+  },
+  {
+   "id": "v06b-deposito",
+   "src": "./renders/v06b-deposito.jpg",
+   "titulo": "Cuarto técnico y depósito de agua",
+   "w": 1120,
+   "h": 795,
+   "vista": "v06b-deposito",
+   "grupo": "exterior"
+  },
+  {
+   "id": "cr-01-comedor",
+   "src": "./renders/cr-01-comedor.jpg",
+   "titulo": "Comedor, caracol y cocina (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-01-comedor",
+   "grupo": "interior"
+  },
+  {
+   "id": "cr-02-cocina",
+   "src": "./renders/cr-02-cocina.jpg",
+   "titulo": "Cocina y vinoteca (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-02-cocina",
+   "grupo": "interior"
+  },
+  {
+   "id": "cr-03-caracol",
+   "src": "./renders/cr-03-caracol.jpg",
+   "titulo": "El caracol y la pasarela (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-03-caracol",
+   "grupo": "interior"
+  },
+  {
+   "id": "cr-04-entrada",
+   "src": "./renders/cr-04-entrada.jpg",
+   "titulo": "Desde el acceso (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-04-entrada",
+   "grupo": "interior"
+  },
+  {
+   "id": "cr-05-suite",
+   "src": "./renders/cr-05-suite.jpg",
+   "titulo": "Suite y pasarela (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-05-suite",
+   "grupo": "interior"
+  },
+  {
+   "id": "cr-06-pasarela",
+   "src": "./renders/cr-06-pasarela.jpg",
+   "titulo": "Desde el pasillo alto (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-06-pasarela",
+   "grupo": "interior"
+  },
+  {
+   "id": "cr-08-dormitorio-2",
+   "src": "./renders/cr-08-dormitorio-2.jpg",
+   "titulo": "Dormitorio 2 (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-08-dormitorio-2",
+   "grupo": "interior"
+  },
+  {
+   "id": "cr-09-bano-bajo",
+   "src": "./renders/cr-09-bano-bajo.jpg",
+   "titulo": "Baño de abajo con la puerta de cristal (R11)",
+   "w": 1120,
+   "h": 795,
+   "vista": "cr-09-bano-bajo",
+   "grupo": "interior"
+  },
+  {
+   "id": "v07-salon-ventanal",
+   "src": "./renders/v07-salon-ventanal.jpg",
+   "titulo": "Salón: sofá de obra y ventanal",
+   "w": 1120,
+   "h": 795,
+   "vista": "v07-salon-ventanal",
+   "grupo": "interior"
+  },
+  {
+   "id": "v07b-fuego",
+   "src": "./renders/v07b-fuego.jpg",
+   "titulo": "Rincón de la cristalera (estufa, chimenea o comedor)",
+   "w": 1120,
+   "h": 795,
+   "vista": "v07b-fuego",
+   "grupo": "interior"
+  }
+ ]
+}

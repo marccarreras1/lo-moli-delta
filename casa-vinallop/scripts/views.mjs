@@ -17,6 +17,8 @@ const options = JSON.parse((args.find((a) => a.startsWith('--opciones=')) ?? '--
 const suffix = (args.find((a) => a.startsWith('--sufijo=')) ?? '--sufijo=').split('=')[1];
 const calidad = (args.find((a) => a.startsWith('--calidad=')) ?? '--calidad=alta').split('=')[1];
 const model = (args.find((a) => a.startsWith('--modelo=')) ?? '--modelo=vinallop').split('=')[1];
+// --limpio: sin la interfaz del visor (botones, títulos, mandos), solo la imagen del modelo
+const limpio = args.includes('--limpio');
 
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { /* ya detenido */ } };
@@ -66,7 +68,10 @@ for (const [id, tab] of ids) {
   // con el renderizado por software el bucle continuo no deja capturar: se congela el último fotograma
   await page.evaluate(() => window.__visor?.setFrameloop?.('never'));
   await page.waitForTimeout(800);
-  await page.screenshot({ path: `${OUT}${id}${suffix ? `-${suffix}` : ''}.png` });
+  if (limpio) {
+    await page.addStyleTag({ content: '.overlay-tl,.overlay-tr,.overlay-br,.walk-pad,.help,.aviso,.room-toast,.ui-restore,.label3d,.html-label{display:none!important}' });
+    await page.locator('main.viewport').screenshot({ path: `${OUT}${id}${suffix ? `-${suffix}` : ''}.png` });
+  } else await page.screenshot({ path: `${OUT}${id}${suffix ? `-${suffix}` : ''}.png` });
   await page.evaluate(() => window.__visor?.setFrameloop?.('always'));
   console.log('✔', id);
 }

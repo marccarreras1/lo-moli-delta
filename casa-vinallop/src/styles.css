@@ -579,3 +579,25 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em;
 .memoria-page table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .memoria-page th, .memoria-page td { border: 1px solid rgba(127,127,127,.3); padding: 6px 8px; text-align: left; vertical-align: top; }
 .memoria-page th { background: rgba(127,127,127,.1); }
+
+/* pantalla completa propia (iPhone y navegadores sin pantalla completa de elemento): el visor ocupa toda la ventana */
+.app.pseudo-fs .topbar, .app.pseudo-fs .sectionbar-wrap, .app.pseudo-fs .overlay-tl .view-status, .app.pseudo-fs .aviso, .app.pseudo-fs .help { display: none !important; }
+.app.pseudo-fs .viewport { position: fixed; inset: 0; z-index: 50; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.app.pseudo-fs .overlay-tr { top: calc(env(safe-area-inset-top) + 8px); max-height: calc(100% - 24px); overflow-y: auto; }
+
+/* foto de la obra superpuesta sobre el visor 3D */
+.foto-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 3; }
+.foto-overlay-card { left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 24px)); display: flex; flex-direction: column; gap: 6px; z-index: 6; }
+.foto-overlay-t { font-size: 14px; }
+.foto-overlay-r { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.foto-overlay-r input { flex: 1; min-height: 32px; }
+
+/* visor de imágenes: toque para ver la imagen sola a pantalla completa */
+.ref-visor { touch-action: pan-y pinch-zoom; }
+.ref-visor img { cursor: zoom-in; }
+.ref-visor.solo { padding: 0; background: #000; }
+.ref-visor.solo img { max-height: 100dvh; max-width: 100vw; border-radius: 0; cursor: zoom-out; }
+.ref-visor.solo .ref-visor-bar { display: none; }
+.ref-visor-x { position: fixed; top: calc(env(safe-area-inset-top) + 10px); right: 10px; width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgb(0 0 0 / 0.45); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.renders-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.viewport:fullscreen .help, .viewport:fullscreen .overlay-tl .view-status { display: none; }

@@ -220,6 +220,34 @@ export async function exportPlansPdf(layout: Layout, variantName: string, finish
   await download(exportName('planos', layout.name, variantName, 'pdf'), doc!.output('blob'), 'application/pdf');
 }
 
+/**
+ * Juego para imprimir en A3 a 1:75: plantas, plantas acotadas y los cuatro alzados, cada lámina centrada en una
+ * hoja A3 apaisada (420 × 297 mm). Es el mismo juego que se prepara para la obra.
+ */
+export async function exportPlansA3Pdf(layout: Layout, variantName: string, finishes?: Record<string, string>) {
+  const [{ planSheetSvg }, { elevationSvg, FACADES }, { jsPDF }] = await Promise.all([import('../plan/sheets'), import('../plan/elevationSvg'), import('jspdf')]);
+  const o = { forExport: true, variantName, finishes, escala: 75 };
+  const levels = [...layout.levels].sort((a, b) => a.elevation - b.elevation);
+  const svgs = [
+    ...levels.map((l) => planSheetSvg(layout, l.id, o)),
+    ...levels.map((l) => planSheetSvg(layout, l.id, { ...o, cotas: true })),
+    ...FACADES.map((f) => elevationSvg(layout, f.id, o)),
+  ];
+  const A3 = { w: 420, h: 297 };
+  const doc = new jsPDF({ unit: 'mm', format: 'a3', orientation: 'landscape', compress: true });
+  for (const [k, svg] of svgs.entries()) {
+    const paper = svgPaper(svg);
+    const f = Math.min(1, (A3.w - 10) / paper.w, (A3.h - 10) / paper.h);
+    const w = paper.w * f;
+    const h = paper.h * f;
+    const png = await rasterSvg(svg, paper, Math.min(7.87, 6000 / Math.max(paper.w, paper.h)));
+    if (k) doc.addPage('a3', 'landscape');
+    doc.addImage(png, 'PNG', (A3.w - w) / 2, (A3.h - h) / 2, w, h, undefined, 'FAST');
+  }
+  doc.setProperties({ title: `${layout.name} · planos A3 1:75 · ${variantName}`, subject: AVISO, creator: `Estudio v${APP_VERSION}` });
+  await download(exportName('planos-A3-1-75', layout.name, variantName, 'pdf'), doc.output('blob'), 'application/pdf');
+}
+
 export async function exportBathSvg(layout: Layout, variantName: string) {
   const svg = bathPlanSvg(layout, { forExport: true });
   if (!svg) throw new Error('El proyecto no tiene baño.');
