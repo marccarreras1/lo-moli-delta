@@ -11,7 +11,7 @@ import { defaultPreset } from '../model/cameras';
 import { LEAF_OPTIONS, leafPose, SYSTEM_LABEL } from '../model/openings';
 import { overlayReady, useRefs } from '../refs/db';
 import { useModel } from '../state/derived';
-import { BASE_ID, useStore } from '../state/store';
+import { BASE_ID, useStore, variantLabel } from '../state/store';
 import { effectiveQuality } from '../viewer/qualityInfo';
 import { Advanced, ConfirmButton, NumberField, Section, Segmented, Select, Slider, StatusTag, Toggle } from './controls';
 import { Icon } from './icons';
@@ -57,7 +57,7 @@ function ProjectRow() {
       {!empty && (
         <>
           <Select label="Variante" id="variant" value={variant.id} onChange={selectVariant}
-            options={[{ value: BASE_ID, label: 'Base (sin cambios de diseño)' }, ...design.variants.map((v) => ({ value: v.id, label: v.name }))]} />
+            options={[{ value: BASE_ID, label: variantLabel(design.base) }, ...design.variants.map((v) => ({ value: v.id, label: v.name }))]} />
           <Advanced label="Gestionar variantes">
             <div className="row">
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre de la variante" aria-label="Nombre de la nueva variante" />

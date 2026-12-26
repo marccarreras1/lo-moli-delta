@@ -7,7 +7,7 @@
  */
 import { create } from 'zustand';
 import { PRESETS } from '../data/acabados';
-import { DEFAULT_OPTIONS, type DesignOptions, type FinishSlot, type RoofType } from '../data/types';
+import { DEFAULT_OPTIONS, type DesignOptions, type FinishSlot, type PlantaAlta, type RoofType } from '../data/types';
 import { LEAF_OPTIONS, normalizeLeaves } from '../model/openings';
 import type { FurnitureOverride, OpeningOverride, Variant } from '../model/resolve';
 
@@ -139,6 +139,12 @@ export const baseVariant = (): Variant => ({
 // propiedad (19/12/2026): renders y visor 3D arrancan en la versión de dos plantas (vinoteca y caracol, R11);
 // baseVariant() sigue siendo la casa de referencia de las pruebas
 const appBase = (): Variant => { const b = baseVariant(); b.options = { ...b.options, plantaAlta: 'caracol' }; return b; };
+/** nombre que se muestra de una variante: la base dice qué planta alta lleva (la app arranca con la de caracol, R11) */
+export const PLANTA_ALTA_LABEL: Record<PlantaAlta, string> = {
+  altell: 'altell (actual)', completa: 'planta completa', pasarela: 'hueco y pasarela', central: 'escalera central', caracol: 'vinoteca y caracol (R11)',
+};
+export const variantLabel = (v: Pick<Variant, 'id' | 'name' | 'options'>): string =>
+  v.id === BASE_ID ? `Base · ${PLANTA_ALTA_LABEL[v.options?.plantaAlta ?? 'altell'] ?? 'altell (actual)'}` : v.name;
 const emptyDesign = (): ProjectDesign => ({ base: appBase(), variants: [], activeId: BASE_ID });
 
 interface Store {

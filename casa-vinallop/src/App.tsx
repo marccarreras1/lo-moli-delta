@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { AVISO, APP_VERSION, detectExport, exportGlb, exportJson, exportPng, exportSvg, exportBathSvg, exportElevationsSvg, exportSheetSet, exportPlansPdf, type ExportMode } from './export/export';
 import { useRefs } from './refs/db';
 import { useModel } from './state/derived';
-import { SECTIONS, serializeConfig, useStore, type ViewTab } from './state/store';
+import { BASE_ID, SECTIONS, serializeConfig, useStore, variantLabel, type ViewTab } from './state/store';
 import { useLogo } from './ui/logo';
 import { tapeDistance, useTape } from './viewer/tapeStore';
 import logoLoMoli from './assets/logo-lo-moli.png';
@@ -367,7 +367,7 @@ export default function App() {
                 <div className="view-status" data-testid="view-status">
                   {project.isTest ? <span className="flag flag-test"><Icon name="alert" size={14} /> Modelo de prueba · ficticio</span> : <span className="flag">Casa Vinallop</span>}
                   {project.phase === 'actual' && <span className="flag flag-phase">Estado actual · interpretado de fotos</span>}
-                  <span className="flag">{variant.name === 'Base' ? 'Base' : `Variante: ${variant.name}`}</span>
+                  <span className="flag">{variant.id === BASE_ID ? variantLabel(variant) : `Variante: ${variant.name}`}</span>
                   {conflicts > 0 && <span className="flag flag-error"><Icon name="alert" size={14} /> {conflicts} conflicto{conflicts > 1 ? 's' : ''}</span>}
                 </div>
               </div>
@@ -417,7 +417,7 @@ export default function App() {
               )}
               {tab === 'interior' && threeVisible && !presenting && <WalkPad rooms={layout.rooms.map((r) => ({ id: r.id, name: r.name }))} bottom={bottomInset + 12} />}
               {roomName && <div className="room-toast" role="status">{roomName}</div>}
-              {photo && threeVisible && ready && <PhotoPanel projectName={project.name} variantName={variant.name} viewLabel={camLabel || viewTitle} onClose={() => setPhoto(false)} />}
+              {photo && threeVisible && ready && <PhotoPanel projectName={project.name} variantName={variantLabel(variant)} viewLabel={camLabel || viewTitle} onClose={() => setPhoto(false)} />}
               {!visual.helpDismissed && !(mobile && (sheetH > 80 || sideW > 0)) && (
                 <div className="help" style={{ bottom: bottomInset + (mobile ? 12 : 36) }} role="note">
                   <span>{help}</span>

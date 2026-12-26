@@ -138,3 +138,21 @@ Pendiente: qué lámina o membrana irá encima del Supermul en la terraza. Pedir
 4. **Revoltón terracota visto** en el techo de la casa, no bovedilla plana.
 5. **Tapar la coronación de los muros** cuando llueva, hasta hacer el cinturón.
 6. **Escalera al altell**: definir cómo será.
+7. **Pilares de las jambas del ventanal de 7 m** y la cimentación bajo ellas, antes de hacer el zuncho (ver la sección siguiente).
+8. **Relleno bajo la solera** con zahorra compactada por capas, no escombro, y **troncos del algarrobo y del olivo libres** de relleno.
+
+---
+
+## Comprobaciones de estructura pendientes (predimensionado orientativo)
+
+Cálculo aproximado preparado por la propiedad con ayuda de una IA (22/12/2026), con hipótesis propias: bloque de 6 N/mm², cubierta de ≈5 kN/m², vigas transversales. **Ningún técnico lo ha revisado. No sirve para construir:** sirve para preguntar al técnico que calcule y firme la estructura.
+
+| Elemento | Resultado orientativo | A comprobar |
+|---|---|---|
+| Muros largos de bloque de 20 cm | ≈0,32 N/mm² frente a ≈0,69 de capacidad estimada | Resistencia real del bloque y arriostramiento de los forjados |
+| Terreno bajo la zapata de ≈30 × 40 | ≈1,3–1,7 kg/cm² en servicio | Sin estudio geotécnico: quién la dimensionó y con qué dato |
+| Zuncho del ventanal de 7 m (40 × 70) | ≈400 kN·m en ELU; ≈15,6 cm² de armadura inferior (por ejemplo 5 Ø20) | Qué es exactamente el «triple armado» |
+| Flecha de ese zuncho | Puede llegar a 2–3 cm a largo plazo; el vidrio admite ≈1,5 cm (L/500) | Holgura de la carpintería, o más rigidez |
+| Jambas del ventanal | ≈16 t por jamba en servicio: el pilar en el hueco del bloque (≈15 × 13 cm, mortero) va justo | Pilar de hormigón armado en cada jamba y zapata ensanchada debajo |
+| Vigas de madera de la planta alta | ≈10 × 28–30 cm cada 60 cm (C24), luz ≈5,6 m | Escuadría, separación y anclaje al muro |
+| Cubierta de vigas y revoltón | Según las tablas del fabricante para ≈6 kN/m² | Ficha (autorización de uso) de la vigueta |
