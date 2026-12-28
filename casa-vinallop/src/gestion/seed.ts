@@ -678,6 +678,24 @@ export const SEGUIMIENTO_2026_12_21 = (): Seguimiento[] => [
     'Material de los muros (EXT-01). Mantener los sacos tapados y sobre palé por la lluvia.', ['140-mortero-m75', '132-acopio-piedra-bloque']),
 ];
 
+/** Seguimiento con las fotos de la obra del 28/12/2026 (propiedad: «Situación actual»). */
+export const SEGUIMIENTO_FECHA_1228 = '2026-12-28';
+const seg28 = (n: number, partida: string, estado: Seguimiento['estado'], texto: string, motivo: string, fotos: string[]): Seguimiento => ({
+  id: `seg-${SEGUIMIENTO_FECHA_1228}-${String(n).padStart(2, '0')}`, fecha: SEGUIMIENTO_FECHA_1228, texto, partida, motivo, estado, fotos: fotos.map((f) => `obra-${f}`),
+});
+export const SEGUIMIENTO_2026_12_28 = (): Seguimiento[] => [
+  seg28(1, EXTRAS_CODIGO, 'en curso', 'La fachada larga ya está a altura completa en todo su largo, con las esperas de pilar asomando en la coronación, el hueco de la puerta con su dintel y el zócalo de XPS por fuera.',
+    'Muros nuevos (EXT-01). Siguiente paso: pilares y cinturón. Hasta hormigonarlo, tapar la coronación si llueve; comprobar que el dintel de la puerta apoya al menos 20 cm a cada lado y que las esperas quedan aplomadas.', ['148-fachada-larga-esperas', '149-fachada-larga-andamio', '150-fachada-larga-sombra', '151-coronacion-muro']),
+  seg28(2, 'PEB-02', 'en curso', 'Tubo de saneamiento gris tendido en una zanja a lo largo del interior, con las bajantes verticales al fondo; todavía sin tapar.',
+    'Antes de taparlo: pendiente continua hacia la fosa (mínimo 2 %), cama y recubrimiento de arena sin piedras contra el tubo, registro en los cambios de dirección y prueba llenándolo de agua. Hacer fotos con el metro antes de enterrarlo y comprobar que las bajantes caen donde van los baños y la cocina del plano R11.', ['152-zanja-saneamiento', '153-saneamiento-desde-muro', '154-saneamiento-y-murete', '155-esquina-bajante']),
+  seg28(3, 'PAC-11', 'a comprobar', 'El interior sigue con el relleno de piedra y escombro sin nivelar ni compactar alrededor de la zanja.',
+    'Igual que el 21/12: compactar por tongadas y poner grava o zahorra y la lámina antes del aislamiento y la solera; no dejar bloque roto hueco bajo la solera.', ['152-zanja-saneamiento', '154-saneamiento-y-murete', '155-esquina-bajante']),
+  seg28(4, 'SOL-01', 'en curso', 'Murete perimetral de la solera exterior con placas de XPS por la cara interior; armadura de un pilar levantada junto al olivo y un tubo negro que entra por la esquina del murete.',
+    'Confirmar con el constructor qué es ese pilar (porche o pérgola) y que su posición coincide con el plano; y para qué es el tubo negro (agua desde el pozo, ZAN-01) y que quede enfundado bajo la solera, con su recorrido anotado.', ['156-solera-armadura-pilar', '157-solera-olivo-sierra', '158-murete-xps-olivo', '159-murete-xps-muros', '160-murete-algarrobo-podado', '161-murete-esquina-tubo']),
+  seg28(5, 'SOL-01', 'a comprobar', 'Sigue el escombro cerámico (mucho azulejo plano) contra los troncos del algarrobo y del olivo, y el algarrobo se ve muy podado.',
+    'Pendiente desde el 15/12: alcorque libre alrededor de los troncos (algarrobo Ø 3,10 m, olivo Ø 2,00 m) antes de hormigonar. El azulejo plano deja huecos y asienta: retirarlo o triturarlo y compactar. Confirmar qué se ha podado del algarrobo, que da la sombra del porche.', ['162-algarrobo-escombro', '163-escombro-azulejo', '160-murete-algarrobo-podado']),
+];
+
 /** Observación añadida después de la primera carga del seguimiento: alzado de 36 cm en curso. */
 export const SEGUIMIENTO_ALZADO_ID = `seg-${SEGUIMIENTO_FECHA}-10`;
 export const SEGUIMIENTO_DRON_ID = `seg-${SEGUIMIENTO_FECHA}-11`;
@@ -727,7 +745,7 @@ function fases(): Fase[] {
         estado: 'en curso',
         // previsión de fin indicada por la propiedad (22/10/2026)
         previstoFin: FASE1_FIN,
-        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08(), ...SEGUIMIENTO_2026_12_10(), ...SEGUIMIENTO_2026_12_15(), ...SEGUIMIENTO_2026_12_21()],
+        seguimiento: [...obs[FASE_PAC], ...SEGUIMIENTO_2026_11_11(), ...SEGUIMIENTO_2026_11_16(), ...SEGUIMIENTO_2026_11_20(), ...SEGUIMIENTO_2026_11_26(), ...SEGUIMIENTO_2026_11_27(), ...SEGUIMIENTO_2026_12_03(), ...SEGUIMIENTO_2026_12_08(), ...SEGUIMIENTO_2026_12_10(), ...SEGUIMIENTO_2026_12_15(), ...SEGUIMIENTO_2026_12_21(), ...SEGUIMIENTO_2026_12_28()],
       }),
     FASE2(),
     fase('f03', '3 · Preparación, protección y desmontajes', 'Retirada de cubiertas y demoliciones conforme al proyecto y secuencia técnica.',

@@ -52,6 +52,7 @@ GRUPOS = {
     'obra-1208': 'Situación de la obra (08/12/2026)',
     'obra-1215': 'Situación de la obra (15/12/2026)',
     'obra-1221': 'Situación de la obra (21/12/2026)',
+    'obra-1228': 'Situación de la obra (28/12/2026)',
 }
 
 # fotos sueltas: md5 del original (12 primeros caracteres) → (id, grupo, título)
@@ -239,6 +240,22 @@ FOTOS = {
     '498218ad02bd': ('obra-145-murete-esquina-olivo', 'obra-1221', 'Esquina del murete perimetral de bloque con el relleno dentro y el olivo'),
     'ad20edbb3c07': ('obra-146-poda-algarrobo', 'obra-1221', 'Ramas de la poda del algarrobo delante del murete'),
     'b5fe8a366aa6': ('obra-147-muros-altos-xps', 'obra-1221', 'Muros a altura completa en la esquina y zócalo de XPS en primer plano'),
+    'a6f68d7e3041': ('obra-148-fachada-larga-esperas', 'obra-1228', 'Fachada larga a altura completa con las esperas de pilar arriba, hueco de puerta con dintel y zócalo de XPS'),
+    '65d6821df8d4': ('obra-149-fachada-larga-andamio', 'obra-1228', 'Fachada larga desde la esquina de la caseta: muro terminado, andamio y solera de acceso'),
+    'bf4fd2434b77': ('obra-150-fachada-larga-sombra', 'obra-1228', 'Muro largo terminado visto desde el camino, con la puerta al fondo'),
+    '9aa65ded584c': ('obra-151-coronacion-muro', 'obra-1228', 'Coronación del muro largo con las esperas de pilar; acopio de material fuera'),
+    '117ca4eeb2d1': ('obra-152-zanja-saneamiento', 'obra-1228', 'Interior: zanja con el tubo de saneamiento a lo largo de la casa y las bajantes al fondo'),
+    '55d1bea545cf': ('obra-153-saneamiento-desde-muro', 'obra-1228', 'El tubo de saneamiento en la zanja visto desde lo alto del muro'),
+    '8f1aa25f2d14': ('obra-154-saneamiento-y-murete', 'obra-1228', 'Tubo de saneamiento en la zanja y murete de bloque con XPS a la derecha'),
+    'c9749424bd00': ('obra-155-esquina-bajante', 'obra-1228', 'Esquina interior con la bajante gris, tubo rojo corrugado, zócalo de XPS y una armadura en el suelo'),
+    '526467963d9d': ('obra-156-solera-armadura-pilar', 'obra-1228', 'Recinto de la solera exterior relleno de piedra y la armadura de un pilar junto al olivo'),
+    'c87eb71b68b7': ('obra-157-solera-olivo-sierra', 'obra-1228', 'Recinto de la solera exterior con el olivo y la sierra al fondo'),
+    '67434ac03b99': ('obra-158-murete-xps-olivo', 'obra-1228', 'Murete perimetral de bloque con XPS por dentro y el relleno hasta el olivo'),
+    '8b0a3e31de00': ('obra-159-murete-xps-muros', 'obra-1228', 'Murete perimetral con XPS y los muros de la casa detrás'),
+    'd65f0f4d87cb': ('obra-160-murete-algarrobo-podado', 'obra-1228', 'Esquina del murete con XPS y el tubo negro; al fondo, el algarrobo muy podado'),
+    'e3c7996a2658': ('obra-161-murete-esquina-tubo', 'obra-1228', 'La misma esquina del murete, más cerca, con el tubo negro entrando'),
+    'f63e6dd8d0b5': ('obra-162-algarrobo-escombro', 'obra-1228', 'Escombro cerámico bajo el algarrobo y junto al olivo, con el andamio de la caseta'),
+    'db3411c46029': ('obra-163-escombro-azulejo', 'obra-1228', 'Montón de azulejo y cerámica rota delante del olivo y de los muros'),
 }
 
 

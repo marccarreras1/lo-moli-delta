@@ -16,7 +16,8 @@
   "obra-1203": "Situación de la obra (03/12/2026)",
   "obra-1208": "Situación de la obra (08/12/2026)",
   "obra-1215": "Situación de la obra (15/12/2026)",
-  "obra-1221": "Situación de la obra (21/12/2026)"
+  "obra-1221": "Situación de la obra (21/12/2026)",
+  "obra-1228": "Situación de la obra (28/12/2026)"
  },
  "refs": {
   "01": {
@@ -1539,6 +1540,134 @@
    "h": 1800,
    "grupo": "obra-1221",
    "titulo": "Muros a altura completa en la esquina y zócalo de XPS en primer plano"
+  },
+  {
+   "id": "obra-148-fachada-larga-esperas",
+   "src": "referencias/obra-148-fachada-larga-esperas.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1228",
+   "titulo": "Fachada larga a altura completa con las esperas de pilar arriba, hueco de puerta con dintel y zócalo de XPS"
+  },
+  {
+   "id": "obra-149-fachada-larga-andamio",
+   "src": "referencias/obra-149-fachada-larga-andamio.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1228",
+   "titulo": "Fachada larga desde la esquina de la caseta: muro terminado, andamio y solera de acceso"
+  },
+  {
+   "id": "obra-150-fachada-larga-sombra",
+   "src": "referencias/obra-150-fachada-larga-sombra.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Muro largo terminado visto desde el camino, con la puerta al fondo"
+  },
+  {
+   "id": "obra-151-coronacion-muro",
+   "src": "referencias/obra-151-coronacion-muro.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Coronación del muro largo con las esperas de pilar; acopio de material fuera"
+  },
+  {
+   "id": "obra-152-zanja-saneamiento",
+   "src": "referencias/obra-152-zanja-saneamiento.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Interior: zanja con el tubo de saneamiento a lo largo de la casa y las bajantes al fondo"
+  },
+  {
+   "id": "obra-153-saneamiento-desde-muro",
+   "src": "referencias/obra-153-saneamiento-desde-muro.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "El tubo de saneamiento en la zanja visto desde lo alto del muro"
+  },
+  {
+   "id": "obra-154-saneamiento-y-murete",
+   "src": "referencias/obra-154-saneamiento-y-murete.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Tubo de saneamiento en la zanja y murete de bloque con XPS a la derecha"
+  },
+  {
+   "id": "obra-155-esquina-bajante",
+   "src": "referencias/obra-155-esquina-bajante.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Esquina interior con la bajante gris, tubo rojo corrugado, zócalo de XPS y una armadura en el suelo"
+  },
+  {
+   "id": "obra-156-solera-armadura-pilar",
+   "src": "referencias/obra-156-solera-armadura-pilar.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Recinto de la solera exterior relleno de piedra y la armadura de un pilar junto al olivo"
+  },
+  {
+   "id": "obra-157-solera-olivo-sierra",
+   "src": "referencias/obra-157-solera-olivo-sierra.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Recinto de la solera exterior con el olivo y la sierra al fondo"
+  },
+  {
+   "id": "obra-158-murete-xps-olivo",
+   "src": "referencias/obra-158-murete-xps-olivo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Murete perimetral de bloque con XPS por dentro y el relleno hasta el olivo"
+  },
+  {
+   "id": "obra-159-murete-xps-muros",
+   "src": "referencias/obra-159-murete-xps-muros.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Murete perimetral con XPS y los muros de la casa detrás"
+  },
+  {
+   "id": "obra-160-murete-algarrobo-podado",
+   "src": "referencias/obra-160-murete-algarrobo-podado.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1228",
+   "titulo": "Esquina del murete con XPS y el tubo negro; al fondo, el algarrobo muy podado"
+  },
+  {
+   "id": "obra-161-murete-esquina-tubo",
+   "src": "referencias/obra-161-murete-esquina-tubo.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1228",
+   "titulo": "La misma esquina del murete, más cerca, con el tubo negro entrando"
+  },
+  {
+   "id": "obra-162-algarrobo-escombro",
+   "src": "referencias/obra-162-algarrobo-escombro.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1228",
+   "titulo": "Escombro cerámico bajo el algarrobo y junto al olivo, con el andamio de la caseta"
+  },
+  {
+   "id": "obra-163-escombro-azulejo",
+   "src": "referencias/obra-163-escombro-azulejo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Montón de azulejo y cerámica rota delante del olivo y de los muros"
   }
  ]
 }
