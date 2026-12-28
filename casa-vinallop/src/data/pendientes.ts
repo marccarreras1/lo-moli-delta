@@ -76,5 +76,5 @@ export const PENDIENTES: Pendiente[] = [
   p('dis-porche-pendiente', 'baja', 'Diseño', 'Propiedad', '2026-12-21', 'Pendiente del suelo del porche',
     'Propuesta: 2 % hacia la canaleta exterior (entre 1,5 y 2,5 %), rejilla junto a la fachada si no hay escalón. Decidir y anotarlo en la memoria.'),
   p('med-focos-entrada', 'baja', 'Medidas', 'Propiedad', '2026-12-22', 'Comprobar los 7,40 m de la esquina a la puerta de entrada',
-    'Los focos de suelo de la entrada van a 0,40 m de cada lado de la puerta y desde ahí cada 2,00 m: hacia el algarrobo a 1,00 · 3,00 · 5,00 · 7,00 m de la esquina y hacia la sala de máquinas a 0,40 · 2,40 · 4,40 · 6,40 · 8,40 · 10,40 m de la puerta (11 m hasta la pared). Marcarlos en obra antes de hormigonar la solera.'),
+    'Los 10 focos de suelo de la entrada van a 0,40 m de cada lado de la puerta y desde ahí cada 1,80 m, con las dos esquinas a 1,60 m. Desde la esquina del algarrobo: 1,60 · 3,40 · 5,20 · 7,00 | puerta | 8,70 · 10,50 · 12,30 · 14,10 · 15,90 · 17,70 m. Cuadra si la pared del algarrobo mide 7,40 m y de la puerta a la pared del final hay 11,00 m. Marcarlos en obra antes de hormigonar la solera.'),
 ];

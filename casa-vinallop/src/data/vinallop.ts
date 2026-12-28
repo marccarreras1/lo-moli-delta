@@ -550,17 +550,17 @@ const CONTORNO_SUELO: Vec2[] = [
 ];
 /**
  * fachada de la entrada (frontal B), a 0,30 m de la fachada. Propiedad, 28/12/2026: los dos de la puerta a 0,40 m de cada lado
- * del hueco y desde ahí cada 2,00 m, igual en los dos lados («todo el frente a la misma distancia»). Hacia el algarrobo (pared de
- * 7,40 m en obra) cuatro: desde la esquina 1,00 · 3,00 · 5,00 · 7,00, puerta (7,40–8,30). Hacia la sala de máquinas (11 m en obra
- * desde la puerta hasta la pared del final del cuarto técnico) seis: a 0,40 · 2,40 · 4,40 · 6,40 · 8,40 · 10,40 m de la puerta; el
- * último a 0,60 m de la pared y el de 6,40 m delante de la puerta de cristal del baño (aceptado por la propiedad). En el modelo la
- * pared del algarrobo mide 7,23 m (pendiente de los 22 cm del largo).
+ * del hueco y desde ahí cada 1,80 m, igual en los dos lados, con las dos esquinas a la misma distancia (1,60 m). Hacia el
+ * algarrobo (pared de 7,40 m en obra) cuatro: desde la esquina 1,60 · 3,40 · 5,20 · 7,00, puerta (7,40–8,30). Hacia la sala de
+ * máquinas (11 m en obra desde la puerta hasta la pared del final del cuarto técnico) seis: 8,70 · 10,50 · 12,30 · 14,10 · 15,90 ·
+ * 17,70, pared a 19,30. La puerta de cristal del baño (≈14,25–14,95, sacada del modelo) queda entre dos focos.
+ * En el modelo la pared del algarrobo mide 7,23 m (pendiente de los 22 cm del largo) y esa esquina queda a 1,43 m.
  */
 const ENTRADA_PUERTA = 0.4; // distancia de los focos al borde del hueco de la puerta (propiedad, 22/12/2026)
-const ENTRADA_PASO = 2.0; // separación entre focos, igual en los dos lados (propiedad, 28/12/2026)
+const ENTRADA_PASO = 1.8; // separación entre focos, igual en los dos lados y esquinas iguales (propiedad, 28/12/2026)
 const ENTRADA_SUELO: Vec2[] = [
-  ...[0, 1, 2, 3].map((k) => r2(CR_PUERTA_X + CR_PUERTA_ANCHO + ENTRADA_PUERTA + k * ENTRADA_PASO)),
-  ...[0, 1, 2, 3, 4, 5].map((k) => r2(CR_PUERTA_X - ENTRADA_PUERTA - k * ENTRADA_PASO)),
+  ...Array.from({ length: 4 }, (_, k) => r2(CR_PUERTA_X + CR_PUERTA_ANCHO + ENTRADA_PUERTA + k * ENTRADA_PASO)),
+  ...Array.from({ length: 6 }, (_, k) => r2(CR_PUERTA_X - ENTRADA_PUERTA - k * ENTRADA_PASO)),
 ].map((x) => [x, r2(W + 0.3)] as Vec2);
 const lp = (id: string, label: string, zone: string, kind: LightPoint['kind'], c: Vec2, z: number, watts: number, extra: Partial<LightPoint> = {}): LightPoint => ({ id, label, zone, kind, c, z: r2(z), watts, ...extra });
 const ALT_EL = r2(PB_EL + ALTELL);
