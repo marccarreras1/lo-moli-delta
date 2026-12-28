@@ -549,18 +549,19 @@ const CONTORNO_SUELO: Vec2[] = [
   ...[0.6, 3.63, 7.15, 15.73].map((x) => [x, -0.4] as Vec2),
 ];
 /**
- * fachada de la entrada (frontal B), alineados a 0,30 m de la fachada (propiedad, 22/12/2026): los dos de la puerta a 0,40 m de
- * cada lado del hueco y desde ahí cada 2,12 m (2,11–2,12, propiedad): cuatro hacia el algarrobo y tres hacia el cuarto técnico (el
- * siguiente caería delante de la puerta de cristal del baño). En obra, desde la esquina del algarrobo (pared de 7,40 m): 0,64 · 2,76
- * · 4,88 · 7,00, puerta (7,40–8,30), 8,70 · 10,82 · 12,94; el de la esquina queda a ≈0,64–0,67 m. En el modelo la pared mide 7,23 m
- * (pendiente de los 22 cm del largo) y ese foco queda a 0,47 m de la esquina.
+ * fachada de la entrada (frontal B), a 0,30 m de la fachada. Propiedad, 28/12/2026: los dos de la puerta a 0,40 m de cada lado
+ * del hueco y el resto repartido a partes iguales hasta el final de cada lado, cada foco centrado en su tramo (el último queda a
+ * medio paso del final). Hacia el algarrobo, tres más hasta la esquina; en obra (pared de 7,40 m) el paso sale de 2,00 m: desde
+ * la esquina 1,00 · 3,00 · 5,00 · 7,00, puerta (7,40–8,30). Hacia el cuarto técnico, dos más hasta la puerta de cristal del baño
+ * (de 1,55 a 2,25 m), que queda libre. En el modelo la pared del algarrobo mide 7,23 m (pendiente de los 22 cm del largo).
  */
 const ENTRADA_PUERTA = 0.4; // distancia de los focos al borde del hueco de la puerta (propiedad, 22/12/2026)
-const ENTRADA_PASO = 2.12; // distancia entre focos a partir del de la puerta (propiedad, 22/12/2026)
+const BANO_CRISTAL_X1 = 2.25; // borde de la puerta de cristal del baño de abajo en el frontal B
+/** focos repartidos desde a hasta el final b: n focos más, cada uno centrado en su tramo (el último a medio paso de b) */
+const repartir = (a: number, b: number, n: number) => { const paso = (b - a) / (n + 0.5); return [0, ...Array.from({ length: n }, (_, k) => k + 1)].map((k) => r2(a + k * paso)); };
 const ENTRADA_SUELO: Vec2[] = [
-  ...[0, 1, 2, 3].map((k) => r2(CR_PUERTA_X + CR_PUERTA_ANCHO + ENTRADA_PUERTA + k * ENTRADA_PASO)),
-  // hacia el cuarto técnico, tres: el cuarto caería delante de la puerta de cristal del baño (de 1,55 a 2,25 m)
-  ...[0, 1, 2].map((k) => r2(CR_PUERTA_X - ENTRADA_PUERTA - k * ENTRADA_PASO)),
+  ...repartir(CR_PUERTA_X + CR_PUERTA_ANCHO + ENTRADA_PUERTA, L, 3),
+  ...repartir(CR_PUERTA_X - ENTRADA_PUERTA, BANO_CRISTAL_X1, 2),
 ].map((x) => [x, r2(W + 0.3)] as Vec2);
 const lp = (id: string, label: string, zone: string, kind: LightPoint['kind'], c: Vec2, z: number, watts: number, extra: Partial<LightPoint> = {}): LightPoint => ({ id, label, zone, kind, c, z: r2(z), watts, ...extra });
 const ALT_EL = r2(PB_EL + ALTELL);
