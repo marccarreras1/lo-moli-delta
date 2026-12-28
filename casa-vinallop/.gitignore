@@ -7,3 +7,6 @@ docs-privados/
 *.pdf
 *.tsbuildinfo
 __pycache__/
+
+# Anteproyecto: salida generada (los renders de día sí se suben)
+anteproyecto/salida/
