@@ -97,6 +97,10 @@ export interface Trace {
   label: string;
   /** pendiente = trazo sin interpretar (por defecto) · nota = anotación ya resuelta · obra = lo que se ve hecho en obra (tubos, pilares) */
   kind?: 'pendiente' | 'nota' | 'obra';
+  /** solo en obra: T = unión en T (un punto) · salida = por dónde sale el tubo (dos puntos, flecha hacia el segundo) */
+  marca?: 'T' | 'salida';
+  /** solo en obra: dónde va el rótulo si en su sitio tapa otra cosa */
+  labelAt?: Vec2;
   points?: Vec2[];
   closed?: boolean;
   circle?: { c: Vec2; r: number };
