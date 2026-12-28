@@ -19,6 +19,10 @@ const calidad = (args.find((a) => a.startsWith('--calidad=')) ?? '--calidad=alta
 const model = (args.find((a) => a.startsWith('--modelo=')) ?? '--modelo=vinallop').split('=')[1];
 // --limpio: sin la interfaz del visor (botones, títulos, mandos), solo la imagen del modelo
 const limpio = args.includes('--limpio');
+// --visual=json: ajustes del visor (p. ej. {"lightIntensity":1.6,"lampDimmer":0}); --forzar-ambiente: el ambiente
+// elegido manda también sobre las vistas que traen el suyo (las de noche salen de día con --ambiente=dia)
+const visual = JSON.parse((args.find((a) => a.startsWith('--visual=')) ?? '--visual={}').slice(9));
+const forzar = args.includes('--forzar-ambiente');
 
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { /* ya detenido */ } };
@@ -39,7 +43,7 @@ await page.goto(`http://localhost:${PORT}/?diagnostico`);
 await page.waitForFunction(() => document.querySelector('canvas') && !document.querySelector('.state-center.loading'), null, { timeout: 60000 });
 await page.evaluate((m) => window.__store.getState().setVisual('modelSource', m), model);
 await page.waitForTimeout(3000);
-await page.evaluate(({ ambience, options, calidad }) => {
+await page.evaluate(({ ambience, options, calidad, visual }) => {
   const s = window.__store.getState();
   s.setVisual('helpDismissed', true);
   s.setVisual('quality', calidad);
@@ -47,7 +51,8 @@ await page.evaluate(({ ambience, options, calidad }) => {
   s.setVisual('showLabels', false);
   s.setVisual('showDims', false);
   for (const [k, v] of Object.entries(options)) k === 'cubierta' ? s.setRoof(v) : s.setOption(k, v);
-}, { ambience, options, calidad });
+  for (const [k, v] of Object.entries(visual)) s.setVisual(k, v);
+}, { ambience, options, calidad, visual });
 await page.waitForTimeout(1500);
 const views = await page.evaluate(() => {
   // las vistas preparadas están en el proyecto activo
@@ -61,10 +66,16 @@ for (const [id, tab] of ids) {
   // filtro: uno o varios trozos de id separados por comas
   if (filter && !filter.split(',').some((f) => id.includes(f))) continue;
   await page.evaluate(({ id, tab }) => window.__store.getState().goView(id, tab), { id, tab });
+  if (forzar) await page.evaluate((amb) => window.__store.getState().setVisual('ambience', amb), ambience);
   // la primera vista (y el cambio de modo) tarda más con el renderizado por software
   // --entre=ms: espera entre vistas (con el renderizado por software la cámara tarda en llegar)
   await page.waitForTimeout(first ? Number((args.find((a) => a.startsWith('--espera=')) ?? '--espera=9000').split('=')[1]) : Number((args.find((a) => a.startsWith('--entre=')) ?? '--entre=12000').split('=')[1]));
   first = false;
+  if (forzar) {
+    // la vista puede volver a poner su ambiente al llegar: se fuerza otra vez y se deja que cargue el cielo
+    await page.evaluate((amb) => window.__store.getState().setVisual('ambience', amb), ambience);
+    await page.waitForTimeout(6000);
+  }
   if (errors.length) console.log('errores en', id, errors.slice(-3).join(' | ').slice(0, 600));
   // con el renderizado por software el bucle continuo no deja capturar: se congela el último fotograma
   await page.evaluate(() => window.__visor?.setFrameloop?.('never'));
