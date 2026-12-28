@@ -550,25 +550,18 @@ const CONTORNO_SUELO: Vec2[] = [
 ];
 /**
  * fachada de la entrada (frontal B), a 0,30 m de la fachada. Propiedad, 28/12/2026: los dos de la puerta a 0,40 m de cada lado
- * del hueco y el resto repartido a partes iguales hasta el final de cada lado, cada foco centrado en su tramo (el último queda a
- * medio paso del final). Hacia el algarrobo, tres más hasta la esquina; en obra (pared de 7,40 m) el paso sale de 2,00 m: desde
- * la esquina 1,00 · 3,00 · 5,00 · 7,00, puerta (7,40–8,30). Hacia el cuarto técnico, dos más hasta la puerta de cristal del baño
- * (de 1,55 a 2,25 m), que queda libre. En el modelo la pared del algarrobo mide 7,23 m (pendiente de los 22 cm del largo).
+ * del hueco y desde ahí cada 2,00 m, igual en los dos lados («todo el frente a la misma distancia»). Hacia el algarrobo (pared de
+ * 7,40 m en obra) cuatro: desde la esquina 1,00 · 3,00 · 5,00 · 7,00, puerta (7,40–8,30). Hacia la sala de máquinas (11 m en obra
+ * desde la puerta hasta la pared del final del cuarto técnico) seis: a 0,40 · 2,40 · 4,40 · 6,40 · 8,40 · 10,40 m de la puerta; el
+ * último a 0,60 m de la pared y el de 6,40 m delante de la puerta de cristal del baño (aceptado por la propiedad). En el modelo la
+ * pared del algarrobo mide 7,23 m (pendiente de los 22 cm del largo).
  */
 const ENTRADA_PUERTA = 0.4; // distancia de los focos al borde del hueco de la puerta (propiedad, 22/12/2026)
-const BANO_CRISTAL_X1 = 2.25; // borde de la puerta de cristal del baño de abajo en el frontal B
-/** focos repartidos desde a hasta el final b: n focos más, cada uno centrado en su tramo (el último a medio paso de b) */
-const repartir = (a: number, b: number, n: number) => { const paso = (b - a) / (n + 0.5); return [0, ...Array.from({ length: n }, (_, k) => k + 1)].map((k) => r2(a + k * paso)); };
+const ENTRADA_PASO = 2.0; // separación entre focos, igual en los dos lados (propiedad, 28/12/2026)
 const ENTRADA_SUELO: Vec2[] = [
-  ...repartir(CR_PUERTA_X + CR_PUERTA_ANCHO + ENTRADA_PUERTA, L, 3),
-  ...repartir(CR_PUERTA_X - ENTRADA_PUERTA, BANO_CRISTAL_X1, 2),
+  ...[0, 1, 2, 3].map((k) => r2(CR_PUERTA_X + CR_PUERTA_ANCHO + ENTRADA_PUERTA + k * ENTRADA_PASO)),
+  ...[0, 1, 2, 3, 4, 5].map((k) => r2(CR_PUERTA_X - ENTRADA_PUERTA - k * ENTRADA_PASO)),
 ].map((x) => [x, r2(W + 0.3)] as Vec2);
-/**
- * fachada del cuarto técnico (la de su puerta, de 5,83 m): propiedad, 28/12/2026, «todo el frente a la misma distancia»: dos focos
- * que parten la fachada en tres tramos iguales de ≈1,94 m (esquina, foco, foco, esquina), a 0,30 m de la pared. La puerta (de 0,72 a
- * 1,62 m desde la esquina del frontal A) queda libre: el primer foco cae a 0,32 m de ella.
- */
-const CT_SUELO: Vec2[] = [1, 2].map((k) => [r2(CT_X0 - 0.3), r2((W * k) / 3)] as Vec2);
 const lp = (id: string, label: string, zone: string, kind: LightPoint['kind'], c: Vec2, z: number, watts: number, extra: Partial<LightPoint> = {}): LightPoint => ({ id, label, zone, kind, c, z: r2(z), watts, ...extra });
 const ALT_EL = r2(PB_EL + ALTELL);
 const LIGHTING: LightingPlan = {
@@ -604,7 +597,6 @@ const LIGHTING: LightingPlan = {
     }),
     // y por el contorno de la casa, cada ≈3 m sobre la solera, bañando la fachada
     ...CONTORNO_SUELO.map((c, i) => lp(`suelo-contorno-${i + 1}`, `Foco empotrable de suelo (${FOCO_SUELO})`, 'Contorno de la casa', 'empotrable-suelo', c, SOL_TOP, 5, { aim: 4.0 })),
-    ...CT_SUELO.map((c, i) => lp(`suelo-cuarto-tecnico-${i + 1}`, `Foco empotrable de suelo, fachada del cuarto técnico (${FOCO_SUELO})`, 'Contorno de la casa', 'empotrable-suelo', c, 0, 5, { aim: 3.0 })),
     ...ENTRADA_SUELO.map((c, i) => lp(`suelo-entrada-${i + 1}`, `Foco empotrable de suelo, fachada de la entrada (${FOCO_SUELO})`, 'Contorno de la casa', 'empotrable-suelo', c, c[0] >= CR_PUERTA_X - 0.2 ? SOL_TOP : 0, 5, { aim: 4.0 })),
     ...SITE_REFORMA.trees.filter((t) => t.id === 'olivo-cristalera').map((t) => lp(`pin-${t.id}`, 'Foco de pincho al olivo', 'Olivos', 'pincho-arbol', [r2(t.c[0] - 0.7), r2(t.c[1] - 0.5)], 0.23, 5, { aim: (t.h ?? 5) * 0.7 })),
     ...OLIVOS_LUZ.map((c, i) => lp(`pin-olivo-${i + 1}`, 'Foco de pincho al olivo', 'Olivos', 'pincho-arbol', [r2(c[0] - 0.8), r2(c[1] - 0.4)], 0.05, 5, { aim: 3.2 })),

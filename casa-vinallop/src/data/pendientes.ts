@@ -76,5 +76,5 @@ export const PENDIENTES: Pendiente[] = [
   p('dis-porche-pendiente', 'baja', 'Diseño', 'Propiedad', '2026-12-21', 'Pendiente del suelo del porche',
     'Propuesta: 2 % hacia la canaleta exterior (entre 1,5 y 2,5 %), rejilla junto a la fachada si no hay escalón. Decidir y anotarlo en la memoria.'),
   p('med-focos-entrada', 'baja', 'Medidas', 'Propiedad', '2026-12-22', 'Comprobar los 7,40 m de la esquina a la puerta de entrada',
-    'Los focos de suelo de la entrada van a 0,40 m de la puerta y el resto repartidos a partes iguales: hacia el algarrobo cada 2,00 m (1,00 · 3,00 · 5,00 · 7,00 m desde la esquina, si la pared mide 7,40 m) y hacia el cuarto técnico a 0,40 · 2,62 · 4,84 m de la puerta. En la fachada del cuarto técnico, dos focos que la parten en tres tramos iguales (≈1,94 m con 5,83 m de fachada: medirla en obra). Marcarlos en obra antes de hormigonar la solera.'),
+    'Los focos de suelo de la entrada van a 0,40 m de cada lado de la puerta y desde ahí cada 2,00 m: hacia el algarrobo a 1,00 · 3,00 · 5,00 · 7,00 m de la esquina y hacia la sala de máquinas a 0,40 · 2,40 · 4,40 · 6,40 · 8,40 · 10,40 m de la puerta (11 m hasta la pared). Marcarlos en obra antes de hormigonar la solera.'),
 ];
