@@ -101,6 +101,8 @@ export interface Trace {
   marca?: 'T' | 'salida';
   /** solo en obra: dónde va el rótulo si en su sitio tapa otra cosa */
   labelAt?: Vec2;
+  /** solo en obra: aún no está hecho, es lo previsto (trazo discontinuo) */
+  propuesto?: boolean;
   points?: Vec2[];
   closed?: boolean;
   circle?: { c: Vec2; r: number };

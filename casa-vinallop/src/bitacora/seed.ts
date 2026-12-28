@@ -285,4 +285,6 @@ export const CAMBIOS_SEED: CambioEntrada[] = [
     'Decisión de la propiedad: debajo de la escalera de caracol no va ninguna arqueta. Se quita de la planta baja la marca «¿Arqueta?» que salía de la foto del dron junto al frontal B.'),
   e('c-2026-12-28-bano-pared-sala', '2026-12-28', 'distribucion', 'Inodoro y lavabo del baño contra la pared de la sala de máquinas',
     'Decisión de la propiedad: el inodoro y el lavabo del baño de abajo van pegados a la pared de la sala de máquinas. Quedan en fila a lo largo de esa pared: lavabo junto a la entrada, inodoro en medio y la ducha al fondo, en la esquina del frontal B. La pared de la cocina queda libre.'),
+  e('c-2026-12-28-bano-desagues-ducha', '2026-12-28', 'instalaciones', 'Ducha de lado a lado y desagües previstos del baño de abajo',
+    'Decisión de la propiedad: la ducha del baño de abajo ocupa el fondo de lado a lado (2,00 m), con un rociador en cada punta. Se marcan en la planta, en discontinuo como previstos (aún no hechos), el desagüe de Ø 110 del inodoro pegado a la pared de la sala de máquinas hasta el tubo de saneamiento, el de Ø 40 del lavabo que entra en él con una T y el de la ducha desde un sumidero lineal junto al frontal B. Recorridos y pendientes por replantear con el fontanero.'),
 ];
