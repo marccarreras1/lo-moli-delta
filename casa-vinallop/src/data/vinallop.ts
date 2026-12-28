@@ -396,9 +396,10 @@ const furniture: Furniture[] = [
   // vinoteca y escalera de caracol (plano R11 de la propiedad, 17/12/2026)
   cr({ id: 'cr-vinoteca', type: 'vinoteca', label: 'Vinoteca de 1,80 m', roomId: 'dia', x: r2(x0 + 0.18), y: 1.25, w: 1.8, d: 0.35, h: 2.2, rot: 270,
     note: 'Plano R11 de la propiedad: vinoteca (2 m en el plano; 1,80 m al alargar el baño, 17/12) contra el lateral del cuarto técnico, con malla metálica, grava clara y luz indirecta. Fondo (≈0,35 m) y altura (2,20 m) medidos en el dibujo o supuestos; capacidad y climatización por definir.' }),
-  cr({ id: 'cr-inodoro', type: 'inodoro', label: 'Inodoro', roomId: 'bano', x: r2(x0 + 0.33), y: 3.6, w: 0.38, d: 0.65, h: 0.42, rot: 270 }),
+  // inodoro y lavabo pegados a la pared de la sala de máquinas (decisión de la propiedad, 28/12/2026): lavabo junto a la entrada, inodoro en medio, ducha al fondo
+  cr({ id: 'cr-inodoro', type: 'inodoro', label: 'Inodoro', roomId: 'bano', x: r2(x0 + 0.33), y: 3.99, w: 0.38, d: 0.65, h: 0.42, rot: 270, note: 'Pegado a la pared de la sala de máquinas (decisión de la propiedad, 28/12/2026).' }),
   cr({ id: 'cr-ducha', type: 'ducha', label: 'Ducha', roomId: 'bano', x: r2(x0 + 0.45), y: r2(y1 - 0.45), w: 0.9, d: 0.9, h: 2.0, rot: 0, note: 'Plano R11: ducha de ≈0,90 × 0,90 m en la esquina del lateral y el frontal B.' }),
-  cr({ id: 'cr-lavabo', type: 'lavabo', label: 'Lavabo', roomId: 'bano', x: r2(CR_X_BANO - TP / 2 - 0.28), y: 4.2, w: 0.8, d: 0.55, h: 0.85, rot: 90 }),
+  cr({ id: 'cr-lavabo', type: 'lavabo', label: 'Lavabo', roomId: 'bano', x: r2(x0 + 0.28), y: 2.85, w: 0.8, d: 0.55, h: 0.85, rot: 270, note: 'Pegado a la pared de la sala de máquinas, junto a la entrada (decisión de la propiedad, 28/12/2026).' }),
   cr({ id: 'cr-cocina-lateral', type: 'encimera', label: 'Cocina (lateral, contra el baño)', roomId: 'dia', x: r2(CR_COC_X0 + 0.3), y: r2((CR_Y_BANO + TP / 2 + y1 - 0.6) / 2), w: r2(y1 - 0.6 - CR_Y_BANO - TP / 2), d: 0.6, h: 0.9, rot: 270,
     modules: [{ kind: 'cajones', w: 1.14 }, { kind: 'placa-horno', w: 0.8, placa: [0.8, 0.5] }, { kind: 'frigorifico', w: 0.7 }],
     note: 'Plano R11: cocina en L; el lateral, con la nevera y la placa vitrocerámica de 80 × 50 cm (decisión de la propiedad, 17/12), va contra el tabique del baño y se alarga hasta alinearse con la isla (2,64 m).' }),
@@ -1147,7 +1148,7 @@ const PLANTA_CARACOL: NonNullable<ProjectData['plantaCaracol']> = {
     { id: 'cr-06-pasarela', label: 'Vinoteca y caracol · desde el pasillo alto (R11)', group: 'interior', eyeLevel: true, roomId: 'pasillo-alto', elevation: r2(PB_EL + ALTELL), position: [11.0, 5.0, 1.6], target: [3.0, 3.0, 0.4], fov: 74 },
     { id: 'cr-07-bano-alto', label: 'Vinoteca y caracol · baño en la esquina (R11)', group: 'interior', eyeLevel: true, roomId: 'bano-alto', elevation: r2(PB_EL + ALTELL), position: [15.05, 4.25, 1.6], target: [14.4, 0.4, 0.9], fov: 82 },
     { id: 'cr-08-dormitorio-2', label: 'Vinoteca y caracol · dormitorio 2 (R11)', group: 'interior', eyeLevel: true, roomId: 'dorm-2', elevation: r2(PB_EL + ALTELL), position: [8.7, 4.2, 1.6], target: [10.6, 1.0, 0.8], fov: 80 },
-    { id: 'cr-09-bano-bajo', label: 'Vinoteca y caracol · baño de abajo con la puerta de cristal (R11)', group: 'interior', eyeLevel: true, roomId: 'bano', elevation: PB_EL, position: [0.75, 2.75, 1.6], target: [2.0, 5.5, 1.0], fov: 82 },
+    { id: 'cr-09-bano-bajo', label: 'Vinoteca y caracol · baño de abajo con la puerta de cristal (R11)', group: 'interior', eyeLevel: true, roomId: 'bano', elevation: PB_EL, position: [2.05, 2.55, 1.6], target: [0.4, 4.6, 1.0], fov: 82 },
   ],
 };
 

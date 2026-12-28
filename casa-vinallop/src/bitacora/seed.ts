@@ -283,4 +283,6 @@ export const CAMBIOS_SEED: CambioEntrada[] = [
     'En la planta baja se añaden los diámetros de los tubos (desagüe de la isla PVC-U DN 40, leído en el tubo; bajante y saneamiento ≈ Ø 110 y extractor ≈ Ø 125, estimados comparándolos con él), las uniones en T (al pie de la bajante, con un ramal de Ø 40 que sale del muro, y la del desagüe de la isla con el saneamiento) y flechas por donde sale cada tubo: el saneamiento por el muro de la sala de máquinas, el extractor por la esquina del frontal B y los corrugados de luz y riego hacia el algarrobo. Hay otra T en la zanja (foto obra-180) que falta situar.'),
   e('c-2026-12-28-sin-arqueta-escalera', '2026-12-28', 'obra', 'Sin arqueta bajo la escalera',
     'Decisión de la propiedad: debajo de la escalera de caracol no va ninguna arqueta. Se quita de la planta baja la marca «¿Arqueta?» que salía de la foto del dron junto al frontal B.'),
+  e('c-2026-12-28-bano-pared-sala', '2026-12-28', 'distribucion', 'Inodoro y lavabo del baño contra la pared de la sala de máquinas',
+    'Decisión de la propiedad: el inodoro y el lavabo del baño de abajo van pegados a la pared de la sala de máquinas. Quedan en fila a lo largo de esa pared: lavabo junto a la entrada, inodoro en medio y la ducha al fondo, en la esquina del frontal B. La pared de la cocina queda libre.'),
 ];
