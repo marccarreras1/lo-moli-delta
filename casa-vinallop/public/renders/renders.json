@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fecha": "2026-12-26",
+ "fecha": "2026-12-28",
  "renders": [
   {
    "id": "v01-exterior",
@@ -36,6 +36,24 @@
    "w": 1120,
    "h": 795,
    "vista": "v03-entrada",
+   "grupo": "exterior"
+  },
+  {
+   "id": "n03-noche-entrada",
+   "src": "./renders/n03-noche-entrada.jpg",
+   "titulo": "Noche · fachada de la entrada con los focos de suelo",
+   "w": 1120,
+   "h": 795,
+   "vista": "n03-noche-entrada",
+   "grupo": "exterior"
+  },
+  {
+   "id": "n04-noche-entrada-escorzo",
+   "src": "./renders/n04-noche-entrada-escorzo.jpg",
+   "titulo": "Noche · entrada en escorzo con los focos cada 1,80 m",
+   "w": 1120,
+   "h": 795,
+   "vista": "n04-noche-entrada-escorzo",
    "grupo": "exterior"
   },
   {

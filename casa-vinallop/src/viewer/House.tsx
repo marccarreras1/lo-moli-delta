@@ -75,7 +75,7 @@ export function House({ layout, mats, showRoof, showCeiling, mode, sectionHeight
         return w ? <EntranceVolume key={`ev-${o.id}`} o={o} w={w} center={center} mats={mats} /> : null;
       })}
       {(layout.railings ?? []).filter((r) => visible(r.levelId)).map((r) => <RailingMesh key={r.id} r={r} y={elev(r.levelId)} mats={mats} />)}
-      {layout.traces.filter((t) => visible(t.levelId)).map((t) => <TraceLine key={t.id} t={t} y={elev(t.levelId) + 0.03} />)}
+      {layout.traces.filter((t) => visible(t.levelId) && t.kind !== 'obra').map((t) => <TraceLine key={t.id} t={t} y={elev(t.levelId) + 0.03} />)}
       {layout.roofSegments?.length ? (
         ((showRoof && mode !== 'corte') || (showCeiling && mode === 'solido')) && <RoofSegments segments={layout.roofSegments} mats={mats} />
       ) : null}
@@ -278,7 +278,6 @@ function TraceLine({ t, y }: { t: Trace; y: number }) {
       })
     : [...(t.points ?? []), ...(t.closed && t.points ? [t.points[0]] : [])].map(([x, z]) => [x, y, z]);
   if (pts.length < 2) return null;
-  if (t.kind === 'obra') return <Line points={pts} color="#1f6fb2" lineWidth={3} />;
   return <Line points={pts} color={t.kind === 'nota' ? '#9fa39a' : AMBER} lineWidth={2} dashed dashSize={0.15} gapSize={0.1} />;
 }
 

@@ -58,7 +58,8 @@ void views;
 const ids = await page.evaluate(() => [...document.querySelectorAll('[data-view]')].map((b) => [b.getAttribute('data-view'), b.getAttribute('data-view-tab')]));
 let first = true;
 for (const [id, tab] of ids) {
-  if (filter && !id.includes(filter)) continue;
+  // filtro: uno o varios trozos de id separados por comas
+  if (filter && !filter.split(',').some((f) => id.includes(f))) continue;
   await page.evaluate(({ id, tab }) => window.__store.getState().goView(id, tab), { id, tab });
   // la primera vista (y el cambio de modo) tarda más con el renderizado por software
   // --entre=ms: espera entre vistas (con el renderizado por software la cámara tarda en llegar)
