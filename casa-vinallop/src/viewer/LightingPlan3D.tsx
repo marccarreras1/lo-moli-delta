@@ -62,7 +62,7 @@ function Fixture({ p, mats, on, level, real, halo, beam, inox }: { p: LightPoint
           <mesh material={mats.lampGlow} position={[0, 0.137, -0.011]} rotation={[-0.25, 0, 0]}><circleGeometry args={[0.018, 12]} /></mesh>
           {on && (
             <>
-              <mesh material={beam} position={[0, 0.15 + h / 2, 0]}><coneGeometry args={[p.kind === 'rasante' ? 0.3 : 0.8, h, 20, 1, true]} /></mesh>
+              <mesh material={beam} position={[0, 0.15 + h / 2, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[p.kind === 'rasante' ? 0.3 : 0.8, h, 20, 1, true]} /></mesh>
               <mesh material={halo} position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.0, 1.0]} /></mesh>
               {real && <SpotUp at={[x, p.z + 0.15, y]} to={[x, p.z + h, y]} intensity={level * (p.kind === 'rasante' ? 3 : 6)} angle={p.kind === 'rasante' ? 0.25 : 0.6} />}
             </>
@@ -127,7 +127,7 @@ function Fixture({ p, mats, on, level, real, halo, beam, inox }: { p: LightPoint
           <mesh material={mats.lampGlow} position={[0, 0.0085, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.04, 20]} /></mesh>
           {on && (
             <>
-              <mesh material={beam} position={[0, h / 2, 0]}><coneGeometry args={[p.zone === 'Algarrobo' ? 0.9 : 0.55, h, 20, 1, true]} /></mesh>
+              <mesh material={beam} position={[0, h / 2, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[p.zone === 'Algarrobo' ? 0.9 : 0.55, h, 20, 1, true]} /></mesh>
               <mesh material={halo} position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.7, 0.7]} /></mesh>
               {real && <SpotUp at={[x, p.z + 0.05, y]} to={[x, p.z + h, y]} intensity={level * 5} angle={0.5} />}
             </>

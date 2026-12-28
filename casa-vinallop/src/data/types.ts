@@ -95,8 +95,8 @@ export interface Trace {
   id: string;
   levelId: string;
   label: string;
-  /** pendiente = trazo sin interpretar (por defecto) · nota = anotación ya resuelta */
-  kind?: 'pendiente' | 'nota';
+  /** pendiente = trazo sin interpretar (por defecto) · nota = anotación ya resuelta · obra = lo que se ve hecho en obra (tubos, pilares) */
+  kind?: 'pendiente' | 'nota' | 'obra';
   points?: Vec2[];
   closed?: boolean;
   circle?: { c: Vec2; r: number };

@@ -278,6 +278,7 @@ function TraceLine({ t, y }: { t: Trace; y: number }) {
       })
     : [...(t.points ?? []), ...(t.closed && t.points ? [t.points[0]] : [])].map(([x, z]) => [x, y, z]);
   if (pts.length < 2) return null;
+  if (t.kind === 'obra') return <Line points={pts} color="#1f6fb2" lineWidth={3} />;
   return <Line points={pts} color={t.kind === 'nota' ? '#9fa39a' : AMBER} lineWidth={2} dashed dashSize={0.15} gapSize={0.1} />;
 }
 

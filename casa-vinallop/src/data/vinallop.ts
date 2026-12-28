@@ -433,6 +433,16 @@ const traces: Trace[] = [
   water('x-cocina-2', 'pb', [cx(8.35), r2(YB - 0.6)], 'En el borde de la encimera.'),
   water('x-altell', 'altell', [cx(0.6), 0.6], 'Junto a la esquina del lateral izquierdo y el frontal A.', S.altell),
   { id: 'doble-altura', levelId: 'altell', kind: 'nota', label: 'Doble altura (cocina y estar)', sourceId: S.prop, points: [[rx(10.7), 2.46]], note: 'Zona de día de doble altura (propiedad).' },
+  /**
+   * Obra vista desde el dron (cenital del 28/12/2026) y foto del muro de la entrada: posiciones aproximadas (±0,30 m), medidas
+   * sobre la foto a escala con el largo y el ancho de la casa; hay que confirmarlas con el metro antes de tapar.
+   */
+  { id: 'obra-tubo-saneamiento', levelId: 'pb', kind: 'obra', label: 'Tubo saneamiento (dron 28/12)', sourceId: S.prop, points: [[16.03, 2.7], [4.46, 2.06], [0.35, 2.1]], note: 'Tubo gris tendido a lo largo de la casa, desde el muro del algarrobo hasta el lateral de la caseta; del último tramo (desde ≈4,5 m) solo se ve la zanja abierta. Posición sacada de la foto cenital del dron (±0,30 m).' },
+  { id: 'obra-tubo-diagonal', levelId: 'pb', kind: 'obra', label: 'Tubo en diagonal (dron 28/12)', sourceId: S.prop, points: [[4.46, 2.16], [0.41, 4.89]], note: 'Tubo oscuro que sale del de saneamiento hacia la esquina del frontal B con la caseta. Foto cenital del dron (±0,30 m); confirmar para qué es.' },
+  { id: 'obra-arqueta', levelId: 'pb', kind: 'obra', label: '¿Arqueta? (dron 28/12)', sourceId: S.prop, points: [[6.1, 3.95], [6.65, 3.95], [6.65, 4.4], [6.1, 4.4]], closed: true, note: 'Caja cuadrada abierta en la grava, cerca del frontal B. Puede ser una arqueta o estar suelta. Foto cenital del dron (±0,30 m).' },
+  { id: 'obra-tubo-porche', levelId: 'pb', kind: 'obra', label: 'Tubo vertical y tapón rojo (dron 28/12)', sourceId: S.prop, circle: { c: [14.44, -0.58], r: 0.12 }, note: 'Tubo vertical abierto en la solera del porche, junto a un tapón rojo en la esquina del frontal A (≈15,4 m). Foto cenital del dron (±0,30 m).' },
+  { id: 'obra-pilar-1', levelId: 'pb', kind: 'obra', label: 'Pilar', sourceId: S.prop, points: [[10.9, 5.68]], note: 'Espera de pilar sobre el muro de la entrada, a ≈1,80 m de la puerta (≈5,60 m de la esquina del algarrobo en obra). Situada en la foto con las marcas de los focos del XPS como escala (±0,15 m).' },
+  { id: 'obra-pilar-2', levelId: 'pb', kind: 'obra', label: 'Pilar', sourceId: S.prop, points: [[13.75, 5.68]], note: 'Espera de pilar sobre el muro de la entrada, a ≈4,65 m de la puerta (≈2,75 m de la esquina del algarrobo en obra). Situada en la foto con las marcas de los focos del XPS como escala (±0,15 m).' },
 ];
 
 // ---------- cuarto técnico ----------
@@ -772,6 +782,8 @@ const views: CameraPreset[] = [
   view({ id: 'n03-noche-entrada', label: 'Noche · entrada, camino y cadena de lluvia', group: 'exterior', position: [9.5, 16.0, 1.7], target: [4.0, 5.0, 1.6], fov: 58, fixed: true, ambience: 'noche' }),
   view({ id: 'n04-noche-salon', label: 'Noche · salón y comedor con el LED de las vigas', group: 'interior', eyeLevel: true, roomId: 'dia', elevation: PB_EL, position: [15.4, 0.9, 1.6], target: [9.5, 3.0, 2.6], fov: 70, ambience: 'noche' }),
   view({ id: 'v03b-cadena-lluvia', label: '3b · Cadena de lluvia de tejas (frontal B)', group: 'exterior', position: [0.4, 8.6, 1.5], target: [-2.2, 5.2, 1.7], fov: 55 }),
+  view({ id: 'n03-noche-entrada', label: 'Noche · fachada de la entrada y focos de suelo', group: 'exterior', position: [3.2, 15.4, 1.7], target: [9.0, 5.8, 2.2], fov: 62, ambience: 'noche' }),
+  view({ id: 'n04-noche-entrada-escorzo', label: 'Noche · entrada en escorzo con los focos', group: 'exterior', position: [15.2, 12.6, 1.6], target: [5.0, 5.9, 1.8], fov: 56, ambience: 'noche' }),
   view({ id: 'v03-entrada', label: '3 · Entrada y puerta de madera', group: 'exterior', position: [12.9, 8.9, 1.6], target: [10.4, 5.2, 1.6], fov: 40 }),
   view({ id: 'v04b-porche-estar', label: '4b · Porche: rincón de estar (propuesta de mobiliario)', group: 'exterior', fixed: true, position: [1.2, -6.0, 1.9], target: [5.6, -0.9, 0.7], fov: 58 }),
   view({ id: 'v04-solera', label: '4 · Solera completa en L', group: 'exterior', position: [-3.8, -10.5, 4.4], target: [11, -0.8, 0], fov: 46 }),

@@ -695,6 +695,17 @@ export function planSvg(layout: Layout, o: PlanOptions): string {
       out.push(`<g stroke="${AMBER}" stroke-width="0.025" data-trace="${esc(t.id)}"><line x1="${n4(cx - k)}" y1="${n4(cy - k)}" x2="${n4(cx + k)}" y2="${n4(cy + k)}"/><line x1="${n4(cx - k)}" y1="${n4(cy + k)}" x2="${n4(cx + k)}" y2="${n4(cy - k)}"/></g>`);
       continue;
     }
+    if (t.kind === 'obra') {
+      // obra vista (dron, fotos): trazo azul continuo; un punto suelto es un pilar (cuadrado de 0,25)
+      const OBRA = '#1f6fb2';
+      const p0 = t.points ?? [];
+      if (t.circle) out.push(`<circle cx="${n4(t.circle.c[0])}" cy="${n4(t.circle.c[1])}" r="${n4(t.circle.r)}" fill="none" stroke="${OBRA}" stroke-width="0.04"/>`);
+      if (p0.length === 1) out.push(`<rect x="${n4(p0[0][0] - 0.125)}" y="${n4(p0[0][1] - 0.125)}" width="0.25" height="0.25" fill="${OBRA}" fill-opacity="0.35" stroke="${OBRA}" stroke-width="0.03"/>`);
+      if (p0.length > 1) out.push(`<${t.closed ? 'polygon' : 'polyline'} points="${pts(p0)}" fill="none" stroke="${OBRA}" stroke-width="0.05" stroke-linecap="round" stroke-linejoin="round"/>`);
+      const at: Vec2 = t.circle ? [t.circle.c[0], t.circle.c[1] + t.circle.r + 0.22] : p0.length === 1 ? [p0[0][0], p0[0][1] - 0.32] : p0[0].map((v, k) => (v + p0[1][k]) / 2) as Vec2;
+      if (o.showLabels || p0.length === 1) out.push(`<text x="${n4(at[0])}" y="${n4(at[1] - (p0.length > 1 ? 0.12 : 0))}" font-size="0.15" fill="${OBRA}" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fefdf9" stroke-width="0.05">${esc(t.label)}</text>`);
+      continue;
+    }
     if (t.circle) out.push(`<circle cx="${n4(t.circle.c[0])}" cy="${n4(t.circle.c[1])}" r="${n4(t.circle.r)}" fill="none" stroke="${AMBER}" stroke-width="0.025" stroke-dasharray="0.1 0.06"/>`);
     if (t.points && t.points.length > 1) out.push(`<${t.closed ? 'polygon' : 'polyline'} points="${pts(t.points)}" fill="none" stroke="${t.kind === 'nota' ? '#9fa39a' : AMBER}" stroke-width="0.025" stroke-dasharray="0.1 0.06"/>`);
     const nota = t.kind === 'nota';

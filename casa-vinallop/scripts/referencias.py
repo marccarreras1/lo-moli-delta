@@ -256,6 +256,13 @@ FOTOS = {
     'e3c7996a2658': ('obra-161-murete-esquina-tubo', 'obra-1228', 'La misma esquina del murete, más cerca, con el tubo negro entrando'),
     'f63e6dd8d0b5': ('obra-162-algarrobo-escombro', 'obra-1228', 'Escombro cerámico bajo el algarrobo y junto al olivo, con el andamio de la caseta'),
     'db3411c46029': ('obra-163-escombro-azulejo', 'obra-1228', 'Montón de azulejo y cerámica rota delante del olivo y de los muros'),
+    '99b0bd3e2d44': ('obra-164-muro-algarrobo-xps', 'obra-1228', 'Muro de la entrada hacia el algarrobo con el XPS y las marcas azules de los focos (cada 1,80 m) y las esperas de dos pilares'),
+    '07338d716a79': ('obra-165-dron-oblicua', 'obra-1228', 'Vista de dron: la casa entre los olivos, la caseta con el forjado hecho y el acopio de material'),
+    '9965d357a20c': ('obra-166-dron-entorno', 'obra-1228', 'Vista de dron del entorno: la finca, los invernaderos y la sierra al fondo'),
+    '0e4cfce007ad': ('obra-167-dron-acceso', 'obra-1228', 'Vista de dron desde el camino: acceso, acopio y la casa'),
+    'd099e2f6ad3f': ('obra-168-dron-cenital', 'obra-1228', 'Cenital de dron: tubo de saneamiento a lo largo de la casa, zanja hacia la caseta, tubo en diagonal y solera del porche'),
+    '02232eda96c1': ('obra-169-dron-cenital-alto', 'obra-1228', 'Cenital alto de dron: la casa en la parcela'),
+    '680ce0e0dc41': ('obra-170-dron-cenital-alto-2', 'obra-1228', 'Cenital alto de dron con la balsa y el acopio'),
 }
 
 

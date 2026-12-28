@@ -1668,6 +1668,62 @@
    "h": 1800,
    "grupo": "obra-1228",
    "titulo": "Montón de azulejo y cerámica rota delante del olivo y de los muros"
+  },
+  {
+   "id": "obra-164-muro-algarrobo-xps",
+   "src": "referencias/obra-164-muro-algarrobo-xps.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1228",
+   "titulo": "Muro de la entrada hacia el algarrobo con el XPS y las marcas azules de los focos (cada 1,80 m) y las esperas de dos pilares"
+  },
+  {
+   "id": "obra-165-dron-oblicua",
+   "src": "referencias/obra-165-dron-oblicua.jpg",
+   "w": 1800,
+   "h": 1013,
+   "grupo": "obra-1228",
+   "titulo": "Vista de dron: la casa entre los olivos, la caseta con el forjado hecho y el acopio de material"
+  },
+  {
+   "id": "obra-166-dron-entorno",
+   "src": "referencias/obra-166-dron-entorno.jpg",
+   "w": 1800,
+   "h": 1013,
+   "grupo": "obra-1228",
+   "titulo": "Vista de dron del entorno: la finca, los invernaderos y la sierra al fondo"
+  },
+  {
+   "id": "obra-167-dron-acceso",
+   "src": "referencias/obra-167-dron-acceso.jpg",
+   "w": 1800,
+   "h": 1013,
+   "grupo": "obra-1228",
+   "titulo": "Vista de dron desde el camino: acceso, acopio y la casa"
+  },
+  {
+   "id": "obra-168-dron-cenital",
+   "src": "referencias/obra-168-dron-cenital.jpg",
+   "w": 1800,
+   "h": 1013,
+   "grupo": "obra-1228",
+   "titulo": "Cenital de dron: tubo de saneamiento a lo largo de la casa, zanja hacia la caseta, tubo en diagonal y solera del porche"
+  },
+  {
+   "id": "obra-169-dron-cenital-alto",
+   "src": "referencias/obra-169-dron-cenital-alto.jpg",
+   "w": 1800,
+   "h": 1013,
+   "grupo": "obra-1228",
+   "titulo": "Cenital alto de dron: la casa en la parcela"
+  },
+  {
+   "id": "obra-170-dron-cenital-alto-2",
+   "src": "referencias/obra-170-dron-cenital-alto-2.jpg",
+   "w": 1800,
+   "h": 1013,
+   "grupo": "obra-1228",
+   "titulo": "Cenital alto de dron con la balsa y el acopio"
   }
  ]
 }
