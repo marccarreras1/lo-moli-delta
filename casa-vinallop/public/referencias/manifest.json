@@ -1724,6 +1724,126 @@
    "h": 1013,
    "grupo": "obra-1228",
    "titulo": "Cenital alto de dron con la balsa y el acopio"
+  },
+  {
+   "id": "obra-171-tubo-muro-ramal",
+   "src": "referencias/obra-171-tubo-muro-ramal.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Tubo de desagüe de Ø 110 junto al muro, con un ramal de Ø 40, entrando en la zanja"
+  },
+  {
+   "id": "obra-172-tubo-muro-zanja",
+   "src": "referencias/obra-172-tubo-muro-zanja.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "El mismo tubo junto al muro y su llegada a la zanja del saneamiento"
+  },
+  {
+   "id": "obra-173-extractor-desague-isla",
+   "src": "referencias/obra-173-extractor-desague-isla.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Tubo del extractor de la isla (vertical con codo) y desagüe de Ø 40 de la isla al lado"
+  },
+  {
+   "id": "obra-174-esquina-tubos",
+   "src": "referencias/obra-174-esquina-tubos.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Esquina con tubos sobre el escombro: tubo largo y tubo fino a lo largo del muro"
+  },
+  {
+   "id": "obra-175-esquina-tubos-2",
+   "src": "referencias/obra-175-esquina-tubos-2.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Tubos cruzados en la esquina antes de tapar"
+  },
+  {
+   "id": "obra-176-saneamiento-ramal",
+   "src": "referencias/obra-176-saneamiento-ramal.jpg",
+   "w": 1800,
+   "h": 1350,
+   "grupo": "obra-1228",
+   "titulo": "Unión en T del saneamiento en la zanja con un ramal lateral"
+  },
+  {
+   "id": "obra-177-desague-isla",
+   "src": "referencias/obra-177-desague-isla.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Desagüe de Ø 40 de la isla con su codo hacia el saneamiento"
+  },
+  {
+   "id": "obra-178-corrugados-algarrobo",
+   "src": "referencias/obra-178-corrugados-algarrobo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Corrugados rojos de luz y riego del algarrobo saliendo bajo el XPS"
+  },
+  {
+   "id": "obra-179-vista-saneamiento",
+   "src": "referencias/obra-179-vista-saneamiento.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Desde la caseta: saneamiento hasta la bajante del muro del algarrobo, extractor y desagüe de la isla"
+  },
+  {
+   "id": "obra-180-saneamiento-t",
+   "src": "referencias/obra-180-saneamiento-t.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Otra unión en T del saneamiento con un ramal"
+  },
+  {
+   "id": "obra-181-vista-planta-baja",
+   "src": "referencias/obra-181-vista-planta-baja.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Vista general de la planta baja con los tubos tendidos"
+  },
+  {
+   "id": "obra-182-solera-porche",
+   "src": "referencias/obra-182-solera-porche.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Solera del porche junto al olivo con el andamio"
+  },
+  {
+   "id": "obra-183-esquina-solera-olivo",
+   "src": "referencias/obra-183-esquina-solera-olivo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Esquina de la solera con el XPS y la armadura, junto al olivo"
+  },
+  {
+   "id": "obra-184-olivar-atardecer",
+   "src": "referencias/obra-184-olivar-atardecer.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "El olivar y la sierra al atardecer desde la caseta"
+  },
+  {
+   "id": "obra-185-vista-algarrobo",
+   "src": "referencias/obra-185-vista-algarrobo.jpg",
+   "w": 1350,
+   "h": 1800,
+   "grupo": "obra-1228",
+   "titulo": "Desde la caseta hacia el algarrobo: zanja, tubos y muros"
   }
  ]
 }

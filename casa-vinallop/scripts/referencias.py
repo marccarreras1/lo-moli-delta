@@ -263,6 +263,21 @@ FOTOS = {
     'd099e2f6ad3f': ('obra-168-dron-cenital', 'obra-1228', 'Cenital de dron: tubo de saneamiento a lo largo de la casa, zanja hacia la caseta, tubo en diagonal y solera del porche'),
     '02232eda96c1': ('obra-169-dron-cenital-alto', 'obra-1228', 'Cenital alto de dron: la casa en la parcela'),
     '680ce0e0dc41': ('obra-170-dron-cenital-alto-2', 'obra-1228', 'Cenital alto de dron con la balsa y el acopio'),
+    '0b558fc8f79b': ('obra-171-tubo-muro-ramal', 'obra-1228', 'Tubo de desagüe de Ø 110 junto al muro, con un ramal de Ø 40, entrando en la zanja'),
+    'edb993b6e106': ('obra-172-tubo-muro-zanja', 'obra-1228', 'El mismo tubo junto al muro y su llegada a la zanja del saneamiento'),
+    '4d4ed4c88541': ('obra-173-extractor-desague-isla', 'obra-1228', 'Tubo del extractor de la isla (vertical con codo) y desagüe de Ø 40 de la isla al lado'),
+    '9c9c37a869e9': ('obra-174-esquina-tubos', 'obra-1228', 'Esquina con tubos sobre el escombro: tubo largo y tubo fino a lo largo del muro'),
+    '38d14508dd94': ('obra-175-esquina-tubos-2', 'obra-1228', 'Tubos cruzados en la esquina antes de tapar'),
+    '26c5a4f08d26': ('obra-176-saneamiento-ramal', 'obra-1228', 'Unión en T del saneamiento en la zanja con un ramal lateral'),
+    '50bd35018736': ('obra-177-desague-isla', 'obra-1228', 'Desagüe de Ø 40 de la isla con su codo hacia el saneamiento'),
+    '17570655e0f9': ('obra-178-corrugados-algarrobo', 'obra-1228', 'Corrugados rojos de luz y riego del algarrobo saliendo bajo el XPS'),
+    '31f5ff4c84f6': ('obra-179-vista-saneamiento', 'obra-1228', 'Desde la caseta: saneamiento hasta la bajante del muro del algarrobo, extractor y desagüe de la isla'),
+    '5c99ebc44512': ('obra-180-saneamiento-t', 'obra-1228', 'Otra unión en T del saneamiento con un ramal'),
+    '3a311490ac95': ('obra-181-vista-planta-baja', 'obra-1228', 'Vista general de la planta baja con los tubos tendidos'),
+    '1acc4e40c9b7': ('obra-182-solera-porche', 'obra-1228', 'Solera del porche junto al olivo con el andamio'),
+    '8cfa50bda13d': ('obra-183-esquina-solera-olivo', 'obra-1228', 'Esquina de la solera con el XPS y la armadura, junto al olivo'),
+    'aa4cf3897dc2': ('obra-184-olivar-atardecer', 'obra-1228', 'El olivar y la sierra al atardecer desde la caseta'),
+    '2112fae0d660': ('obra-185-vista-algarrobo', 'obra-1228', 'Desde la caseta hacia el algarrobo: zanja, tubos y muros'),
 }
 
 
