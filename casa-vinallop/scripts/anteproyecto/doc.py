@@ -549,4 +549,15 @@ table.mem td:first-child { font-weight: 600; width: 22%; }
 
 doc = f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Anteproyecto · Casa Vinallop · Lo Molí · Delta</title><style>{CSS}</style></head><body>{cover}{toc_html}{"".join(sections)}{"".join(plan_pages)}{render_sec}{refs}</body></html>'
 open(f'{AP}/anteproyecto.html', 'w').write(doc)
+# renders principales en A3 (a doble resolución si están en renders-a3)
+R_A3 = ['v01-exterior', 'v02b-fachada-a', 'v02-fachada-delantera', 'v06-desde-comedor', 'v04b-porche-estar', 'cr-01-comedor', 'cr-02-cocina', 'cr-03-caracol', 'v07-salon-ventanal', 'cr-05-suite']
+render_pages = []
+for k, rid in enumerate(R_A3, 1):
+    r = next(x for x in REND if x['id'] == rid)
+    src = f'{REPO}/anteproyecto/renders-a3/{rid}.jpg'
+    if not os.path.exists(src):
+        src = f'{RD}/{rid}.jpg'
+    render_pages.append(f'''<section class="a3"><div class="a3head"><img src="{LOGO}"/><div><b>R-{k:02d}</b> · {E(rtitle(r['titulo']))}</div><div class="r">Anteproyecto · Casa Vinallop · Lo Molí · Delta · {FECHA}</div></div><div class="a3body"><img src="file://{src}"/></div><div class="a3foot">Render del estudio 3D (variante «R11 · caracol»). Materiales, mobiliario y luz son propuestas de ambiente, no definiciones de proyecto.</div></section>''')
+# juego de planos aparte, solo hojas A3 apaisadas
+open(f'{AP}/planos.html', 'w').write(f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Planos y renders A3 · Casa Vinallop · Lo Molí · Delta</title><style>{CSS} .a3:first-child {{ break-before: auto; }}</style></head><body>{"".join(plan_pages)}{"".join(render_pages)}</body></html>')
 print('ok', len(doc))

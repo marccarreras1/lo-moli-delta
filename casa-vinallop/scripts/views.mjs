@@ -33,7 +33,9 @@ await new Promise((res, rej) => {
 });
 
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+// --escala=2: capturas al doble de resolución (para imprimir en A3)
+const escala = Number((args.find((a) => a.startsWith('--escala=')) ?? '--escala=1').split('=')[1]);
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: escala });
 const page = await ctx.newPage();
 page.setDefaultTimeout(300000);
 const errors = [];
