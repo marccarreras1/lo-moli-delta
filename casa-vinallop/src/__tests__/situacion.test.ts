@@ -12,9 +12,9 @@ const base: Partida = {
 };
 
 describe('situación de la obra', () => {
-  it('contratados los extras pactados y la acometida negociada, con la desviación de 2.000 € de la cimentación; solo la demolición consta pagada', () => {
+  it('contratados los extras pactados y la acometida negociada, con la desviación de 2.000 € de la cimentación; pagadas la demolición y la factura 021/026 del electricista', () => {
     const s = situacionObra(seed.presupuesto, seed.fases);
-    expect(s.totales.pagado).toBe(1500);
+    expect(s.totales.pagado).toBe(1500 + 3365);
     expect(s.totales.nComprometido).toBe(2);
     expect(s.totales.nDesviacion).toBe(2); // la acometida, contratada por su importe: desviación 0
     expect(s.totales.desviacion).toBe(2000);

@@ -10,8 +10,8 @@ describe('pagos y facturas', () => {
   it('reúne los pagos por partida y las entregas a cuenta; el total pagado cuadra', () => {
     const ms = movimientos(g.presupuesto);
     const t = totalesMovimientos(ms);
-    expect(t.pagado).toBe(34000);
-    expect(t.pendiente).toBe(3000);
+    expect(t.pagado).toBe(37000 + 3365); // obra + electricista (base)
+    expect(t.pendiente).toBe(0);
     expect(ms.some((m) => m.documento === 'Factura FEM26-0032' && m.pagado)).toBe(true);
     expect(ms.some((m) => m.codigo === 'PAC-01' && m.importe === 1500)).toBe(true);
   });
@@ -31,11 +31,12 @@ describe('pagos y facturas', () => {
 });
 
 describe('cuenta con el constructor (debe y haber)', () => {
-  it('debe = lo pactado (37.500 + 26.000), haber = lo pagado; los 54.000 del constructor menos la FEM26-0032 pagada', () => {
+  it('debe = lo pactado (37.500 + 26.000), haber = lo pagado; sin los pagos del electricista', () => {
     const cc = cuentaConstructor(g.presupuesto);
-    expect([cc.debe, cc.haber, cc.saldo]).toEqual([75500, 34000, 41500]);
-    expect(cc.lineas[cc.lineas.length - 1].saldo).toBe(41500);
-    expect(cc.porPagarFacturado).toBe(3000);
+    expect([cc.debe, cc.haber, cc.saldo]).toEqual([75500, 37000, 38500]);
+    expect(cc.lineas[cc.lineas.length - 1].saldo).toBe(38500);
+    expect(cc.lineas.some((l) => l.id === 'pg-ele-fact-021-026')).toBe(false);
+    expect(cc.porPagarFacturado).toBe(0);
   });
   it('un pago a cuenta se puede repartir entre partidas sin cambiar el saldo', () => {
     useGestion.getState().resetGestion();
@@ -47,7 +48,7 @@ describe('cuenta con el constructor (debe y haber)', () => {
     const l = cc.lineas.find((x) => x.entregaId === 'ac-fem26-0031')!;
     expect(l.partidas.map((x) => [x.codigo, x.importe])).toEqual([['PAC-03', 2000]]);
     expect(l.sinAsignar).toBe(1500);
-    expect(cc.saldo).toBe(41500);
+    expect(cc.saldo).toBe(38500);
     expect(pagadoPorPartida(pr).get(pac03.id)).toBe(2000);
     useGestion.getState().resetGestion();
   });

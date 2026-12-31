@@ -72,8 +72,6 @@ export const PENDIENTES: Pendiente[] = [
     'Orientativo: ≈10 × 28–30 cm cada 60 cm (C24) para ≈5,6 m de luz. Confirmar escuadría, separación y anclaje al muro.'),
   p('dis-escalera', 'media', 'Diseño', 'Propiedad', '2026-11-30', 'Escalera a la planta alta',
     'La de hormigón se quitó de los extras: definir modelo y proveedor de la escalera.'),
-  p('eco-factura-ele', 'media', 'Economía', 'Propiedad', '2026-12-20', 'Pagar la factura 021/026 del electricista',
-    'Primera factura de la acometida (09/11/2026): base 3.365 € + IVA. Registrada como pendiente de pago en «Economía de la obra».'),
   // ---- prioridad baja
   p('dis-porche-pendiente', 'baja', 'Diseño', 'Propiedad', '2026-12-21', 'Pendiente del suelo del porche',
     'Propuesta: 2 % hacia la canaleta exterior (entre 1,5 y 2,5 %), rejilla junto a la fachada si no hay escalón. Decidir y anotarlo en la memoria.'),

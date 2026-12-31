@@ -51,9 +51,12 @@ export interface LineaCuenta {
 /** Cuenta corriente con el constructor (debe y haber) en orden de fecha, con el saldo acumulado. */
 export function cuentaConstructor(pres: Presupuesto) {
   const cod = new Map(pres.partidas.map((p) => [p.id, p.codigo]));
+  // solo los pagos de partidas del constructor (el de los cargos): los de otros proveedores, como el electricista, no bajan su saldo
+  const constructor = new Set((pres.cargos ?? []).map((c) => c.proveedor).filter(Boolean));
+  const delConstructor = (p: { proveedor: string }) => !constructor.size || constructor.has(p.proveedor);
   const lineas: Omit<LineaCuenta, 'saldo'>[] = [
     ...(pres.cargos ?? []).map((c) => ({ id: c.id, fecha: c.fecha, concepto: c.concepto, debe: c.importe, haber: 0, tipo: 'cargo' as const, partidas: [], sinAsignar: 0, nota: c.nota })),
-    ...pres.partidas.flatMap((p) => p.pagos.map((x) => ({
+    ...pres.partidas.filter(delConstructor).flatMap((p) => p.pagos.map((x) => ({
       id: x.id, fecha: x.fecha, concepto: `Pago · ${p.codigo} · ${p.descripcion}`, debe: 0, haber: x.importe, tipo: 'pago' as const,
       partidas: [{ id: p.id, codigo: p.codigo, importe: x.importe }], sinAsignar: 0, nota: x.nota,
     }))),
