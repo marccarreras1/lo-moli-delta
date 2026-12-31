@@ -920,8 +920,26 @@ function migrate51(data: GestionData): GestionData {
   return { ...data, presupuesto: { ...pr, partidas, documentos, aCuenta } };
 }
 
+/** 31/12/2026: la factura 021/026 se pagó con IVA (4.071,65 €); cuenta la base y el IVA queda como coste añadido. */
+function migrate52(data: GestionData): GestionData {
+  let done: string[] = [];
+  try { done = JSON.parse(window.localStorage.getItem(MIGRATIONS_KEY) ?? '[]') as string[]; } catch { /* sin almacenamiento */ }
+  const id = '2026-12-31-021-026-con-iva';
+  if (done.includes(id)) return data;
+  try { window.localStorage.setItem(MIGRATIONS_KEY, JSON.stringify([...done, id])); } catch { /* sin almacenamiento */ }
+  const pr = data.presupuesto;
+  const nueva = ELE_PARTIDAS()[0];
+  const partidas = pr.partidas.map((p) => (p.codigo !== ELE_CODIGO ? p : {
+    ...p,
+    notas: p.notas.includes('Pagada (propiedad, 31/12/2026)') ? nueva.notas : p.notas,
+    pagos: p.pagos.map((g) => (g.id === PAGO_ELE_1.id && g.importe === PAGO_ELE_1.importe ? { ...g, nota: PAGO_ELE_1.nota } : g)),
+  }));
+  const documentos = pr.documentos.map((d) => (d.id === ELE_FACTURA_1.id && d.nota.endsWith('Pagada (indicado por la propiedad el 31/12/2026; fecha del pago sin indicar).') ? { ...d, nota: ELE_FACTURA_1.nota } : d));
+  return { ...data, presupuesto: { ...pr, partidas, documentos } };
+}
+
 /** migraciones en orden: cada una solo se aplica una vez (se anota en MIGRATIONS_KEY) */
-const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35, migrate36, migrate37, migrate38, migrate39, migrate40, migrate41, migrate42, migrate43, migrate44, migrate45, migrate46, migrate47, migrate48, migrate49, migrate50, migrate51];
+const MIGRACIONES: ((d: GestionData) => GestionData)[] = [migrate, migrate2, migrate3, migrate4, migrate5, migrate6, migrate7, migrate8, migrate9, migrate10, migrate11, migrate12, migrate13, migrate14, migrate15, migrate16, migrate17, migrate18, migrate19, migrate20, migrate21, migrate22, migrate23, migrate24, migrate25, migrate26, migrate27, migrate28, migrate29, migrate30, migrate31, migrate32, migrate33, migrate34, migrate35, migrate36, migrate37, migrate38, migrate39, migrate40, migrate41, migrate42, migrate43, migrate44, migrate45, migrate46, migrate47, migrate48, migrate49, migrate50, migrate51, migrate52];
 
 function load(): { data: GestionData; aviso: string | null } {
   if (typeof window === 'undefined') return { data: seedGestion(), aviso: null };
